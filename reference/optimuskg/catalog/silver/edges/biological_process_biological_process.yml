@@ -1,0 +1,18 @@
+silver.edges.biological_process_biological_process:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/silver/edges/biological_process_biological_process.parquet
+  load_args:
+    schema:
+      from: pl.String
+      to: pl.String
+      label: pl.String
+      relation: pl.String
+      undirected: pl.Boolean
+      properties:
+        sources:
+          direct: pl.List(pl.String)
+          indirect: pl.List(pl.String)
+  metadata:
+    checksum: c4020e72089a956bc39e5b45ed20a2dc
+    kedro-viz:
+      layer: silver

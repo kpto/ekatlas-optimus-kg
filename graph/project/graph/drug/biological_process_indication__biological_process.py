@@ -1,0 +1,52 @@
+"""DRG-BPO edge."""
+
+from ekatlas import (
+    Array,
+    Claim,
+    Edge,
+    EdgeLabel,
+    EdgeOptions,
+    Limitation,
+    Meaning,
+    PropertySlot,
+    Purpose,
+    property,
+)
+
+from project.graph.drug.node import DrugNode
+from project.graph.biological_process.node import BiologicalProcessNode
+
+
+class DrugBiologicalProcessEdge(Edge[DrugNode, BiologicalProcessNode]):
+
+    options = EdgeOptions(
+        name="drug_biological_process",
+        annotations=(EdgeLabel("DRG-BPO"),),
+        meaning=Meaning(
+            purpose=Purpose(
+                "Use a DRG-BPO edge as the graph's assertion that a drug is indicated for a biological process, for a consumer assembling a cross-domain connection through drug and biological_process.",
+                limitations=(
+                    Limitation("One edge exists per ordered endpoint pair and label; the source assertions it was collapsed from are retained as evidence, not published as parallel edges."),
+                    Limitation("An association is not a mechanism and not a cause."),
+
+                ),
+            ),
+            claims=(
+                Claim("The edge runs from drug to biological_process."),
+                Claim("Its relation is one of: INDICATION."),
+                Claim("The assertion is symmetric between the two endpoints."),
+
+            ),
+        ),
+    )
+
+    relation: PropertySlot[str] = property(
+        meaning=Meaning(
+            claims=(Claim("The published relation, chosen from the source assertions."),),
+        ),
+    )
+    sources: PropertySlot[Array[str]] = property(
+        meaning=Meaning(
+            claims=(Claim("The datasets that directly or indirectly asserted the edge."),),
+        ),
+    )

@@ -1,0 +1,12 @@
+bronze.drug_drug:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/drugbank/drug_drug.parquet
+  load_args:
+    schema:
+      tail_drug_id: pl.String
+      head_drug_id: pl.String
+      description: pl.String
+  metadata:
+    checksum: 0a288bb39a8f07f9473bdef962d59db1
+    kedro-viz:
+      layer: bronze

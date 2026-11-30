@@ -1,0 +1,24 @@
+silver.nodes.anatomy:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/silver/nodes/anatomy.parquet
+  load_args:
+    schema:
+      id: pl.String
+      label: pl.String
+      properties:
+        sources:
+          direct: pl.List(pl.String)
+          indirect: pl.List(pl.String)
+        name: pl.String
+        definition: pl.String
+        xrefs: pl.List(pl.String)
+        synonyms: pl.List(pl.String)
+        ontology:
+          description: pl.String
+          title: pl.String
+          license: pl.String
+          version: pl.String
+  metadata:
+    checksum: 1d25fe94b9493a7f649e8b0b8734aa5d
+    kedro-viz:
+      layer: silver

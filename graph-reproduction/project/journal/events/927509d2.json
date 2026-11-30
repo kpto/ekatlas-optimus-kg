@@ -1,0 +1,19 @@
+{
+ "code": "F-12",
+ "created_time": "2026-11-29T20:31:51.150131Z",
+ "event_type": "finding.created",
+ "evidence": "build/graph.jsonl node gene records vs distinct build_key",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "927509d2",
+ "metric": null,
+ "observation": "Parallel same-key node rows from different sources disagree on the label (an alias, a case), so an exact-duplicate step leaves several records for one build key; gene had 130,970 records for 121,327 keys.",
+ "references": [],
+ "subject": "F-12",
+ "title": "Parallel same-key node rows from different sources disagree on the label (an alias, a case), so an exact-duplicate step leaves several records for one build key; gene had 130,970 records for 121,327 keys."
+}

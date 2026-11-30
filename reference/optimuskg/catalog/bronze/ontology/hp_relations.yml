@@ -1,0 +1,11 @@
+bronze.ontology.hp_relations:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/ontology/hp_relations.parquet
+  load_args:
+    schema:
+      parent: pl.String
+      child: pl.String
+  metadata:
+    checksum: e75e98b38e78e6d03979ed1c818278d2
+    kedro-viz:
+      layer: bronze

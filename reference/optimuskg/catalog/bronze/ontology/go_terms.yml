@@ -1,0 +1,20 @@
+bronze.ontology.go_terms:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/ontology/go_terms.parquet
+  load_args:
+    schema:
+      id: pl.String
+      name: pl.String
+      type: pl.String
+      definition: pl.String
+      xrefs: pl.List(pl.String)
+      synonyms: pl.List(pl.String)
+      ontology:
+        description: pl.String
+        title: pl.String
+        license: pl.String
+        version: pl.String
+  metadata:
+    checksum: 769a320c9fdb54d2a7adf3a81ce08083
+    kedro-viz:
+      layer: bronze

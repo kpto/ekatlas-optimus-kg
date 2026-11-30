@@ -1,0 +1,19 @@
+{
+ "based_revision": "41984ab5",
+ "change": null,
+ "code": "P-24",
+ "created_time": "2026-11-30T01:01:59.798346Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "fca3b9b0",
+ "rationale": "Add a project-local Planner + StepExecutor that decodes the DrugCentral PostgreSQL dump's structures and identifier COPY blocks (tab-separated, \\N nulls, \\. terminator) into two source relations without joining or translating; a declared derived relation joins them on the structure identifier to key each structure's descriptors by its ChEMBL id. Bind those descriptors to the drug record, which carries the drug to 34 of 38 keys; a structure without a ChEMBL id supplies no node.",
+ "references": [],
+ "subject": "modules:drugcentral_dump adapter + relation:derived:drugcentral_attributes",
+ "title": "DrugCentral structure descriptors"
+}

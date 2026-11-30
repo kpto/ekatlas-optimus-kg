@@ -1,0 +1,19 @@
+{
+ "based_revision": "41984ab5",
+ "change": null,
+ "code": "P-23",
+ "created_time": "2026-11-30T01:01:59.452871Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "64eaca9b",
+ "rationale": "Declare the Open Targets target fields the gene record names: genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes and cancer hallmarks. Each nested structure is declared beside the source relation; the binding projects a list-valued property, casting the nullable array so no row is dropped.",
+ "references": [],
+ "subject": "graph:gene nested target properties",
+ "title": "Gene nested target properties"
+}

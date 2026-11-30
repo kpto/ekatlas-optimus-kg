@@ -1,0 +1,19 @@
+{
+ "code": "F-4",
+ "created_time": "2026-11-29T20:13:34.875694Z",
+ "event_type": "finding.created",
+ "evidence": "DuckDB lateral unnest over sources/open_targets/drug_mechanism_of_action: sum(len(chemblIds)*len(targets))=14596, distinct pairs=13896, pairs with >1 action=30.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "a95bb22a",
+ "metric": null,
+ "observation": "Open Targets mechanism_of_action pairs the same drug and gene under up to several action types; the true cross product is 14596 rows over 13896 pairs, and 30 pairs carry more than one action type.",
+ "references": [],
+ "subject": "F-4",
+ "title": "Open Targets mechanism_of_action pairs the same drug and gene under up to several action types; the true cross product is 14596 rows over 13896 pairs, and 30 pairs carry more than one action type."
+}

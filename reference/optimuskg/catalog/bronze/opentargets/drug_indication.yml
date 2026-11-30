@@ -1,0 +1,20 @@
+bronze.opentargets.drug_indication:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/opentargets/drug_indication.parquet
+  load_args:
+    schema:
+      id: pl.String
+      approved_indications: pl.List(pl.String)
+      metadata:
+        indications:
+          - disease: pl.String
+            efo_name: pl.String
+            max_phase_for_indication: pl.Float64
+            references:
+              - source: pl.String
+                ids: pl.List(pl.String)
+        indication_count: pl.Int32
+  metadata:
+    checksum: 26a76b27a476215d21c101c0b17ac1dc
+    kedro-viz:
+      layer: bronze

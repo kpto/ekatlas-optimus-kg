@@ -1,0 +1,19 @@
+{
+ "based_revision": "12e6a7d7",
+ "change": null,
+ "code": "P-22",
+ "created_time": "2026-11-30T00:27:56.506788Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "cf1e2006",
+ "rationale": "Carry the source-specific properties OptimusKG names: Open Targets target/disease/molecule fields on the gene, disease and drug records; HPO/GO/UBERON definition, xrefs and synonyms on the namespace records; CTD exposure-event fields on the exposure-disease edge; DisGeNET and Open Targets evidence on disease_gene and phenotype_gene; the GO annotation evidence on the gene-GO edges; the Bgee call fields on anatomy_gene; the Open Targets indication phase on drug_disease; the mechanism text on drug_gene; and the direction as an undirected boolean on every edge. Absent keys are left absent, not nulled.",
+ "references": [],
+ "subject": "graph: type-specific property payload",
+ "title": "Type-specific property payload"
+}

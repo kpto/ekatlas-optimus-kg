@@ -1,0 +1,19 @@
+{
+ "based_revision": "80205ac9",
+ "change": null,
+ "code": "P-7",
+ "created_time": "2026-11-29T20:31:54.595952Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "bf3b891c",
+ "rationale": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
+ "references": [],
+ "subject": "project/manifest.py (MergingPlanner)",
+ "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope."
+}

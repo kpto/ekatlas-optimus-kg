@@ -1,0 +1,12 @@
+bronze.ontology.hp_xrefs:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/ontology/hp_xrefs.parquet
+  load_args:
+    schema:
+      hp_id: pl.String
+      ontology: pl.String
+      ontology_id: pl.String
+  metadata:
+    checksum: b5c87c4a2e334720b11ce87c70b22d12
+    kedro-viz:
+      layer: bronze

@@ -1,0 +1,19 @@
+{
+ "code": "F-25",
+ "created_time": "2026-11-30T01:01:51.729664Z",
+ "event_type": "finding.created",
+ "evidence": "duckdb over sources/drugcentral/drugcentral_dump.sql.gz: structures 5,305, identifiers 82,230, ChEMBL join 7,129; the COPY column orders are stated in the archive's COPY headers.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "daaf721c",
+ "metric": null,
+ "observation": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors.",
+ "references": [],
+ "subject": "F-25",
+ "title": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors."
+}

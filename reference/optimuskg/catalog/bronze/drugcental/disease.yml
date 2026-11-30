@@ -1,0 +1,16 @@
+bronze.drugcentral.disease:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/drugcentral/disease.parquet
+  load_args:
+    schema:
+      id: pl.String
+      concept_ids: pl.List(pl.String)
+      concept_names: pl.List(pl.String)
+      umls_cui: pl.String
+      snomed_full_names: pl.List(pl.String)
+      cui_semantic_type: pl.String
+      snomed_conceptids: pl.List(pl.String)
+  metadata:
+    checksum: 22de83aa17b78b6da85efa5f7115ff25
+    kedro-viz:
+      layer: bronze

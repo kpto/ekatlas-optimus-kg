@@ -1,0 +1,19 @@
+{
+ "code": "F-2",
+ "created_time": "2026-11-29T20:13:34.184874Z",
+ "event_type": "finding.created",
+ "evidence": "Baseline build/graph.jsonl: disease 84038, gene 84038, disease_gene 84038; no drug, phenotype, drug_disease, drug_gene, drug_phenotype or phenotype_gene records.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "19bfb1e9",
+ "metric": null,
+ "observation": "Before this work the build produced rows only for the disease and gene node records and the disease_gene edge; the drug and phenotype nodes and the drug_disease, drug_gene, drug_phenotype and phenotype_gene edges produced no rows.",
+ "references": [],
+ "subject": "F-2",
+ "title": "Before this work the build produced rows only for the disease and gene node records and the disease_gene edge; the drug and phenotype nodes and the drug_disease, drug_gene, drug_phenotype and phenotype_gene edges produced no rows."
+}

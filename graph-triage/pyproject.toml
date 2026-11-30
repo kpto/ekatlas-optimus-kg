@@ -1,0 +1,23 @@
+[project]
+name = "project"
+version = "0.1.0"
+description = "A knowledge graph project created from the ekatlas template."
+requires-python = ">=3.12"
+dependencies = ["ekatlas"]
+
+[tool.uv.sources]
+# Written by ekatlas init: this project reads the framework from this checkout.
+ekatlas = { path = '/home/paul/Repos/ekatlas', editable = true }
+
+[dependency-groups]
+dev = ["pytest>=9.1.1", "pyright>=1.1.400"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["project", "tests"]
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"

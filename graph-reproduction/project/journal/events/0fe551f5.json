@@ -1,0 +1,19 @@
+{
+ "based_revision": "3af0b74a",
+ "change": null,
+ "code": "P-12",
+ "created_time": "2026-11-29T23:05:09.507587Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "0fe551f5",
+ "rationale": "Declare the disease equivalence Open Targets dbXRefs UMLS -> Open Targets disease id as a DerivedRelation yielding (umls_id, disease_id), with the claim that a stated xref is an identity statement and the limitation that it is only as complete and correct as the release. A second declared crosswalk, disease_mesh_identity, does the same for MeSH so a CTD outcome joins the canonical disease space.",
+ "references": [],
+ "subject": "relation:derived:disease_identity",
+ "title": "Disease identity crosswalks (UMLS and MeSH)"
+}

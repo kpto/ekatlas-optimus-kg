@@ -1,0 +1,72 @@
+---
+title: Introduction
+description: OptimusKG is a modern multimodal knowledge graph with type-specific metadata across biomedical domains.
+---
+
+## Highlights
+
+- A [modern biomedical knowledge graph](https://optimuskg.ai) with molecular, anatomical, clinical, and environmental modalities.
+- Integrates 65 heterogeneous resources grounded with 18 ontologies and controlled vocabularies using the [BioCypher framework](https://github.com/biocypher/biocypher) and the [Biolink Model](https://github.com/biolink/biolink-model).
+- Contains 192,813 nodes across 10 entity types, 21,834,669 edges across 27 relation types, and 67,130,043 property instances encoding 109,754,062 values across 145 distinct property keys.
+- Independently validated using [PaperQA3](https://github.com/Future-House/paper-qa), a multimodal agent that retrieves and reasons over scientific literature.
+- Reproducible, deterministic and infrastructure-agnostic data pipeline with parallel execution.
+- Distributed as [Apache Parquet](https://parquet.apache.org/) files and downloadable via the [optimuskg](/docs/optimuskg-client) python client.
+
+OptimusKG is developed at the [Zitnik Lab](https://zitniklab.hms.harvard.edu/), [Harvard Medical School](https://dbmi.hms.harvard.edu/).
+
+## Using OptimusKG
+
+OptimusKG is available via [Harvard Dataverse](https://doi.org/10.7910/DVN/IYNGEV). The graph can be programmatically accessed using the Python client, available on [PyPI](https://pypi.org/project/optimuskg/):
+
+<CodeBlockTabs defaultValue="uv">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="uv">uv</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pip">pip</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="uv">
+    ```bash
+    uv add optimuskg
+    ```
+  </CodeBlockTab>
+  <CodeBlockTab value="pip">
+    ```bash
+    pip install optimuskg
+    ```
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The client fetches files from the gold layer with local caching, and supports loading the graph either as [Polars DataFrames](https://github.com/pola-rs/polars) or as a [NetworkX MultiDiGraph](https://networkx.org/documentation/stable/reference/classes/multidigraph.html):
+
+```python
+import optimuskg
+
+# Download a specific file and store it locally
+local_path = optimuskg.get_file("nodes/gene.parquet")
+
+# Load a single Parquet file as a Polars DataFrame
+drugs = optimuskg.load_parquet("nodes/drug.parquet")
+
+# Load nodes and edges as Polars DataFrames
+# Set lcc=True to load only the largest connected component
+nodes, edges = optimuskg.load_graph(lcc=True)
+
+# Load the graph as a NetworkX MultiDiGraph with metadata
+# Set lcc=True to load only the largest connected component
+G = optimuskg.load_networkx(lcc=True)
+```
+
+<Callout>
+  Downloads are cached by default in `platformdirs.user_cache_dir("optimuskg")` (`~/Library/Caches/optimuskg` on macOS, `~/.cache/optimuskg` on Linux). The cache location can be overridden via the `$OPTIMUSKG_CACHE_DIR` environment variable or programmatically with `optimuskg.set_cache_dir(path)`.
+</Callout>
+
+<Callout>
+  To target a different dataset (e.g., a pre-release), set the `$OPTIMUSKG_DOI` environment variable or use `optimuskg.set_doi("doi:10.xxxx/XXXX")`.
+</Callout>
+
+## What's Next?
+
+<Cards>
+  <Card title="OptimusKG Client" href="/docs/optimuskg-client" />
+  <Card title="Nodes" href="/docs/graph-schema/nodes" />
+  <Card title="Edges" href="/docs/graph-schema/edges" />
+</Cards>

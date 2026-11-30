@@ -1,0 +1,19 @@
+{
+ "code": "F-20",
+ "created_time": "2026-11-29T23:45:24.476433Z",
+ "event_type": "finding.created",
+ "evidence": "build/graph.jsonl: drug_gene relations are AGONIST/ANTAGONIST/INHIBITOR/ACTIVATOR/MODULATOR/SUBSTRATE; exactly 2 drug_gene edges have relation_conflict=true, e.g. CHEMBL27193::DRG-GEN::ENSG00000169252 with assertions ['open_targets|AGONIST','open_targets|ANTAGONIST'] and representative AGONIST.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "996e2804",
+ "metric": null,
+ "observation": "The recovered relation priority and mutually-exclusive groups reproduce on the pinned data: the representative for a two-relation drug-gene pair is chosen by priority then alphabetically, and relation_conflict is true on the two drug_gene pairs that assert both AGONIST and ANTAGONIST.",
+ "references": [],
+ "subject": "F-20",
+ "title": "The recovered relation priority and mutually-exclusive groups reproduce on the pinned data: the representative for a two-relation drug-gene pair is chosen by priority then alphabetically, and relation_conflict is true on the two drug_gene pairs that assert both AGONIST and ANTAGONIST."
+}

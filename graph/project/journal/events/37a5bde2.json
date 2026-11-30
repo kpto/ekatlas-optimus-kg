@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "71b57aa8"
+ ],
+ "code": "B-2",
+ "created_time": "2026-11-29T19:44:27.941552Z",
+ "description": {
+  "message": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "37a5bde2",
+ "references": [],
+ "subject": "B-2",
+ "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding."
+}

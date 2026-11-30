@@ -1,0 +1,16 @@
+bronze.bgee.gene_expressions_in_anatomy:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/bgee/gene_expressions_in_anatomy.parquet
+  load_args:
+    schema:
+      gene_id: pl.String
+      gene_name: pl.String
+      anatomy_id: pl.String
+      anatomy_name: pl.String
+      expression: pl.String
+      call_quality: pl.String
+      expression_rank: pl.Float64
+  metadata:
+    checksum: 71bedf9fc2cb3e9ca08e03407e33031d
+    kedro-viz:
+      layer: bronze

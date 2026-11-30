@@ -1,0 +1,19 @@
+{
+ "code": "F-13",
+ "created_time": "2026-11-29T23:02:38.834511Z",
+ "event_type": "finding.created",
+ "evidence": "duckdb over sources/gene_names/gene_names.tsv JOIN sources/open_targets/target/*.parquet ON symbol: 41,716 rows, count(distinct ncbi)=39,241, count(distinct ensembl)=41,716, 449 ncbi groups with count>1.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "a22fa241",
+ "metric": null,
+ "observation": "The gene identity crosswalk (HGNC approved symbol = Open Targets approvedSymbol) yields 41,716 (NCBI, Ensembl) pairs covering 39,241 NCBI ids and 41,716 Ensembl ids; 449 NCBI ids map to more than one Ensembl id (up to 27) and no Ensembl id maps to more than one NCBI id.",
+ "references": [],
+ "subject": "F-13",
+ "title": "The gene identity crosswalk (HGNC approved symbol = Open Targets approvedSymbol) yields 41,716 (NCBI, Ensembl) pairs covering 39,241 NCBI ids and 41,716 Ensembl ids; 449 NCBI ids map to more than one Ensembl id (up to 27) and no Ensembl id maps to more than one NCBI id."
+}

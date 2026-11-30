@@ -1,0 +1,19 @@
+{
+ "based_revision": "3af0b74a",
+ "change": null,
+ "code": "P-17",
+ "created_time": "2026-11-29T23:16:16.014273Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "bfbeea46",
+ "rationale": "Add a declared value operation that strips surrounding whitespace from a source identifier, composed with ExpressionsLanguage and DuckDbInstructionEmitter. The pinned sources store some NCBI ids in fixed-width fields, so the same key reaches the graph padded or unpadded depending on the reader's inference; trimming at the crosswalk inputs makes an identity key the same value on every source.",
+ "references": [],
+ "subject": "expression:trim_text + modules:trim_text_emitter",
+ "title": "Normalise identifiers with a declared trim operation"
+}

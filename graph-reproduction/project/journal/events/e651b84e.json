@@ -1,0 +1,19 @@
+{
+ "code": "F-19",
+ "created_time": "2026-11-29T23:45:24.135211Z",
+ "event_type": "finding.created",
+ "evidence": "duckdb over build/graph.jsonl: before, disease_gene rows 10,654,231 vs distinct pairs 10,614,738; after the collapse step, rows == distinct == 10,614,738, and 39,493 edges carry two sources.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "e651b84e",
+ "metric": null,
+ "observation": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair.",
+ "references": [],
+ "subject": "F-19",
+ "title": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair."
+}

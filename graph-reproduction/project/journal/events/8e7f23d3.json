@@ -1,0 +1,19 @@
+{
+ "based_revision": "37a5bde2",
+ "change": null,
+ "code": "P-6",
+ "created_time": "2026-11-29T20:13:33.976691Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8e7f23d3",
+ "rationale": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
+ "references": [],
+ "subject": "project/relation/{source,derived}/** + project/binding/**",
+ "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations."
+}

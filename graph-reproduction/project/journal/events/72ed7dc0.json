@@ -1,0 +1,19 @@
+{
+ "based_revision": "3af0b74a",
+ "change": null,
+ "code": "P-14",
+ "created_time": "2026-11-29T23:05:13.728764Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "72ed7dc0",
+ "rationale": "Key the approved-gene register by the canonical gene identifier: hgnc_canonical joins the register to gene_identity and keeps the Ensembl id where the crosswalk resolves one, the NCBI id otherwise. The gene node binding reads it, so register genes merge with the Open Targets targets they denote.",
+ "references": [],
+ "subject": "relation:derived:hgnc_canonical + gene binding",
+ "title": "Rebind HGNC to the canonical gene space"
+}

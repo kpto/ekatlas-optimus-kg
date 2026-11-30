@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "46887105"
+ ],
+ "code": "B-1",
+ "created_time": "2026-11-29T19:34:05.291146Z",
+ "description": {
+  "message": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b6ec3f1c",
+ "references": [],
+ "subject": "B-1",
+ "title": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired."
+}

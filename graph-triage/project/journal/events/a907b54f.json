@@ -1,0 +1,19 @@
+{
+ "based_revision": "6cfc7a14",
+ "change": null,
+ "code": "P-3",
+ "created_time": "2026-11-29T20:13:42.322826Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "a907b54f",
+ "rationale": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair.",
+ "references": [],
+ "subject": "Keep one representative mechanism per drug-gene pair and record the disagreement",
+ "title": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair."
+}

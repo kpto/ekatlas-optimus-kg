@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "335f2253"
+ ],
+ "code": "B-9",
+ "created_time": "2026-11-30T15:11:50.167693Z",
+ "description": {
+  "message": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "8baec287",
+ "references": [],
+ "subject": "B-9",
+ "title": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs."
+}

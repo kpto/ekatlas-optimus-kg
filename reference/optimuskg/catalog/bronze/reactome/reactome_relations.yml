@@ -1,0 +1,11 @@
+bronze.reactome.reactome_relations:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/reactome/reactome_relations.parquet
+  load_args:
+    schema:
+      reactome_id_1: pl.String
+      reactome_id_2: pl.String
+  metadata:
+    checksum: cb645449567e03d5d01be50538ef52f9
+    kedro-viz:
+      layer: bronze

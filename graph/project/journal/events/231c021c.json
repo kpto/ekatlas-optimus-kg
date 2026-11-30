@@ -1,0 +1,19 @@
+{
+ "code": "F-9",
+ "created_time": "2026-11-29T20:13:28.082104Z",
+ "event_type": "finding.created",
+ "evidence": "sources/onsides/extracted/csv/high_confidence.csv; vocab_rxnorm_ingredient.csv",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "231c021c",
+ "metric": null,
+ "observation": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use.",
+ "references": [],
+ "subject": "F-9",
+ "title": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use."
+}

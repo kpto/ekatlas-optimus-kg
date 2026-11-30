@@ -1,0 +1,19 @@
+{
+ "code": "F-18",
+ "created_time": "2026-11-29T23:16:14.125042Z",
+ "event_type": "finding.created",
+ "evidence": "Reproduced from the built plan: kg_table_2.geneId='1' unpadded but kg_rowsource_4.left.geneId='     8837' and only 526 of 84,038 gene_resolved rows matched; after adding trim_text to the HGNC and DisGeNET crosswalk inputs the join covers the register.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "90c737b5",
+ "metric": null,
+ "observation": "DuckDB's CSV sniffer reads the DisGeNET and HGNC fixed-width numeric id columns as text in some query plans (padding preserved: '     8943') and as BIGINT in others ('8943'), so the gene identity crosswalk matched only 526 rows and 83,466 DisGeNET gene ids fell back to a padded native key. The project normalises identifiers with a declared trim_text value operation in the crosswalk inputs, so an identity key is the same value wherever it is stated.",
+ "references": [],
+ "subject": "F-18",
+ "title": "DuckDB's CSV sniffer reads the DisGeNET and HGNC fixed-width numeric id columns as text in some query plans (padding preserved: '     8943') and as BIGINT in others ('8943'), so the gene identity crosswalk matched only 526 rows and 83,466 DisGeNET gene ids fell back to a padded native key. The project normalises identifiers with a declared trim_text value operation in the crosswalk inputs, so an identity key is the same value wherever it is stated."
+}

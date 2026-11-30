@@ -1,0 +1,19 @@
+{
+ "code": "F-23",
+ "created_time": "2026-11-30T00:27:56.161484Z",
+ "event_type": "finding.created",
+ "evidence": "designs/property_coverage.py over build/graph.jsonl before 74/459 and after 222/459.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "fbcf4d22",
+ "metric": null,
+ "observation": "The property payload rose from 74/459 OptimusKG keys (16%) to 222/459 (48%). Node coverage: gene 9/28, drug 12/38, disease 12/18, phenotype 5/19, anatomy 5/6, GO 6/6 each, exposure 2/4, pathway 2/3. Edge coverage: disease_gene 13/13, disease_phenotype 14/14, anatomy_gene 5/5, GO-gene 6/6 each, exposure_disease 28/33; the five PrimeKG-backed exposure families stay at 3/33 because the CTD fields are not on their rows.",
+ "references": [],
+ "subject": "F-23",
+ "title": "The property payload rose from 74/459 OptimusKG keys (16%) to 222/459 (48%). Node coverage: gene 9/28, drug 12/38, disease 12/18, phenotype 5/19, anatomy 5/6, GO 6/6 each, exposure 2/4, pathway 2/3. Edge coverage: disease_gene 13/13, disease_phenotype 14/14, anatomy_gene 5/5, GO-gene 6/6 each, exposure_disease 28/33; the five PrimeKG-backed exposure families stay at 3/33 because the CTD fields are not on their rows."
+}

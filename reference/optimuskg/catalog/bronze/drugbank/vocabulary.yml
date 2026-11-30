@@ -1,0 +1,16 @@
+bronze.drugbank.vocabulary:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/drugbank/vocabulary.parquet
+  load_args:
+    schema:
+      drugbank_id: pl.String
+      accession_numbers: pl.String
+      common_name: pl.String
+      cas: pl.String
+      unii: pl.String
+      synonyms: pl.String
+      standard_inchi_key: pl.String
+  metadata:
+    checksum: f7ac3459a09af206f5669aebd5d6287c
+    kedro-viz:
+      layer: bronze

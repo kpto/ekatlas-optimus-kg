@@ -1,0 +1,14 @@
+bronze.drugcentral.drug_disease:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/drugcentral/drug_disease.parquet
+  load_args:
+    schema:
+      from: pl.String
+      to: pl.String
+      structure_id: pl.String
+      drug_disease_id: pl.String
+      relationship_name: pl.String
+  metadata:
+    checksum: 90b92a02fd4c0f9fd4733ed46b16f293
+    kedro-viz:
+      layer: bronze

@@ -1,0 +1,13 @@
+landing.ppi.protein_protein:
+  filepath: "data/landing/ppi/protein_protein.csv"
+  type: polars.CSVDataset
+  load_args:
+    infer_schema: false
+    schema_overrides:
+      "proteinA_entrezid": "${pl:String}"
+      "proteinB_entrezid": "${pl:String}"
+      "databases": "${pl:String}"
+  metadata:
+    checksum: fa8ee611cda04d85d652abb3e16ece03
+    kedro-viz:
+      layer: landing

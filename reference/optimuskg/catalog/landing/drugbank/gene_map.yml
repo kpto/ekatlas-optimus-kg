@@ -1,0 +1,16 @@
+landing.drugbank.gene_map:
+  type: polars.CSVDataset
+  filepath: "data/landing/drugbank/drugbank_gene_map.tsv"
+  load_args:
+    separator: "\t"
+    infer_schema: false
+    schema:
+      "NCBI Gene ID(supplied by NCBI)": "${pl:String}"
+      "UniProt ID(supplied by UniProt)": "${pl:String}"
+  metadata:
+    checksum: 157f15d3a43c2d943a207db38c7fd619
+    origin:
+      provider: "http"
+      url: "https://www.genenames.org/cgi-bin/download/custom?col=md_eg_id&col=md_prot_id&status=Approved&hgnc_dbtag=on&order_by=gd_app_sym_sort&format=text&submit=submit"
+    kedro-viz:
+      layer: landing

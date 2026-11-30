@@ -1,0 +1,29 @@
+{
+ "based_proposals": [
+  "cd7ddaf0",
+  "5d7a9c7f",
+  "0fe551f5",
+  "8270f0d7",
+  "72ed7dc0",
+  "cc890992",
+  "44df3c6d",
+  "bfbeea46"
+ ],
+ "code": "B-5",
+ "created_time": "2026-11-29T23:25:03.787139Z",
+ "description": {
+  "message": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "38f125e6",
+ "references": [],
+ "subject": "Design C: the canonicalization is declared",
+ "title": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied."
+}

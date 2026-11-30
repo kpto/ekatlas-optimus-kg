@@ -1,0 +1,19 @@
+{
+ "code": "F-6",
+ "created_time": "2026-11-29T20:13:27.040356Z",
+ "event_type": "finding.created",
+ "evidence": "sources/primekg/kg.csv; exposure_bioprocess y_id 8217 -> GO:0008217",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "27838a7e",
+ "metric": null,
+ "observation": "PrimeKG's x_id/y_id columns mix accession spaces (Entrez, DrugBank, MeSH) and its GO terms are unpadded node numbers, so a typed adapter must read every column as text and a value operation must recover the GO CURIE.",
+ "references": [],
+ "subject": "F-6",
+ "title": "PrimeKG's x_id/y_id columns mix accession spaces (Entrez, DrugBank, MeSH) and its GO terms are unpadded node numbers, so a typed adapter must read every column as text and a value operation must recover the GO CURIE."
+}

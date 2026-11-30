@@ -1,0 +1,15 @@
+bronze.drug_gene:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/drugbank/drug_gene.parquet
+  load_args:
+    schema:
+      drug_bank_id: pl.String
+      relation: pl.String
+      ncbi_gene_id: pl.String
+      uniprot_name: pl.String
+      uniprot_id: pl.String
+      drug_bank_name: pl.String
+  metadata:
+    checksum: 2a00d2752ad864d6f5e0db27a591dc14
+    kedro-viz:
+      layer: bronze

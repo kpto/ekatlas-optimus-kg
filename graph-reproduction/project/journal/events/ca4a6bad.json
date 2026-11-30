@@ -1,0 +1,19 @@
+{
+ "based_revision": "38f125e6",
+ "change": null,
+ "code": "P-19",
+ "created_time": "2026-11-29T23:45:32.783416Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "ca4a6bad",
+ "rationale": "Declare relation_assertions and relation_conflict on all 27 edge records (the five conflict families already had them), and supply them from every edge binding, so the published edge schema states the evidence the collapse retains. The collapse recomputes both fields; the binding value is the single-assertion pre-collapse statement.",
+ "references": [],
+ "subject": "graph edges: relation_assertions, relation_conflict, and binding supply",
+ "title": "Declare the collapse evidence on every edge"
+}

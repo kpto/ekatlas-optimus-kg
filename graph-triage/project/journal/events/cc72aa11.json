@@ -1,0 +1,19 @@
+{
+ "based_revision": "48dadc59",
+ "change": null,
+ "code": "P-1",
+ "created_time": "2026-11-29T19:34:04.954525Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "cc72aa11",
+ "rationale": "One decision (which drug-disease associations to investigate first) for one consumer (a translational analyst); disagreement between sources becomes a first-class premise; scores are kept per-source and not combined.",
+ "references": [],
+ "subject": "graph-triage/project/graph/graph.py",
+ "title": "Bound the graph to drug-disease triage"
+}

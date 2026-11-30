@@ -1,0 +1,19 @@
+{
+ "code": "F-22",
+ "created_time": "2026-11-29T23:45:27.268397Z",
+ "event_type": "finding.created",
+ "evidence": "gzip -dc sources/drugcentral/drugcentral_dump.sql.gz | identifier COPY block: id_type counts include RXNORM 3,525 and ChEMBL_ID 7,129; OT crossReferences sources are drugbank, chEBI, DailyMed, USAN, EMA, INN only.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "40c7fb79",
+ "metric": null,
+ "observation": "DrugCentral's identifier table is a derivable RxNorm-to-ChEMBL crosswalk: RXNORM and ChEMBL_ID rows share a struct_id (3,525 RxNorm and 7,129 ChEMBL ids). Open Targets molecule crossReferences states drugbank (7,591) and chEBI (3,750) but not RxNorm, so DrugCentral is the only pinned source that can join the OnSIDES RxNorm ingredients to the Open Targets ChEMBL drugs.",
+ "references": [],
+ "subject": "F-22",
+ "title": "DrugCentral's identifier table is a derivable RxNorm-to-ChEMBL crosswalk: RXNORM and ChEMBL_ID rows share a struct_id (3,525 RxNorm and 7,129 ChEMBL ids). Open Targets molecule crossReferences states drugbank (7,591) and chEBI (3,750) but not RxNorm, so DrugCentral is the only pinned source that can join the OnSIDES RxNorm ingredients to the Open Targets ChEMBL drugs."
+}

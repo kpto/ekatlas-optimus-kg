@@ -1,0 +1,52 @@
+bronze.ctd.ctd_exposure_events:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/ctd/ctd_exposure_events.parquet
+  load_args:
+    schema:
+      exposure_stressor_name: pl.String
+      exposure_stressor_id: pl.String
+      stressor_source_category: pl.String
+      stressor_source_details: pl.String
+      number_of_stressor_samples: pl.String
+      stressor_notes: pl.String
+      number_of_receptors: pl.String
+      receptors: pl.String
+      receptor_notes: pl.String
+      smoking_status: pl.String
+      age: pl.String
+      age_units_of_measurement: pl.String
+      age_qualifier: pl.String
+      sex: pl.String
+      race: pl.String
+      methods: pl.String
+      detection_limit: pl.String
+      detection_limit_uom: pl.String
+      detection_frequency: pl.String
+      medium: pl.String
+      exposure_marker: pl.String
+      exposure_marker_id: pl.String
+      marker_level: pl.String
+      marker_units_of_measurement: pl.String
+      marker_measurement_statistic: pl.String
+      assay_notes: pl.String
+      study_countries: pl.String
+      state_or_province: pl.String
+      city_town_region_area: pl.String
+      exposure_event_notes: pl.String
+      outcome_relationship: pl.String
+      disease_name: pl.String
+      disease_id: pl.String
+      phenotype_name: pl.String
+      phenotype_id: pl.String
+      phenotype_action_degree_type: pl.String
+      anatomy: pl.String
+      exposure_outcome_notes: pl.String
+      reference: pl.String
+      associated_study_titles: pl.String
+      enrollment_start_year: pl.String
+      enrollment_end_year: pl.String
+      study_factors: pl.String
+  metadata:
+    checksum: 1a5047f9df42601c4274790792a3a136
+    kedro-viz:
+      layer: bronze

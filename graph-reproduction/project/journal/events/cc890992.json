@@ -1,0 +1,19 @@
+{
+ "based_revision": "3af0b74a",
+ "change": null,
+ "code": "P-15",
+ "created_time": "2026-11-29T23:05:14.072298Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "cc890992",
+ "rationale": "Remap the CTD exposure events through the MeSH disease crosswalk before binding: ctd_canonical publishes each event whose disease the crosswalk resolves with the Open Targets disease id. Rebind the CTD disease node and the EXP-DIS edge to it.",
+ "references": [],
+ "subject": "relation:derived:ctd_canonical + bindings",
+ "title": "Rebind CTD exposure outcomes to the canonical disease space"
+}

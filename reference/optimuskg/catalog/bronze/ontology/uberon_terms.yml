@@ -1,0 +1,20 @@
+bronze.ontology.uberon_terms:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/ontology/uberon_terms.parquet
+  load_args:
+    schema:
+      id: pl.String
+      name: pl.String
+      type: pl.String
+      definition: pl.String
+      xrefs: pl.List(pl.String)
+      synonyms: pl.List(pl.String)
+      ontology:
+        description: pl.String
+        title: pl.String
+        license: pl.String
+        version: pl.String
+  metadata:
+    checksum: 9937f95f7c396bd1c49f3b5584584d83
+    kedro-viz:
+      layer: bronze

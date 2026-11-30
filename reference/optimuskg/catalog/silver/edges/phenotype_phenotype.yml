@@ -1,0 +1,18 @@
+silver.edges.phenotype_phenotype:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/silver/edges/phenotype_phenotype.parquet
+  load_args:
+    schema:
+      from: pl.String
+      to: pl.String
+      label: pl.String
+      relation: pl.String
+      undirected: pl.Boolean
+      properties:
+        sources:
+          direct: pl.List(pl.String)
+          indirect: pl.List(pl.String)
+  metadata:
+    checksum: 9807e9b67c01ff278dbebfd02df881f8
+    kedro-viz:
+      layer: silver

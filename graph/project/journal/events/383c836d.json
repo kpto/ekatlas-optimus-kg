@@ -1,0 +1,19 @@
+{
+ "code": "F-8",
+ "created_time": "2026-11-29T20:13:27.736749Z",
+ "event_type": "finding.created",
+ "evidence": "sources/go/go-plus.json 131MB; read_json_auto error 'maximum_object_size of 16777216 bytes exceeded'",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "383c836d",
+ "metric": null,
+ "observation": "An OBO-graph JSON release is a single object larger than DuckDB's 16MB default maximum_object_size, so read_json_auto must raise it before unnesting graphs[1].nodes and graphs[1].edges.",
+ "references": [],
+ "subject": "F-8",
+ "title": "An OBO-graph JSON release is a single object larger than DuckDB's 16MB default maximum_object_size, so read_json_auto must raise it before unnesting graphs[1].nodes and graphs[1].edges."
+}

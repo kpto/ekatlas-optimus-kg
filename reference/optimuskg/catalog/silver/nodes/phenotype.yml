@@ -1,0 +1,37 @@
+silver.nodes.phenotype:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/silver/nodes/phenotype.parquet
+  load_args:
+    schema:
+      id: pl.String
+      label: pl.String
+      properties:
+        sources:
+          direct: pl.List(pl.String)
+          indirect: pl.List(pl.String)
+        name: pl.String
+        description: pl.String
+        code: pl.String
+        xrefs: pl.List(pl.String)
+        exact_synonyms: pl.List(pl.String)
+        related_synonyms: pl.List(pl.String)
+        narrow_synonyms: pl.List(pl.String)
+        broad_synonyms: pl.List(pl.String)
+        obsolete_terms: pl.List(pl.String)
+        obsolete_xrefs: pl.List(pl.String)
+        type: pl.String
+        ontology:
+          description: pl.String
+          title: pl.String
+          license: pl.String
+          version: pl.String
+        concept_ids: pl.List(pl.String)
+        concept_names: pl.List(pl.String)
+        umls_cui: pl.String
+        snomed_full_names: pl.List(pl.String)
+        cui_semantic_type: pl.String
+        snomed_concept_ids: pl.List(pl.String)
+  metadata:
+    checksum: 6c1a6dde9824851dfaae2e259edd5f13
+    kedro-viz:
+      layer: silver

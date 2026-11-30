@@ -1,0 +1,455 @@
+---
+title: Edges
+description: Edge types and their schema in OptimusKG.
+---
+
+export const sourcesField = {
+  name: "sources",
+  type: "Struct",
+  description: "Provenance of this edge",
+  children: [
+    { name: "direct", type: "List[String]", description: "Datasets that directly contributed this relationship" },
+    { name: "indirect", type: "List[String]", description: "Datasets that referenced this relationship" },
+  ],
+};
+
+export const baseEdgeFields = (label, undirected, propertyChildren) => [
+  { name: "from", type: "String", description: "Source node ID (CURIE format)" },
+  { name: "to", type: "String", description: "Target node ID (CURIE format)" },
+  { name: "label", type: "String", description: `Edge type label (${label})` },
+  { name: "relation", type: "String", description: "Relation type" },
+  { name: "undirected", type: "Boolean", description: undirected ? "True" : "False" },
+  { name: "properties", type: "Struct", description: "Edge-specific properties", children: propertyChildren },
+];
+
+export const baseEdgeSchemaFields = [
+  { name: "from", type: "String", description: "Source node identifier in CURIE format" },
+  { name: "to", type: "String", description: "Target node identifier in CURIE format" },
+  { name: "label", type: "String", description: "Edge type label (e.g. DIS-GEN)" },
+  { name: "relation", type: "String", description: "Relation type (e.g. ASSOCIATED_WITH)" },
+  { name: "undirected", type: "Boolean", description: "True if the edge has no intrinsic directionality" },
+  { name: "properties", type: "String", description: "JSON-encoded edge-specific properties. Expanded to a native Struct in per-type parquet files." },
+];
+
+export const relationAssertionsField = {
+  name: "relation_assertions",
+  type: "List[Struct]",
+  description: "Every source-specific relation asserted for this node pair. OptimusKG stores one edge per node pair, so this list preserves the original assertions when sources disagree.",
+  children: [
+    { name: "source", type: "String", description: "Dataset that asserted this relation" },
+    { name: "relation", type: "String", description: "Relation asserted by that dataset" },
+  ],
+};
+
+export const relationConflictField = {
+  name: "relation_conflict",
+  type: "Boolean",
+  description: "True when relation_assertions contains mutually exclusive relations (e.g. INDICATION and CONTRAINDICATION), meaning the sources genuinely disagree.",
+};
+
+export const onlySources = [sourcesField];
+
+export const anaAnaFields = baseEdgeFields("ANA-ANA", false, onlySources);
+export const bpoBpoFields = baseEdgeFields("BPO-BPO", false, onlySources);
+export const ccoCcoFields = baseEdgeFields("CCO-CCO", false, onlySources);
+export const disDisFields = baseEdgeFields("DIS-DIS", false, onlySources);
+export const genGenFields = baseEdgeFields("GEN-GEN", true, onlySources);
+export const mfnMfnFields = baseEdgeFields("MFN-MFN", false, onlySources);
+export const pwyGenFields = baseEdgeFields("PWY-GEN", true, onlySources);
+export const pwyPwyFields = baseEdgeFields("PWY-PWY", false, onlySources);
+export const phePheFields = baseEdgeFields("PHE-PHE", false, onlySources);
+
+export const assocProperties = [
+  { name: "evidence_score", type: "Float64", description: "Aggregated association evidence score" },
+  { name: "evidence_count", type: "Int64", description: "Number of evidence items supporting the association" },
+  { name: "evidence_index", type: "Float64", description: "Combined evidence index (Open Targets)" },
+  { name: "disease_specificity_index", type: "Float64", description: "DSI, specificity of the gene to this disease" },
+  { name: "disease_pleiotropy_index", type: "Float64", description: "DPI, number of disease classes the gene is associated with" },
+  { name: "disgenet_score", type: "Float64", description: "DisGeNET gene–disease association score" },
+  { name: "year_initial", type: "String", description: "Year of the earliest supporting publication" },
+  { name: "year_final", type: "String", description: "Year of the most recent supporting publication" },
+  { name: "number_of_pmids", type: "Int16", description: "Number of supporting PubMed publications" },
+  { name: "number_of_snps", type: "Int16", description: "Number of supporting SNPs (GWAS evidence)" },
+  sourcesField,
+];
+
+export const disGenFields = baseEdgeFields("DIS-GEN", true, assocProperties);
+export const pheGenFields = baseEdgeFields("PHE-GEN", false, assocProperties);
+
+export const drugDiseaseProperties = [
+  { name: "highest_clinical_trial_phase", type: "Float64", description: "Highest clinical trial phase for this indication" },
+  { name: "structure_id", type: "String", description: "DrugCentral structure ID" },
+  { name: "drug_disease_id", type: "String", description: "DrugCentral drug–disease identifier" },
+  { name: "reference_ids", type: "List[String]", description: "Supporting reference identifiers" },
+  sourcesField,
+  relationAssertionsField,
+  relationConflictField,
+];
+
+export const drgDisFields = baseEdgeFields("DRG-DIS", true, drugDiseaseProperties);
+
+export const drgDrgFields = baseEdgeFields("DRG-DRG", false, [
+  { name: "interaction_description", type: "String", description: "Description of the drug–drug interaction" },
+  sourcesField,
+  relationAssertionsField,
+  relationConflictField,
+]);
+
+export const drgGenFields = baseEdgeFields("DRG-GEN", false, [
+  { name: "mechanisms_of_action", type: "List[String]", description: "Mechanism of action descriptions" },
+  { name: "source_ids", type: "List[String]", description: "Source-specific interaction identifiers" },
+  { name: "source_urls", type: "List[String]", description: "URLs to source evidence records" },
+  sourcesField,
+  relationAssertionsField,
+  relationConflictField,
+]);
+
+export const drgPheFields = baseEdgeFields("DRG-PHE", true, [
+  { name: "highest_clinical_trial_phase", type: "Float64", description: "Highest clinical trial phase" },
+  { name: "structure_id", type: "String", description: "DrugCentral structure ID" },
+  { name: "drug_disease_id", type: "String", description: "DrugCentral drug–disease identifier" },
+  { name: "reference_ids", type: "List[String]", description: "Supporting reference identifiers" },
+  sourcesField,
+  relationAssertionsField,
+  relationConflictField,
+]);
+
+export const drgBpoFields = baseEdgeFields("DRG-BPO", true, [
+  { name: "highest_clinical_trial_phase", type: "Float64", description: "Highest clinical trial phase for this indication" },
+  { name: "reference_ids", type: "List[String]", description: "Supporting reference identifiers" },
+  sourcesField,
+]);
+
+export const goAnnotationProperties = [
+  { name: "evidence", type: "List[String]", description: "GO evidence codes (e.g. IDA, IMP, TAS)" },
+  { name: "gene_product", type: "List[String]", description: "Gene product IDs annotated to this term" },
+  { name: "eco_ids", type: "List[String]", description: "Evidence & Conclusion Ontology (ECO) IDs" },
+  sourcesField,
+];
+
+export const bpoGenFields = baseEdgeFields("BPO-GEN", true, goAnnotationProperties);
+export const ccoGenFields = baseEdgeFields("CCO-GEN", true, goAnnotationProperties);
+export const mfnGenFields = baseEdgeFields("MFN-GEN", true, goAnnotationProperties);
+
+export const anaGenFields = baseEdgeFields("ANA-GEN", true, [
+  { name: "expression_rank", type: "Int32", description: "Bgee expression rank score (lower = higher expression)" },
+  { name: "call_quality", type: "String", description: "Expression call quality (gold/silver)" },
+  sourcesField,
+]);
+
+export const disPheFields = baseEdgeFields("DIS-PHE", true, [
+  { name: "aspect", type: "List[String]", description: "HPO annotation aspect (P=phenotypic, I=inheritance, etc.)" },
+  { name: "evidence_type", type: "List[String]", description: "Evidence type codes (e.g. IEA, PCS, TAS)" },
+  { name: "frequency", type: "List[String]", description: "Phenotype frequency annotations" },
+  { name: "onset", type: "List[String]", description: "Age of onset annotations" },
+  { name: "modifiers", type: "List[String]", description: "Clinical modifier annotations" },
+  { name: "sexes", type: "List[String]", description: "Sex-specific annotations" },
+  { name: "qualifier_not", type: "Boolean", description: "True if phenotype is explicitly absent" },
+  { name: "bio_curation", type: "List[String]", description: "Biocuration provenance entries" },
+  { name: "references", type: "List[String]", description: "Supporting publication or database references" },
+  sourcesField,
+  relationAssertionsField,
+  relationConflictField,
+]);
+
+export const exposureProperties = [
+  { name: "evidence_count", type: "UInt32", description: "Number of evidence entries" },
+  { name: "number_of_receptors", type: "Int64", description: "Number of receptor/study participants" },
+  { name: "receptors", type: "List[String]", description: "Receptor identifiers (e.g. cell line, organism)" },
+  { name: "receptor_notes", type: "List[String]", description: "Free-text notes on receptors" },
+  { name: "smoking_statuses", type: "List[String]", description: "Smoking status of study subjects" },
+  { name: "sexes", type: "List[String]", description: "Sex of study subjects" },
+  { name: "races", type: "List[String]", description: "Race/ethnicity of study subjects" },
+  { name: "methods", type: "List[String]", description: "Measurement methods used" },
+  { name: "mediums", type: "List[String]", description: "Biological mediums measured (e.g. blood, urine)" },
+  { name: "detection_limit", type: "List[String]", description: "Lower limit of detection values" },
+  { name: "detection_limit_uom", type: "List[String]", description: "Units of detection limit values" },
+  { name: "detection_frequency", type: "List[String]", description: "Detection frequency values" },
+  { name: "age_entries", type: "UInt32", description: "Number of age-stratified entries" },
+  { name: "age_range_values", type: "List[String]", description: "Age range values for subjects" },
+  { name: "age_mean_values", type: "List[String]", description: "Mean age values" },
+  { name: "age_median_values", type: "List[String]", description: "Median age values" },
+  { name: "age_point_values", type: "List[String]", description: "Point age values" },
+  { name: "age_open_range_values", type: "List[String]", description: "Open-ended age range values" },
+  { name: "study_countries", type: "List[String]", description: "Countries where studies were conducted" },
+  { name: "states_or_provinces", type: "List[String]", description: "States or provinces of study" },
+  { name: "city_town_region_areas", type: "List[String]", description: "City/town/region of study" },
+  { name: "outcome_relationships", type: "List[String]", description: "Observed outcome relationships" },
+  { name: "exposure_event_notes", type: "List[String]", description: "Notes on the exposure event" },
+  { name: "exposure_outcome_notes", type: "List[String]", description: "Notes on the exposure outcome" },
+  { name: "references", type: "List[String]", description: "Supporting literature references" },
+  { name: "associated_study_titles", type: "List[String]", description: "Titles of associated studies" },
+  { name: "enrollment_start_years", type: "List[String]", description: "Study enrollment start years" },
+  { name: "enrollment_end_years", type: "List[String]", description: "Study enrollment end years" },
+  { name: "study_factors", type: "List[String]", description: "Study design factors" },
+  { name: "assay_notes", type: "List[String]", description: "Notes on the assay used" },
+  sourcesField,
+];
+
+export const expBpoFields = baseEdgeFields("EXP-BPO", true, exposureProperties);
+export const expCcoFields = baseEdgeFields("EXP-CCO", true, exposureProperties);
+export const expDisFields = baseEdgeFields("EXP-DIS", false, exposureProperties);
+export const expExpFields = baseEdgeFields("EXP-EXP", false, exposureProperties);
+export const expGenFields = baseEdgeFields("EXP-GEN", false, exposureProperties);
+export const expMfnFields = baseEdgeFields("EXP-MFN", true, exposureProperties);
+
+OptimusKG encodes **27 edge types** connecting the node types across molecular, clinical, anatomical, and environmental domains.
+
+| Label | Relation(s) | Count |
+| --- | --- | --: |
+| `DIS-GEN` | `ASSOCIATED_WITH` | 9,734,774 |
+| `ANA-GEN` | `EXPRESSION_PRESENT`, `EXPRESSION_ABSENT` | 8,787,955 |
+| `DRG-DRG` | `SYNERGISTIC_INTERACTION`, `PARENT` | 1,345,376 |
+| `PHE-GEN` | `ASSOCIATED_WITH` | 793,279 |
+| `GEN-GEN` | `INTERACTS_WITH` | 327,924 |
+| `DIS-PHE` | `PHENOTYPE_PRESENT` | 157,144 |
+| `BPO-GEN` | `INTERACTS_WITH` | 158,410 |
+| `DRG-DIS` | `INDICATION`, `CONTRAINDICATION`, `OFF_LABEL_USE` | 70,380 |
+| `MFN-GEN` | `INTERACTS_WITH` | 90,933 |
+| `DRG-PHE` | `ADVERSE_DRUG_REACTION`, `ASSOCIATED_WITH`, `CONTRAINDICATION`, `INDICATION`, `OFF_LABEL_USE` | 13,758 |
+| `PWY-GEN` | `INTERACTS_WITH` | 46,977 |
+| `BPO-BPO` | `IS_A` | 44,494 |
+| `DIS-DIS` | `PARENT` | 47,892 |
+| `CCO-GEN` | `INTERACTS_WITH` | 105,309 |
+| `DRG-GEN` | `ACTIVATOR`, `AGONIST`, `ALLOSTERIC_ANTAGONIST`, `ANTAGONIST`, `ANTISENSE_INHIBITOR`, `BINDING_AGENT`, `BLOCKER`, `CARRIER`, `CROSS_LINKING_AGENT`, `DEGRADER`, `DISRUPTING_AGENT`, `ENZYME`, `EXOGENOUS_GENE`, `EXOGENOUS_PROTEIN`, `HYDROLYTIC_ENZYME`, `INHIBITOR`, `INVERSE_AGONIST`, `MODULATOR`, `NEGATIVE_ALLOSTERIC_MODULATOR`, `NEGATIVE_MODULATOR`, `OPENER`, `OTHER`, `PARTIAL_AGONIST`, `POSITIVE_ALLOSTERIC_MODULATOR`, `POSITIVE_MODULATOR`, `PROTEOLYTIC_ENZYME`, `RELEASING_AGENT`, `RNAI_INHIBITOR`, `STABILISER`, `SUBSTRATE`, `TARGET`, `TRANSPORTER`, `VACCINE_ANTIGEN` | 36,611 |
+| `PHE-PHE` | `PARENT` | 26,121 |
+| `MFN-MFN` | `IS_A` | 12,587 |
+| `PWY-PWY` | `PARENT` | 2,819 |
+| `EXP-GEN` | `INTERACTS_WITH` | 2,989 |
+| `EXP-DIS` | `LINKED_TO` | 2,391 |
+| `EXP-EXP` | `PARENT` | 2,443 |
+| `EXP-BPO` | `INTERACTS_WITH` | 2,260 |
+| `ANA-ANA` | `PARENT` | 17,082 |
+| `CCO-CCO` | `IS_A` | 4,639 |
+| `EXP-MFN` | `INTERACTS_WITH` | 47 |
+| `EXP-CCO` | `INTERACTS_WITH` | 13 |
+| `DRG-BPO` | `INDICATION` | 62 |
+
+All edges share the same base schema in the unified `edges.parquet` and `largest_connected_component_edges.parquet` tables:
+
+<DocsSchemaTree fields={baseEdgeSchemaFields} />
+
+<Callout>
+  In the stratified per-type parquet files (`edges/<label>.parquet`), `properties` is expanded into native typed columns as a Polars `Struct`.
+</Callout>
+
+## One edge per node pair
+
+OptimusKG guarantees **at most one edge per (`from`, `to`, `label`) triple**. This
+keeps traversal simple: a path query never has to decide which of several
+parallel edges to follow, and degree statistics are well defined.
+
+When several sources describe the same node pair with different relation types,
+the `relation` column is resolved deterministically: the relation with the
+lowest `RELATION_PRIORITY` wins, ties are broken alphabetically. Resolution is
+order-independent and reproducible across runs.
+
+Collapsing is **not** lossy. Every edge also carries:
+
+- `properties.relation_assertions` — the complete list of `{source, relation}`
+  statements contributed by each upstream database.
+- `properties.relation_conflict` — `true` when those assertions include
+  mutually exclusive relations.
+
+This matters because some disagreements are biologically real rather than
+noise. An `INDICATION` and a `CONTRAINDICATION` between the same drug and
+disease are semantically distinct statements that may both be valid under
+different contexts (dose, population, comorbidity, or line of therapy). Rather
+than discarding one, OptimusKG surfaces the representative relation and keeps
+both assertions addressable:
+
+```python
+import polars as pl
+
+edges = pl.read_parquet("edges/drug_disease.parquet")
+
+# Edges where sources genuinely disagree.
+conflicting = edges.filter(pl.col("properties").struct.field("relation_conflict"))
+
+# Recover the original per-source statements.
+conflicting.select(
+    "from",
+    "to",
+    "relation",
+    pl.col("properties").struct.field("relation_assertions"),
+)
+```
+
+In the current release, 3,826 source-specific assertions are retained that a
+priority-only collapse would have dropped, including 339 drug–disease pairs
+asserted as both an indication and a contraindication, and 191 drug–phenotype
+pairs where an entire source statement (33 of them contraindications) was
+previously discarded along with its provenance.
+
+<Callout type="warn">
+  For clinical or safety-sensitive analyses, read `relation_assertions` rather
+  than `relation` alone, and treat `relation_conflict = true` edges as requiring
+  source-level review.
+</Callout>
+
+---
+
+## Anatomy-Anatomy
+
+<DocsSchemaTree fields={anaAnaFields} />
+
+---
+
+## Anatomy-Gene
+
+<DocsSchemaTree fields={anaGenFields} />
+
+---
+
+## Biological Process-Biological Process
+
+<DocsSchemaTree fields={bpoBpoFields} />
+
+---
+
+## Biological Process-Gene
+
+<DocsSchemaTree fields={bpoGenFields} />
+
+---
+
+## Cellular Component-Cellular Component
+
+<DocsSchemaTree fields={ccoCcoFields} />
+
+---
+
+## Cellular Component-Gene
+
+<DocsSchemaTree fields={ccoGenFields} />
+
+---
+
+## Disease-Disease
+
+<DocsSchemaTree fields={disDisFields} />
+
+---
+
+## Disease-Gene
+
+<DocsSchemaTree fields={disGenFields} />
+
+---
+
+## Disease-Phenotype
+
+<DocsSchemaTree fields={disPheFields} />
+
+---
+
+## Drug-Biological Process
+
+<DocsSchemaTree fields={drgBpoFields} />
+
+---
+
+## Drug-Disease
+
+<DocsSchemaTree fields={drgDisFields} />
+
+---
+
+## Drug-Drug
+
+<DocsSchemaTree fields={drgDrgFields} />
+
+---
+
+## Drug-Gene
+
+<DocsSchemaTree fields={drgGenFields} />
+
+---
+
+## Drug-Phenotype
+
+<DocsSchemaTree fields={drgPheFields} />
+
+---
+
+## Exposure-Biological Process
+
+<DocsSchemaTree fields={expBpoFields} />
+
+---
+
+## Exposure-Cellular Component
+
+<DocsSchemaTree fields={expCcoFields} />
+
+---
+
+## Exposure-Disease
+
+<DocsSchemaTree fields={expDisFields} />
+
+---
+
+## Exposure-Exposure
+
+<DocsSchemaTree fields={expExpFields} />
+
+---
+
+## Exposure-Gene
+
+<DocsSchemaTree fields={expGenFields} />
+
+---
+
+## Exposure-Molecular Function
+
+<DocsSchemaTree fields={expMfnFields} />
+
+---
+
+## Gene-Gene
+
+<DocsSchemaTree fields={genGenFields} />
+
+---
+
+## Molecular Function-Gene
+
+<DocsSchemaTree fields={mfnGenFields} />
+
+---
+
+## Molecular Function-Molecular Function
+
+<DocsSchemaTree fields={mfnMfnFields} />
+
+---
+
+## Pathway-Gene
+
+<DocsSchemaTree fields={pwyGenFields} />
+
+---
+
+## Pathway-Pathway
+
+<DocsSchemaTree fields={pwyPwyFields} />
+
+---
+
+## Phenotype-Gene
+
+<DocsSchemaTree fields={pheGenFields} />
+
+---
+
+## Phenotype-Phenotype
+
+<DocsSchemaTree fields={phePheFields} />
+
+<Cards>
+  <Card title="OptimusKG Client" href="/docs/optimuskg-client" />
+  <Card title="Nodes" href="/docs/graph-schema/nodes" />
+</Cards>

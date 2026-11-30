@@ -1,0 +1,19 @@
+{
+ "code": "F-1",
+ "created_time": "2026-11-29T19:34:04.608530Z",
+ "event_type": "finding.created",
+ "evidence": "reference/optimuskg/docs/graph-schema/edges.mdx:236-288",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "418ef1dc",
+ "metric": null,
+ "observation": "OptimusKG retains 339 drug-disease pairs asserted as both an indication and a contraindication and tells clinical readers to read relation_assertions rather than the collapsed relation; the disagreement is disclosed but not the subject.",
+ "references": [],
+ "subject": "F-1",
+ "title": "Disagreement is the showcase"
+}

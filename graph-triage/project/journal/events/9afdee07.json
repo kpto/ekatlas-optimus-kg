@@ -1,0 +1,19 @@
+{
+ "code": "F-3",
+ "created_time": "2026-11-29T20:13:34.529484Z",
+ "event_type": "finding.created",
+ "evidence": "DuckDB over sources/open_targets/drug_indication: sum(len(indications))=61629, distinct (id, disease)=59055; built drug_disease had 2574 duplicate build keys before deduplication.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "9afdee07",
+ "metric": null,
+ "observation": "Open Targets drug_indication states the same drug-disease pair more than once; a raw nested expansion produced 61629 rows over 59055 distinct pairs.",
+ "references": [],
+ "subject": "F-3",
+ "title": "Open Targets drug_indication states the same drug-disease pair more than once; a raw nested expansion produced 61629 rows over 59055 distinct pairs."
+}

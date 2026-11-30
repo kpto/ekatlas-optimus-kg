@@ -1,0 +1,16 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "---Getting Started---",
+    "index",
+    "optimuskg-client",
+    "graph-schema",
+    "---Community---",
+    "mcp-bundle",
+    "showcase",
+    "---About---",
+    "citation",
+    "license",
+    "funding"
+  ]
+}

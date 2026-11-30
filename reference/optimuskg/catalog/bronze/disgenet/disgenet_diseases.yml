@@ -1,0 +1,25 @@
+bronze.disgenet.diseases:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/disgenet/diseases.parquet
+  load_args:
+    schema:
+      gene_id: pl.String
+      gene_symbol: pl.String
+      dsi: pl.Float64
+      dpi: pl.String
+      disease_id: pl.String
+      disease_name: pl.String
+      disease_type: pl.String
+      disease_class: pl.String
+      disease_semantic_type: pl.String
+      score: pl.Float64
+      ei: pl.Float64
+      year_initial: pl.String
+      year_final: pl.String
+      nof_pmids: pl.String
+      nof_snps: pl.String
+      source: pl.String
+  metadata:
+    checksum: cfe94f54a8a274b91183f62a952152de
+    kedro-viz:
+      layer: bronze

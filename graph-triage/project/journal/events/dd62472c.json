@@ -1,0 +1,19 @@
+{
+ "code": "F-7",
+ "created_time": "2026-11-29T20:17:05.578940Z",
+ "event_type": "finding.created",
+ "evidence": "grep record count vs distinct build_key count in build/graph.jsonl",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "dd62472c",
+ "metric": null,
+ "observation": "Several bindings emit a node from many rows (a disease from each of its associations), so without the de-duplication guard the build produced records that shared one build key: 129,440 disease records for 12,221 distinct keys.",
+ "references": [],
+ "subject": "F-7",
+ "title": "Duplicate node records"
+}

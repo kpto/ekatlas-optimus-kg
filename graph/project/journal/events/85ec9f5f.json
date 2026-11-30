@@ -1,0 +1,19 @@
+{
+ "code": "F-5",
+ "created_time": "2026-11-29T20:13:26.690037Z",
+ "event_type": "finding.created",
+ "evidence": "sources/ctd/CTD_exposure_events.csv.gz lines 1-27; DuckDB read_csv strict fails at line 97107",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "85ec9f5f",
+ "metric": null,
+ "observation": "The CTD exposure-events CSV opens with 26 banner lines, its header sits on line 27 prefixed with '# ', and a few free-text fields carry unbalanced quoting that aborts a strict read.",
+ "references": [],
+ "subject": "F-5",
+ "title": "The CTD exposure-events CSV opens with 26 banner lines, its header sits on line 27 prefixed with '# ', and a few free-text fields carry unbalanced quoting that aborts a strict read."
+}

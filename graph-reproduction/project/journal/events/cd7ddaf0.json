@@ -1,0 +1,19 @@
+{
+ "based_revision": "3af0b74a",
+ "change": null,
+ "code": "P-10",
+ "created_time": "2026-11-29T23:05:08.782848Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "cd7ddaf0",
+ "rationale": "Replace the cross-domain-connection purpose with the canonicalization purpose: make the pinned sources jointly addressable in one identity, relation and schema space (one key per entity, at most one edge per pair, one schema per property), with the equivalences declared and judgeable. Add claims for the canonical identity space and limitations that an equivalence is a claim, unmapped identifiers stay native, and the canonical relation is one representative with disagreements flagged.",
+ "references": [],
+ "subject": "graph:optimus_kg purpose",
+ "title": "Root purpose: canonicalization"
+}

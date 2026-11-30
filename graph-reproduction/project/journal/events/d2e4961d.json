@@ -1,0 +1,19 @@
+{
+ "code": "F-3",
+ "created_time": "2026-11-29T19:33:59.957058Z",
+ "event_type": "finding.created",
+ "evidence": "~/Repos/OptimusKG/.../bronze/opentargets/disease.py unique(subset=[name])",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "d2e4961d",
+ "metric": null,
+ "observation": "The Open Targets bronze step dedups diseases by name (a TODO notes two ids can share a name), so identity is treated as the label rather than the CURIE.",
+ "references": [],
+ "subject": "F-3",
+ "title": "Name used as disease identity"
+}

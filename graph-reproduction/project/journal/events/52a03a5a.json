@@ -1,0 +1,19 @@
+{
+ "code": "F-24",
+ "created_time": "2026-11-30T01:01:51.378696Z",
+ "event_type": "finding.created",
+ "evidence": "verify_evidence.py after the naive transform: RESULT FAIL, 0 unresolved endpoints? no, 10,139; gene rows 64,564. After casting: gene rows 83,454 and RESULT PASS.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "52a03a5a",
+ "metric": null,
+ "observation": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies a row-dropping effect, so the binding dropped every gene whose array was null (gene nodes fell 83,454 -> 64,564) and 10,139 edge endpoints stopped resolving. Casting the nullable array to a non-null array before transform_items keeps the SQL null-safe (list_transform of NULL is NULL) and drops no rows.",
+ "references": [],
+ "subject": "F-24",
+ "title": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies a row-dropping effect, so the binding dropped every gene whose array was null (gene nodes fell 83,454 -> 64,564) and 10,139 edge endpoints stopped resolving. Casting the nullable array to a non-null array before transform_items keeps the SQL null-safe (list_transform of NULL is NULL) and drops no rows."
+}

@@ -1,0 +1,19 @@
+{
+ "code": "F-5",
+ "created_time": "2026-11-29T20:13:35.222071Z",
+ "event_type": "finding.created",
+ "evidence": "DuckDB left join sources/onsides/extracted/csv/high_confidence.csv to vocab_meddra_adverse_effect.csv: 574 matches, 89 unmatched; built drug_phenotype had 89 dangling target keys before a reaction-keyed term relation was added.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "53df6235",
+ "metric": null,
+ "observation": "89 of the 663 OnSIDES high-confidence effect identifiers are absent from the shipped MedDRA vocabulary, so the phenotype nodes for this family cannot be keyed from the vocabulary alone.",
+ "references": [],
+ "subject": "F-5",
+ "title": "89 of the 663 OnSIDES high-confidence effect identifiers are absent from the shipped MedDRA vocabulary, so the phenotype nodes for this family cannot be keyed from the vocabulary alone."
+}

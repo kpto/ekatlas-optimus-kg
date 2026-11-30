@@ -1,0 +1,15 @@
+bronze.onsides.high_confidence:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/onsides/high_confidence.parquet
+  load_args:
+    schema:
+      ingredient_id: pl.String
+      effect_meddra_id: pl.String
+      rxnorm_name: pl.String
+      rxnorm_term_type: pl.String
+      meddra_name: pl.String
+      meddra_term_type: pl.String
+  metadata:
+    checksum: ce6643ec95b984039d0be7bc87539f37
+    kedro-viz:
+      layer: bronze

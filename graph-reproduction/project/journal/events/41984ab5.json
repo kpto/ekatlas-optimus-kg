@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "cf1e2006"
+ ],
+ "code": "B-7",
+ "created_time": "2026-11-30T00:28:01.976892Z",
+ "description": {
+  "message": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "41984ab5",
+ "references": [],
+ "subject": "Design C: the property payload is carried",
+ "title": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields."
+}

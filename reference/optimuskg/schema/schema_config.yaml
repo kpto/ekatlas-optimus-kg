@@ -1,0 +1,687 @@
+# ---
+# Nodes
+# ---
+
+gene:
+  represented_as: node
+  input_label: GEN
+  properties:
+    sources: str
+    symbol: str
+    biotype: str
+    transcript_ids: str[]
+    canonical_transcript: str
+    canonical_exons: str[]
+    genomic_location: str
+    alternative_genes: str[]
+    name: str
+    hallmarks_attributes: str[]
+    cancer_hallmarks: str[]
+    synonyms: str[]
+    symbol_synonyms: str[]
+    name_synonyms: str[]
+    function_descriptions: str[]
+    subcellular_locations: str[]
+    target_class: str[]
+    obsolete_symbols: str[]
+    obsolete_names: str[]
+    constraint_scores: str[]
+    target_enabling_package: str
+    associated_proteins: str[]
+    xrefs: str[]
+    chemical_probes: str[]
+    homologues: str[]
+    tractability: str[]
+    safety_liabilities: str[]
+    transcription_start_site: int
+
+anatomy:
+  is_a: anatomical entity
+  represented_as: node
+  input_label: ANA
+  properties:
+    sources: str
+    name: str
+    definition: str
+    xrefs: str[]
+    synonyms: str[]
+    ontology: str
+
+exposure:
+  is_a: environmental exposure
+  represented_as: node
+  input_label: EXP
+  properties:
+    sources: str
+    name: str
+    source_categories: str[]
+    source_details: str
+
+drug:
+  represented_as: node
+  input_label: DRG
+  properties:
+    name: str
+    inchi_key: str
+    type: str
+    synonyms: str[]
+    description: str
+    accession_numbers: str[]
+    canonical_smiles: str
+    chemical_abstracts_service_number: str
+    unique_ingredient_identifier: str
+    black_box_warning: bool
+    year_of_first_approval: int
+    maximum_clinical_trial_phase: float
+    has_been_withdrawn: bool
+    is_approved: bool
+    trade_names: str[]
+    sources: str
+    source_ids: str[]
+    cd_id: str
+    cd_formula: str
+    cd_mol_weight: float
+    calculated_log_p: float
+    alogs: float
+    tpsa: float
+    lipinski: float
+    number_of_formulations: int
+    mol_file_base64: str
+    mol_image_base64: str
+    mrdef: str
+    enhanced_stereo: bool
+    aromatic_carbons: int
+    sp3_count: int
+    sp2_count: int
+    sp_count: int
+    halogen_count: int
+    hetero_sp2_count: int
+    rotatable_bonds: int
+    o_n: int
+    oh_nh: int
+    inchi: str
+    rgb: float
+    fda_labels: int
+    status: str
+    struct_id: str
+
+disease:
+  represented_as: node
+  input_label: DIS
+  properties:
+    sources: str
+    name: str
+    description: str
+    code: str
+    xrefs: str[]
+    exact_synonyms: str[]
+    related_synonyms: str[]
+    narrow_synonyms: str[]
+    broad_synonyms: str[]
+    obsolete_terms: str[]
+    obsolete_xrefs: str[]
+    therapeutic_areas: str[]
+    concept_ids: str[]
+    concept_names: str[]
+    umls_cui: str
+    snomed_full_names: str[]
+    cui_semantic_type: str
+    snomed_concept_ids: str[]
+
+phenotype:
+  is_a: phenotypic feature
+  represented_as: node
+  input_label: PHE
+  properties:
+    sources: str
+    name: str
+    description: str
+    code: str
+    xrefs: str[]
+    exact_synonyms: str[]
+    related_synonyms: str[]
+    narrow_synonyms: str[]
+    broad_synonyms: str[]
+    obsolete_terms: str[]
+    obsolete_xrefs: str[]
+    type: str
+    ontology: str
+    concept_ids: str[]
+    concept_names: str[]
+    umls_cui: str
+    snomed_full_names: str[]
+    cui_semantic_type: str
+    snomed_concept_ids: str[]
+
+biological process:
+  represented_as: node
+  input_label: BPO
+  properties:
+    sources: str
+    name: str
+    definition: str
+    xrefs: str[]
+    synonyms: str[]
+    ontology: str
+
+cellular component:
+  represented_as: node
+  input_label: CCO
+  properties:
+    sources: str
+    name: str
+    definition: str
+    xrefs: str[]
+    synonyms: str[]
+    ontology: str
+
+molecular function:
+  represented_as: node
+  input_label: MFN
+  properties:
+    sources: str
+    name: str
+    definition: str
+    xrefs: str[]
+    synonyms: str[]
+    ontology: str
+
+pathway:
+  represented_as: node
+  input_label: PWY
+  properties:
+    name: str
+    sources: str
+    species: str
+
+# ---
+# Edges
+# ---
+
+anatomy gene:
+  is_a: linked to
+  represented_as: edge
+  input_label: ANA-GEN
+  properties:
+    undirected: bool
+    relation: str
+    expression_rank: int
+    call_quality: str
+    sources: str
+
+anatomy anatomy:
+  is_a: related to
+  represented_as: edge
+  input_label: ANA-ANA
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+exposure disease:
+  is_a: linked to
+  represented_as: edge
+  input_label: EXP-DIS
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence_count: int
+    number_of_receptors: int
+    receptors: str[]
+    receptor_notes: str[]
+    smoking_statuses: str[]
+    age_entries: int
+    age_range_values: str[]
+    age_mean_values: str[]
+    age_median_values: str[]
+    age_point_values: str[]
+    age_open_range_values: str[]
+    sexes: str[]
+    races: str[]
+    methods: str[]
+    detection_limit: str[]
+    detection_limit_uom: str[]
+    detection_frequency: str[]
+    mediums: str[]
+    assay_notes: str[]
+    study_countries: str[]
+    states_or_provinces: str[]
+    city_town_region_areas: str[]
+    exposure_event_notes: str[]
+    outcome_relationships: str[]
+    exposure_outcome_notes: str[]
+    references: str[]
+    associated_study_titles: str[]
+    enrollment_start_years: str[]
+    enrollment_end_years: str[]
+    study_factors: str[]
+
+exposure exposure:
+  is_a: has_part
+  represented_as: edge
+  input_label: EXP-EXP
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence_count: int
+    number_of_receptors: int
+    receptors: str[]
+    receptor_notes: str[]
+    smoking_statuses: str[]
+    age_entries: int
+    age_range_values: str[]
+    age_mean_values: str[]
+    age_median_values: str[]
+    age_point_values: str[]
+    age_open_range_values: str[]
+    sexes: str[]
+    races: str[]
+    methods: str[]
+    detection_limit: str[]
+    detection_limit_uom: str[]
+    detection_frequency: str[]
+    mediums: str[]
+    assay_notes: str[]
+    study_countries: str[]
+    states_or_provinces: str[]
+    city_town_region_areas: str[]
+    exposure_event_notes: str[]
+    outcome_relationships: str[]
+    exposure_outcome_notes: str[]
+    references: str[]
+    associated_study_titles: str[]
+    enrollment_start_years: str[]
+    enrollment_end_years: str[]
+    study_factors: str[]
+
+exposure gene:
+  is_a: interacts_with
+  represented_as: edge
+  input_label: EXP-GEN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence_count: int
+    number_of_receptors: int
+    receptors: str[]
+    receptor_notes: str[]
+    smoking_statuses: str[]
+    age_entries: int
+    age_range_values: str[]
+    age_mean_values: str[]
+    age_median_values: str[]
+    age_point_values: str[]
+    age_open_range_values: str[]
+    sexes: str[]
+    races: str[]
+    methods: str[]
+    detection_limit: str[]
+    detection_limit_uom: str[]
+    detection_frequency: str[]
+    mediums: str[]
+    assay_notes: str[]
+    study_countries: str[]
+    states_or_provinces: str[]
+    city_town_region_areas: str[]
+    exposure_event_notes: str[]
+    outcome_relationships: str[]
+    exposure_outcome_notes: str[]
+    references: str[]
+    associated_study_titles: str[]
+    enrollment_start_years: str[]
+    enrollment_end_years: str[]
+    study_factors: str[]
+
+disease gene:
+  is_a: related to
+  represented_as: edge
+  input_label: DIS-GEN
+  properties:
+    undirected: bool
+    relation: str
+    evidence_score: float
+    evidence_count: int
+    disease_specificity_index: float
+    disease_pleiotropy_index: float
+    evidence_index: float
+    disgenet_score: float
+    year_initial: str
+    year_final: str
+    number_of_pmids: int
+    number_of_snps: int
+    sources: str
+
+disease disease:
+  is_a: related to
+  represented_as: edge
+  input_label: DIS-DIS
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+phenotype gene:
+  is_a: related to
+  represented_as: edge
+  input_label: PHE-GEN
+  properties:
+    undirected: bool
+    relation: str
+    evidence_score: float
+    evidence_count: int
+    disease_specificity_index: float
+    disease_pleiotropy_index: float
+    evidence_index: float
+    disgenet_score: float
+    year_initial: str
+    year_final: str
+    number_of_pmids: int
+    number_of_snps: int
+    sources: str
+
+drug gene:
+  is_a: physically interacts with
+  represented_as: edge
+  input_label: DRG-GEN
+  properties:
+    undirected: bool
+    relation: str
+    source_ids: str[]
+    source_urls: str[]
+    mechanisms_of_action: str[]
+    sources: str
+    relation_assertions: str[]
+    relation_conflict: bool
+
+drug drug:
+  is_a: physically interacts with
+  represented_as: edge
+  input_label: DRG-DRG
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    interaction_description: str
+    relation_assertions: str[]
+    relation_conflict: bool
+
+drug disease:
+  is_a: related to
+  represented_as: edge
+  input_label: DRG-DIS
+  properties:
+    undirected: bool
+    relation: str
+    reference_ids: str[]
+    sources: str
+    highest_clinical_trial_phase: float
+    structure_id: str
+    drug_disease_id: str
+    relation_assertions: str[]
+    relation_conflict: bool
+
+drug biological process:
+  is_a: related to
+  represented_as: edge
+  input_label: DRG-BPO
+  properties:
+    undirected: bool
+    relation: str
+    reference_ids: str[]
+    sources: str
+    highest_clinical_trial_phase: float
+
+drug phenotype:
+  is_a: related to
+  represented_as: edge
+  input_label: DRG-PHE
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    reference_ids: str[]
+    highest_clinical_trial_phase: float
+    structure_id: str
+    drug_disease_id: str
+    relation_assertions: str[]
+    relation_conflict: bool
+
+biological process gene:
+  is_a: regulates
+  represented_as: edge
+  input_label: BPO-GEN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence: str[]
+    gene_product: str[]
+    eco_ids: str[]
+
+cellular component gene:
+  is_a: regulates
+  represented_as: edge
+  input_label: CCO-GEN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence: str[]
+    gene_product: str[]
+    eco_ids: str[]
+
+molecular function gene:
+  is_a: regulates
+  represented_as: edge
+  input_label: MFN-GEN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence: str[]
+    gene_product: str[]
+    eco_ids: str[]
+
+pathway pathway:
+  is_a: has_part
+  represented_as: edge
+  input_label: PWY-PWY
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+pathway gene:
+  is_a: has_part
+  represented_as: edge
+  input_label: PWY-GEN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+exposure biological process:
+  is_a: related to
+  represented_as: edge
+  input_label: EXP-BPO
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence_count: int
+    number_of_receptors: int
+    receptors: str[]
+    receptor_notes: str[]
+    smoking_statuses: str[]
+    age_entries: int
+    age_range_values: str[]
+    age_mean_values: str[]
+    age_median_values: str[]
+    age_point_values: str[]
+    age_open_range_values: str[]
+    sexes: str[]
+    races: str[]
+    methods: str[]
+    detection_limit: str[]
+    detection_limit_uom: str[]
+    detection_frequency: str[]
+    mediums: str[]
+    assay_notes: str[]
+    study_countries: str[]
+    states_or_provinces: str[]
+    city_town_region_areas: str[]
+    exposure_event_notes: str[]
+    outcome_relationships: str[]
+    exposure_outcome_notes: str[]
+    references: str[]
+    associated_study_titles: str[]
+    enrollment_start_years: str[]
+    enrollment_end_years: str[]
+    study_factors: str[]
+
+exposure molecular function:
+  is_a: related to
+  represented_as: edge
+  input_label: EXP-MFN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence_count: int
+    number_of_receptors: int
+    receptors: str[]
+    receptor_notes: str[]
+    smoking_statuses: str[]
+    age_entries: int
+    age_range_values: str[]
+    age_mean_values: str[]
+    age_median_values: str[]
+    age_point_values: str[]
+    age_open_range_values: str[]
+    sexes: str[]
+    races: str[]
+    methods: str[]
+    detection_limit: str[]
+    detection_limit_uom: str[]
+    detection_frequency: str[]
+    mediums: str[]
+    assay_notes: str[]
+    study_countries: str[]
+    states_or_provinces: str[]
+    city_town_region_areas: str[]
+    exposure_event_notes: str[]
+    outcome_relationships: str[]
+    exposure_outcome_notes: str[]
+    references: str[]
+    associated_study_titles: str[]
+    enrollment_start_years: str[]
+    enrollment_end_years: str[]
+    study_factors: str[]
+    
+exposure cellular component:
+  is_a: related to
+  represented_as: edge
+  input_label: EXP-CCO
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+    evidence_count: int
+    number_of_receptors: int
+    receptors: str[]
+    receptor_notes: str[]
+    smoking_statuses: str[]
+    age_entries: int
+    age_range_values: str[]
+    age_mean_values: str[]
+    age_median_values: str[]
+    age_point_values: str[]
+    age_open_range_values: str[]
+    sexes: str[]
+    races: str[]
+    methods: str[]
+    detection_limit: str[]
+    detection_limit_uom: str[]
+    detection_frequency: str[]
+    mediums: str[]
+    assay_notes: str[]
+    study_countries: str[]
+    states_or_provinces: str[]
+    city_town_region_areas: str[]
+    exposure_event_notes: str[]
+    outcome_relationships: str[]
+    exposure_outcome_notes: str[]
+    references: str[]
+    associated_study_titles: str[]
+    enrollment_start_years: str[]
+    enrollment_end_years: str[]
+    study_factors: str[]
+
+
+cellular component cellular component:
+  is_a: has_part
+  represented_as: edge
+  input_label: CCO-CCO
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+biological process biological process:
+  is_a: has_part
+  represented_as: edge
+  input_label: BPO-BPO
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+molecular function molecular function:
+  is_a: has_part
+  represented_as: edge
+  input_label: MFN-MFN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+disease phenotype:
+  is_a: related to
+  represented_as: edge
+  input_label: DIS-PHE
+  properties:
+    undirected: bool
+    relation: str
+    aspect: str[]
+    bio_curation: str[]
+    evidence_type: str[]
+    frequency: str[]
+    modifiers: str[]
+    onset: str[]
+    qualifier_not: bool
+    references: str[]
+    sexes: str[]
+    sources: str
+    relation_assertions: str[]
+    relation_conflict: bool
+
+phenotype phenotype:
+  is_a: has_part
+  represented_as: edge
+  input_label: PHE-PHE
+  properties:
+    undirected: bool
+    relation: str
+    sources: str
+
+gene gene:
+  is_a: related to
+  represented_as: edge
+  input_label: GEN-GEN
+  properties:
+    undirected: bool
+    relation: str
+    sources: str

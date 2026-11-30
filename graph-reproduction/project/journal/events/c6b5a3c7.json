@@ -1,0 +1,19 @@
+{
+ "code": "F-15",
+ "created_time": "2026-11-29T23:02:41.427657Z",
+ "event_type": "finding.created",
+ "evidence": "duckdb over disease.parquet (unnest dbXRefs) and curated_gene_disease_associations.tsv: crosswalk 16,214 rows / 15,561 diseases / 15,406 umls / 791 many-to-one; DisGeNET 6,006 of 11,181 ids and 54,510 of 84,038 rows covered.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "c6b5a3c7",
+ "metric": null,
+ "observation": "The disease identity crosswalk (Open Targets dbXRefs UMLS -> Open Targets disease id) has 16,214 rows covering 15,561 of 38,959 Open Targets diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open Targets disease id. DisGeNET names 11,181 distinct disease ids, of which 6,006 (54%) are covered; 54,510 of 84,038 DisGeNET rows resolve to an Open Targets disease id and the rest keep their UMLS id.",
+ "references": [],
+ "subject": "F-15",
+ "title": "The disease identity crosswalk (Open Targets dbXRefs UMLS -> Open Targets disease id) has 16,214 rows covering 15,561 of 38,959 Open Targets diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open Targets disease id. DisGeNET names 11,181 distinct disease ids, of which 6,006 (54%) are covered; 54,510 of 84,038 DisGeNET rows resolve to an Open Targets disease id and the rest keep their UMLS id."
+}

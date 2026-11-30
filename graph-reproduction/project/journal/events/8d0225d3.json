@@ -1,0 +1,19 @@
+{
+ "based_revision": "41984ab5",
+ "change": null,
+ "code": "P-25",
+ "created_time": "2026-11-30T01:02:00.143141Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8d0225d3",
+ "rationale": "Split the HPO synonym array by its statement predicate into exact/related/narrow/broad synonyms on the phenotype record; bind the Reactome species on the pathway record; bind the CTD stressor source category and details on the exposure record; and state the anatomy ontology as the identifier namespace.",
+ "references": [],
+ "subject": "graph:phenotype synonym groups + pathway species + exposure source fields + anatomy ontology",
+ "title": "Remaining accessible property payload"
+}

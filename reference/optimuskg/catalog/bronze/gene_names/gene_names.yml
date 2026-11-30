@@ -1,0 +1,11 @@
+bronze.gene_names.gene_names:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/gene_names/gene_names.parquet
+  load_args:
+    schema:
+      ncbi_id: pl.String
+      symbol: pl.String
+  metadata:
+    checksum: 7700dbee870f7fc483934824ccf083fd
+    kedro-viz:
+      layer: bronze

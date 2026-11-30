@@ -1,0 +1,19 @@
+{
+ "code": "F-6",
+ "created_time": "2026-11-29T20:16:13.795546Z",
+ "event_type": "finding.created",
+ "evidence": "sources/open_targets/association_by_overall_indirect has 10563905 rows; DisGeNET already supplies 70385 disease_gene edges with resolving endpoints, so the family is backed without the larger file.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "3d713a71",
+ "metric": null,
+ "observation": "The disease_gene family is produced from DisGeNET alone; the Open Targets association_by_overall_indirect file (10.5M rows) is declared in the asset but not read, to keep the build bounded.",
+ "references": [],
+ "subject": "F-6",
+ "title": "The disease_gene family is produced from DisGeNET alone; the Open Targets association_by_overall_indirect file (10.5M rows) is declared in the asset but not read, to keep the build bounded."
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "37a5bde2",
+ "change": null,
+ "code": "P-4",
+ "created_time": "2026-11-29T20:13:33.275137Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9c22bdb9",
+ "rationale": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations.",
+ "references": [],
+ "subject": "project/modules/{obo_json,prime_kg,reactome,ctd}.py + manifest.py",
+ "title": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations."
+}

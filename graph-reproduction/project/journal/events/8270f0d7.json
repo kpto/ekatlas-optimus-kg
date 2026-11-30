@@ -1,0 +1,19 @@
+{
+ "based_revision": "3af0b74a",
+ "change": null,
+ "code": "P-13",
+ "created_time": "2026-11-29T23:05:13.383304Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8270f0d7",
+ "rationale": "Remap the DisGeNET curated associations through the gene and disease crosswalks before binding: a private stage resolves the gene, the published relation resolves the disease, and each row carries canonical endpoints where the crosswalks resolve them and the native identifier otherwise. Rebind the DisGeNET gene node, disease node, phenotype node, DIS-GEN edge and PHE-GEN edge to it, so a DisGeNET edge and an Open Targets edge meet on the same gene and disease nodes.",
+ "references": [],
+ "subject": "relation:derived:disgenet_canonical + bindings",
+ "title": "Rebind DisGeNET to the canonical space"
+}

@@ -1,0 +1,19 @@
+{
+ "code": "F-10",
+ "created_time": "2026-11-29T20:31:50.462259Z",
+ "event_type": "finding.created",
+ "evidence": "sources/primekg/kg.csv; exposure_protein x_type distribution exposure 1212 / gene_protein 1212",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "0840e229",
+ "metric": null,
+ "observation": "PrimeKG stores several exposure relations in both directions: exposure_protein, exposure_bioprocess, exposure_molfunc, exposure_cellcomp and exposure_disease each carry one row per direction, with x_type alternating between the exposure and the other endpoint. An edge reader that assumes x is the exposure emits half its rows reversed and references non-exposure keys.",
+ "references": [],
+ "subject": "F-10",
+ "title": "PrimeKG stores several exposure relations in both directions: exposure_protein, exposure_bioprocess, exposure_molfunc, exposure_cellcomp and exposure_disease each carry one row per direction, with x_type alternating between the exposure and the other endpoint. An edge reader that assumes x is the exposure emits half its rows reversed and references non-exposure keys."
+}

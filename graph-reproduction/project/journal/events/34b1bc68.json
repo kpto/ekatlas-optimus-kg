@@ -1,0 +1,19 @@
+{
+ "code": "F-26",
+ "created_time": "2026-11-30T15:11:49.169001Z",
+ "event_type": "finding.created",
+ "evidence": "pytest 10 passed; pyright 0; ekatlas run nodes 279044 edges 21377516; verify_evidence PASS; property_coverage 274/459",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "34b1bc68",
+ "metric": null,
+ "observation": "Reproduction verified at 274/459 property keys (59%), one edge per pair, 0 unresolved endpoints; adds per-component Parquet tables and a largest-connected-component output.",
+ "references": [],
+ "subject": "F-26",
+ "title": "Working state: range + release-format parity"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "01618e45"
+ ],
+ "code": "B-2",
+ "created_time": "2026-11-29T20:13:47.573168Z",
+ "description": {
+  "message": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "6fc3c5ba",
+ "references": [],
+ "subject": "B-2",
+ "title": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node."
+}

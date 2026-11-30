@@ -1,0 +1,12 @@
+bronze.ontology.go_relations:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/ontology/go_relations.parquet
+  load_args:
+    schema:
+      tail: pl.String
+      edge_type: pl.String
+      head: pl.String
+  metadata:
+    checksum: 254eaef4a668ea0cf3fc71f6a3d7b976
+    kedro-viz:
+      layer: bronze

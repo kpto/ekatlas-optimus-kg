@@ -1,0 +1,19 @@
+{
+ "code": "F-2",
+ "created_time": "2026-11-29T19:33:59.611995Z",
+ "event_type": "finding.created",
+ "evidence": "~/Repos/OptimusKG/optimuskg/pipelines/silver/nodes/constants.py:262-450",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "5b041ca3",
+ "metric": null,
+ "observation": "One edge per endpoint pair; relation chosen by lowest RELATION_PRIORITY, ties alphabetical; assertions retained and conflict flagged. The rule lives in pipeline code, not in the declarations.",
+ "references": [],
+ "subject": "F-2",
+ "title": "Collapse is hidden as policy"
+}

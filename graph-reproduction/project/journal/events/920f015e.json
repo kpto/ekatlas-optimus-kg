@@ -1,0 +1,19 @@
+{
+ "code": "F-7",
+ "created_time": "2026-11-29T20:13:27.388661Z",
+ "event_type": "finding.created",
+ "evidence": "sources/open_targets/drug_indication/*.parquet; paper optimuskg.md:163,280 (DRG-BPO count 62)",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "920f015e",
+ "metric": null,
+ "observation": "Open Targets drug_indication carries 63 distinct GO-keyed indications, which are physiological processes rather than diseases; they are the source of the drug-biological-process family.",
+ "references": [],
+ "subject": "F-7",
+ "title": "Open Targets drug_indication carries 63 distinct GO-keyed indications, which are physiological processes rather than diseases; they are the source of the drug-biological-process family."
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "38f125e6",
+ "change": null,
+ "code": "P-18",
+ "created_time": "2026-11-29T23:45:32.440577Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e48b2c58",
+ "rationale": "Apply OptimusKG's relation-space invariant as a declared step: one edge per ordered endpoint pair, with the representative relation chosen by the recovered priority (lowest wins, ties alphabetical), the union of contributing sources, the retained 'source|relation' assertions, and a conflict flag for two members of a mutually-exclusive group. The priority table and conflict groups are the operation's declared definition, passed into the plan so ekatlas workflow shows them. It is a project-local Planner + StepExecutor, not a post-build script and not MergingPlanner (which only takes a per-column minimum and cannot union); it replaces the per-edge merging of drug_gene.",
+ "references": [],
+ "subject": "modules:relation_collapse (Planner + StepExecutor)",
+ "title": "Declare the relation-space collapse"
+}

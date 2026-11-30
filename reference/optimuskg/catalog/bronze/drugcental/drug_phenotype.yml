@@ -1,0 +1,14 @@
+bronze.drugcentral.drug_phenotype:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/drugcentral/drug_phenotype.parquet
+  load_args:
+    schema:
+      from: pl.String
+      to: pl.String
+      structure_id: pl.String
+      drug_disease_id: pl.String
+      relationship_name: pl.String
+  metadata:
+    checksum: e539d06baa58e506129dad98867a7bdc
+    kedro-viz:
+      layer: bronze

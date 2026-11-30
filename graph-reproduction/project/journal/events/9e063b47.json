@@ -1,0 +1,24 @@
+{
+ "based_proposals": [
+  "64eaca9b",
+  "fca3b9b0",
+  "8d0225d3"
+ ],
+ "code": "B-8",
+ "created_time": "2026-11-30T01:09:20.911855Z",
+ "description": {
+  "message": "Carried the Open Targets target structures on the gene record (genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes, cancer hallmarks) via a cast that keeps the transform null-safe and drops no rows; added a project-local DrugCentral PostgreSQL-dump decoder (structures + identifier COPY blocks) and a derived relation joining them on struct_id to key each structure's descriptors by ChEMBL, bound to the drug record; split the HPO synonyms by predicate on the phenotype record; and added the Reactome species, CTD source category/details and the anatomy ontology. Evidence: property_coverage 222/459 (48%) -> 271/459 (59%); gene 9->28/28, drug 12->34/38, phenotype 5->9/19, anatomy 6/6, exposure 4/4, pathway 3/3; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Absent: disease concept/SNOMED ids (6, not in Open Targets), drug type (reserved by the file target), accession_numbers/unique_ingredient_identifier/source_ids (4), phenotype code/obsolete/concept/SNOMED ids (10), and the PrimeKG-backed exposure families' CTD fields."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "9e063b47",
+ "references": [],
+ "subject": "Design C: the type-specific property payload is carried",
+ "title": "Carried the Open Targets target structures on the gene record (genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes, cancer hallmarks) via a cast that keeps the transform null-safe and drops no rows; added a project-local DrugCentral PostgreSQL-dump decoder (structures + identifier COPY blocks) and a derived relation joining them on struct_id to key each structure's descriptors by ChEMBL, bound to the drug record; split the HPO synonyms by predicate on the phenotype record; and added the Reactome species, CTD source category/details and the anatomy ontology. Evidence: property_coverage 222/459 (48%) -> 271/459 (59%); gene 9->28/28, drug 12->34/38, phenotype 5->9/19, anatomy 6/6, exposure 4/4, pathway 3/3; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Absent: disease concept/SNOMED ids (6, not in Open Targets), drug type (reserved by the file target), accession_numbers/unique_ingredient_identifier/source_ids (4), phenotype code/obsolete/concept/SNOMED ids (10), and the PrimeKG-backed exposure families' CTD fields."
+}

@@ -1,0 +1,11 @@
+bronze.opentargets.umls_disease_mappings:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/opentargets/umls_disease_mappings.parquet
+  load_args:
+    schema:
+      id: pl.String
+      umls_id: pl.String
+  metadata:
+    checksum: 62cffdc943fae358221d3a809f77a64f
+    kedro-viz:
+      layer: bronze

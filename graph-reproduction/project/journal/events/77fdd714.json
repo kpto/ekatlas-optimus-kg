@@ -1,0 +1,19 @@
+{
+ "based_revision": "39020ed0",
+ "change": null,
+ "code": "P-2",
+ "created_time": "2026-11-29T19:34:04.947232Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "77fdd714",
+ "rationale": "Re-express all ten node types and twenty-seven edge families as Node/Edge declarations with inline Meaning; keep relation, sources, relation_assertions and relation_conflict as edge properties so the collapse and disagreement enter the argument.",
+ "references": [],
+ "subject": "graph/project/graph",
+ "title": "Declare the full 10/27 record inventory"
+}

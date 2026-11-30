@@ -1,0 +1,19 @@
+{
+ "based_revision": "9e063b47",
+ "change": null,
+ "code": "P-26",
+ "created_time": "2026-11-30T15:11:49.671039Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "335f2253",
+ "rationale": "A columnar consumer reads per-component Parquet; a path consumer reads the largest connected component. Declared as project-local passes.",
+ "references": [],
+ "subject": "project/modules/parquet_output.py",
+ "title": "Release-format parity and payload increment"
+}

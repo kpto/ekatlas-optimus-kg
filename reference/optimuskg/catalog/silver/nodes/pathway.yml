@@ -1,0 +1,17 @@
+silver.nodes.pathway:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/silver/nodes/pathway.parquet
+  load_args:
+    schema:
+      id: pl.String
+      label: pl.String
+      properties:
+        sources:
+          direct: pl.List(pl.String)
+          indirect: pl.List(pl.String)
+        name: pl.String
+        species: pl.String
+  metadata:
+    checksum: bdb35e27bd31327c462fc298e5b5567f
+    kedro-viz:
+      layer: silver

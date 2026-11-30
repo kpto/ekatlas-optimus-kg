@@ -1,0 +1,24 @@
+silver.nodes.molecular_function:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/silver/nodes/molecular_function.parquet
+  load_args:
+    schema:
+      id: pl.String
+      label: pl.String
+      properties:
+        sources:
+          direct: pl.List(pl.String)
+          indirect: pl.List(pl.String)
+        name: pl.String
+        definition: pl.String
+        xrefs: pl.List(pl.String)
+        synonyms: pl.List(pl.String)
+        ontology:
+          description: pl.String
+          title: pl.String
+          license: pl.String
+          version: pl.String
+  metadata:
+    checksum: ff3cb7c4e02fa8972833e9ac530be4dd
+    kedro-viz:
+      layer: silver

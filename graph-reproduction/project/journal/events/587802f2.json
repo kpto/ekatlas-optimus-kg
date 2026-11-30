@@ -1,0 +1,19 @@
+{
+ "code": "F-17",
+ "created_time": "2026-11-29T23:05:24.175082Z",
+ "event_type": "finding.created",
+ "evidence": "duckdb over disease.parquet, CTD_exposure_events.csv.gz (8,141 rows with diseaseid), and primekg kg.csv: mesh xw 7,731 / 6,428; CTD 7,954/8,141; PrimeKG 18,171/18,354 and 628/631.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "587802f2",
+ "metric": null,
+ "observation": "The MeSH disease crosswalk (Open Targets dbXRefs MESH/MeSH -> disease id) has 7,731 rows over 6,428 diseases; it covers 7,954 of the 8,141 CTD event rows that state a disease (98%). The gene crosswalk covers 18,171 of 18,354 distinct PrimeKG protein_protein Entrez ids and 628 of 631 exposure_protein genes.",
+ "references": [],
+ "subject": "F-17",
+ "title": "The MeSH disease crosswalk (Open Targets dbXRefs MESH/MeSH -> disease id) has 7,731 rows over 6,428 diseases; it covers 7,954 of the 8,141 CTD event rows that state a disease (98%). The gene crosswalk covers 18,171 of 18,354 distinct PrimeKG protein_protein Entrez ids and 628 of 631 exposure_protein genes."
+}

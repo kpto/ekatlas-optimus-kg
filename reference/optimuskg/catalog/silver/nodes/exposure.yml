@@ -1,0 +1,18 @@
+silver.nodes.exposure:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/silver/nodes/exposure.parquet
+  load_args:
+    schema:
+      id: pl.String
+      label: pl.String
+      properties:
+        sources:
+          direct: pl.List(pl.String)
+          indirect: pl.List(pl.String)
+        name: pl.String
+        source_categories: pl.List(pl.String)
+        source_details: pl.String
+  metadata:
+    checksum: 40569b2d0b9213728c959b4dc48a8683
+    kedro-viz:
+      layer: silver

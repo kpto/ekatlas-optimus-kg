@@ -1,0 +1,19 @@
+{
+ "code": "F-4",
+ "created_time": "2026-11-29T19:44:27.254396Z",
+ "event_type": "finding.created",
+ "evidence": "ConversionException at kg.csv line 321077: 'DB09130' not convertible to BIGINT",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "823e691f",
+ "metric": null,
+ "observation": "PrimeKG kg.csv x_id/y_id mix Entrez gene ids with DrugBank ids (drug_protein rows), so the DuckDB auto-reader infers BIGINT from the sample and fails on the first non-numeric id. A typed adapter (all_varchar or declared types) is required; the gene-gene family is staged, not forced.",
+ "references": [],
+ "subject": "F-4",
+ "title": "PrimeKG x_id is heterogeneous"
+}

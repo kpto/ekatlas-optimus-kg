@@ -1,0 +1,19 @@
+{
+ "code": "F-16",
+ "created_time": "2026-11-29T23:02:43.476929Z",
+ "event_type": "finding.created",
+ "evidence": "ValueError: generated shape member 'Approved symbol' must be a public Python identifier, raised by derive_join over GeneNames; fixed with a private HgNcSymbols stage declaring ncbi_id and symbol.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "ef29a37a",
+ "metric": null,
+ "observation": "A row-source join generates its result shape from the members' external column names, so joining a source relation whose columns are not Python identifiers (HGNC 'Approved symbol', 'NCBI Gene ID') fails at plan time; the join must read a private stage that renames those columns to identifiers first.",
+ "references": [],
+ "subject": "F-16",
+ "title": "A row-source join generates its result shape from the members' external column names, so joining a source relation whose columns are not Python identifiers (HGNC 'Approved symbol', 'NCBI Gene ID') fails at plan time; the join must read a private stage that renames those columns to identifiers first."
+}

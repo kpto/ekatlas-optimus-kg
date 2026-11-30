@@ -1,0 +1,19 @@
+{
+ "based_revision": "38f125e6",
+ "change": null,
+ "code": "P-21",
+ "created_time": "2026-11-29T23:45:33.468119Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "124b20a9",
+ "rationale": "Record that RxNorm -> ChEMBL is derivable from DrugCentral's identifier table (RXNORM and ChEMBL_ID share a struct_id) but is not applied, because the 1.4 GB PostgreSQL dump needs a project-local decoder and is staged; do not fabricate the equivalence. State it in DESIGN.md and the graph limitation.",
+ "references": [],
+ "subject": "limitation: drug identity not crosswalked",
+ "title": "State the drug crosswalk as a staged limitation"
+}

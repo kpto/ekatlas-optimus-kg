@@ -1,0 +1,25 @@
+{
+ "based_proposals": [
+  "e48b2c58",
+  "ca4a6bad",
+  "37077031",
+  "124b20a9"
+ ],
+ "code": "B-6",
+ "created_time": "2026-11-29T23:45:38.314858Z",
+ "description": {
+  "message": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the operation's declared definition and appear in ekatlas workflow. Declared relation_assertions/relation_conflict on all 27 edges and supplied them in every edge binding; removed drug_gene from MergingPlanner. Added the phenotype crosswalk via HPO (phenotype_identity + disgenet_phenotype_canonical; exposed HPO xrefs in the OBO-JSON decoder) and rebound the DisGeNET phenotype node and PHE-GEN edge. Recorded the drug crosswalk as a staged limitation (RxNorm->ChEMBL derivable from DrugCentral identifier but the dump decoder is not built). Evidence: 277,648 nodes / 21,377,516 edges; disease_gene 10,614,738 rows == 10,614,738 distinct pairs (was 10,654,231 rows for 10,614,738 pairs); 39,493 edges carry two sources; 2 drug_gene edges flag a conflict; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "12e6a7d7",
+ "references": [],
+ "subject": "Design C: the relation-space invariant is applied",
+ "title": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the operation's declared definition and appear in ekatlas workflow. Declared relation_assertions/relation_conflict on all 27 edges and supplied them in every edge binding; removed drug_gene from MergingPlanner. Added the phenotype crosswalk via HPO (phenotype_identity + disgenet_phenotype_canonical; exposed HPO xrefs in the OBO-JSON decoder) and rebound the DisGeNET phenotype node and PHE-GEN edge. Recorded the drug crosswalk as a staged limitation (RxNorm->ChEMBL derivable from DrugCentral identifier but the dump decoder is not built). Evidence: 277,648 nodes / 21,377,516 edges; disease_gene 10,614,738 rows == 10,614,738 distinct pairs (was 10,654,231 rows for 10,614,738 pairs); 39,493 edges carry two sources; 2 drug_gene edges flag a conflict; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes."
+}

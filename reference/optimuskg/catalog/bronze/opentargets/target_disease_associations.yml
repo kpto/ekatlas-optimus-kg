@@ -1,0 +1,14 @@
+bronze.opentargets.target_disease_associations:
+  type: optimuskg.datasets.polars.ParquetDataset
+  filepath: data/bronze/opentargets/target_disease_associations.parquet
+  load_args:
+    schema:
+      disease_id: pl.String
+      target_id: pl.String
+      metadata:
+        score: pl.Float64
+        evidence_count: pl.Int64
+  metadata:
+    checksum: 5c39270259e0c326b395345972775805
+    kedro-viz:
+      layer: bronze

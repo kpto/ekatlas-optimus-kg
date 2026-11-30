@@ -1,0 +1,19 @@
+{
+ "code": "F-11",
+ "created_time": "2026-11-29T20:31:50.806698Z",
+ "event_type": "finding.created",
+ "evidence": "go-plus.json is_a edges whose object is BFO:0000015, BFO:0000040, CARO:0000000 or UBERON:0000061",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "a0c9409e",
+ "metric": null,
+ "observation": "The Gene Ontology is_a release includes parents from upper ontologies (BFO, CARO, UBERON) that are absent from the GO term set, so a hierarchy edge can reference a parent with no node until the parent is published.",
+ "references": [],
+ "subject": "F-11",
+ "title": "The Gene Ontology is_a release includes parents from upper ontologies (BFO, CARO, UBERON) that are absent from the GO term set, so a hierarchy edge can reference a parent with no node until the parent is published."
+}
