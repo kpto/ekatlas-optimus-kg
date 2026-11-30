@@ -31,6 +31,7 @@ class MechanismDrugs(Stage(mechanisms)):
     )
     target_name = computed_field(mechanisms.shape.target_name, meaning=Omitted)
     targets = computed_field(mechanisms.shape.targets, meaning=Omitted)
+    references = computed_field(mechanisms.shape.references, meaning=Omitted)
 
 
 class MechanismTargets(Stage(MechanismDrugs.row_source())):
@@ -52,4 +53,5 @@ class MechanismTargets(Stage(MechanismDrugs.row_source())):
     mechanism_of_action = computed_field(
         MechanismDrugs.mechanism_of_action, meaning=Omitted
     )
+    references = computed_field(MechanismDrugs.references, meaning=Omitted)
 

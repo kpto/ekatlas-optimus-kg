@@ -1,0 +1,19 @@
+{
+ "code": "F-29",
+ "created_time": "2026-11-30T17:57:37.236768Z",
+ "event_type": "finding.created",
+ "evidence": "COPY public.omop_relationship (id, struct_id, concept_id, relationship_name, concept_name, umls_cui, snomed_full_name, cui_semantic_type, snomed_conceptid) FROM stdin; row 5391 40249429 indication ... C3539878; distinct relationship_name: indication 5333, contraindication 13524, off-label 1143, reduce 1",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "a5d88352",
+ "metric": null,
+ "observation": "The DrugCentral dump's omop_relationship table has columns id, struct_id, concept_id, relationship_name, concept_name, umls_cui, snomed_full_name, cui_semantic_type, snomed_conceptid. Its relationship names are indication, contraindication, off-label and reduce. The UMLS CUI is stated directly, so a relationship can meet the declared disease and phenotype crosswalks; reduce is not a therapeutic-use relation.",
+ "references": [],
+ "subject": "F-29",
+ "title": "DrugCentral omop_relationship is a structure-to-UMLS clinical relationship"
+}

@@ -127,6 +127,11 @@ class CtdCanonical(DerivedRelation(rows)):
         definition=FieldDefinition("The age value the study states."),
         meaning=Omitted,
     )
+    age_units_of_measurement = computed_field(
+        rows.shape.left.extract(lambda e: e.age_units_of_measurement),
+        definition=FieldDefinition("The time unit the study states for the age."),
+        meaning=Omitted,
+    )
     age_qualifier = computed_field(
         rows.shape.left.extract(lambda e: e.age_qualifier),
         definition=FieldDefinition("The age qualifier the study states."),

@@ -1,0 +1,19 @@
+{
+ "code": "F-30",
+ "created_time": "2026-11-30T17:57:37.244192Z",
+ "event_type": "finding.created",
+ "evidence": "COPY public.identifier (id, identifier, id_type, struct_id, parent_match); rows: 1750685 M9BYU8XDQ6 UNII 5391 \\N; 1750686 TY34L4F9OZ UNII 5392 \\N",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "a0cc12bf",
+ "metric": null,
+ "observation": "The identifier table has id, identifier, id_type, struct_id, parent_match, and states UNII rows (for example M9BYU8XDQ6, UNII, struct_id 5391). The identifier decoder already reads this table, so a ChEMBL-keyed drug's UNII is reachable without a new adapter.",
+ "references": [],
+ "subject": "F-30",
+ "title": "DrugCentral identifier states UNII per structure"
+}

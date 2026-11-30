@@ -68,4 +68,14 @@ class DrugGeneEdge(Edge[DrugNode, GeneNode]):
     mechanisms_of_action: PropertySlot[str | None] = property(
         meaning=Meaning(claims=(Claim("The mechanism-of-action text the source states."),)),
     )
+    source_ids: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The evidence identifiers the source states for the mechanism."),),
+        ),
+    )
+    source_urls: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The evidence URLs the source states for the mechanism."),),
+        ),
+    )
 

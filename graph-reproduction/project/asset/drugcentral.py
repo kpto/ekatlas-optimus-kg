@@ -33,23 +33,27 @@ class Drugcentral(Asset):
             members={
                 "drugcentral_structures": "drugcentral_dump.sql.gz",
                 "drugcentral_identifiers": "drugcentral_dump.sql.gz",
+                "drugcentral_omop_relationships": "drugcentral_dump.sql.gz",
             },
         ),
         meaning=Meaning(
             purpose=Purpose(
-                "Supply the structural descriptors and external identifiers the drug "
-                "record is enriched with.",
+                "Supply the structural descriptors, external identifiers and "
+                "clinical relationships the drug record and its connections are "
+                "enriched with.",
                 limitations=(
                     Limitation(
-                        "The dump is a PostgreSQL archive; only the structures and "
-                        "identifier tables are read, and a row the dump marks absent "
-                        "supplies no value."
+                        "The dump is a PostgreSQL archive; only the structures, "
+                        "identifier and omop_relationship tables are read, and a row "
+                        "the dump marks absent supplies no value."
                     ),
                 ),
             ),
             claims=(
-                Claim("Each structures row describes one DrugCentral structure and "
-                      "each identifier row maps one structure to one external id."),
+                Claim("Each structures row describes one DrugCentral structure, "
+                      "each identifier row maps one structure to one external id, "
+                      "and each omop_relationship row states one clinical "
+                      "relationship of one structure."),
             ),
         ),
     )

@@ -20,6 +20,17 @@ from ekatlas import (
 from project.asset.opentargets import OpenTargets
 
 
+class IndicationReference(Struct):
+    source: Field[str] = field(
+        definition=FieldDefinition("The evidence source the reference names."),
+        meaning=Omitted,
+    )
+    ids: Field[Array[str]] = field(
+        definition=FieldDefinition("The identifiers the reference states."),
+        meaning=Omitted,
+    )
+
+
 class Indication(Struct):
     disease: Field[str] = field(
         definition=FieldDefinition("The disease or pathway identifier indicated."),
@@ -34,6 +45,12 @@ class Indication(Struct):
         name="maxPhaseForIndication",
         definition=FieldDefinition(
             "The highest clinical trial phase reached for the indication."
+        ),
+        meaning=Omitted,
+    )
+    references: Field[Array[IndicationReference]] = field(
+        definition=FieldDefinition(
+            "The evidence references the indication states."
         ),
         meaning=Omitted,
     )

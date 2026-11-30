@@ -32,6 +32,8 @@ drug_biological_process_binding = edge_binding(
             lambda indication: indication.disease
         ).alter_rows().drop_null().replace("GO_", "GO:"),
         properties=DrugBiologicalProcessEdge(
+            reference_ids=row.reference_ids,
+            highest_clinical_trial_phase=row.max_phase,
             relation=value_expression("INDICATION"),
             sources=value_expression(["open_targets"]),
             relation_assertions=value_expression(["open_targets"]),

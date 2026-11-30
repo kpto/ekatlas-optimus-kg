@@ -1,0 +1,19 @@
+{
+ "based_revision": "8baec287",
+ "change": null,
+ "code": "P-29",
+ "created_time": "2026-11-30T17:57:42.114769Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "f8b7f983",
+ "rationale": "Carry the identifier whose id_type is UNII as drug.unique_ingredient_identifier from the already-decoded identifier table. Leave drug.type absent because the file transport reserves that property name, and leave drug_drug.interaction_description absent because the pinned ddi table states class-to-class text, not a molecule-pair description. Both absences are recorded with their source reason rather than filled with a null or a guess.",
+ "references": [],
+ "subject": "drug.unique_ingredient_identifier; drug.type; drug_drug.interaction_description",
+ "title": "Carry the UNII and leave non-derivable keys absent"
+}

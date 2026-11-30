@@ -1,6 +1,7 @@
 """One row per drug, target and asserted action type."""
 
 from ekatlas import (
+    Array,
     Claim,
     Contract,
     Definition,
@@ -14,6 +15,7 @@ from ekatlas import (
     computed_field,
 )
 
+from project.expression.flatten_items import flatten_items
 from project.relation.derived.ot_drug_mechanism_targets._rows import (
     MechanismTargets,
 )
@@ -74,6 +76,31 @@ class OpenTargetsDrugMechanismTargets(DerivedRelation(rows)):
     mechanism_of_action = computed_field(
         rows.shape.mechanism_of_action,
         definition=FieldDefinition("The mechanism description the source states."),
+        meaning=Omitted,
+    )
+    source_ids = computed_field(
+        rows.shape.references.alter_rows()
+        .drop_null()
+        .transform_items(lambda reference: reference.extract(lambda item: item.ids))
+        .custom_op(flatten_items)
+        .unique()
+        .sort(),
+        definition=FieldDefinition(
+            "The evidence identifiers the mechanism's references state, without "
+            "repetition."
+        ),
+        meaning=Omitted,
+    )
+    source_urls = computed_field(
+        rows.shape.references.alter_rows()
+        .drop_null()
+        .transform_items(lambda reference: reference.extract(lambda item: item.urls))
+        .custom_op(flatten_items)
+        .unique()
+        .sort(),
+        definition=FieldDefinition(
+            "The evidence URLs the mechanism's references state, without repetition."
+        ),
         meaning=Omitted,
     )
 

@@ -97,6 +97,10 @@ class CtdExposureEvents(SourceRelation[Ctd]):
         definition=FieldDefinition("The age value the study states."),
         meaning=Omitted,
     )
+    age_units_of_measurement: Field[str] = field(
+        definition=FieldDefinition("The time unit the study states for the age."),
+        meaning=Omitted,
+    )
     age_qualifier: Field[str] = field(
         definition=FieldDefinition("The age qualifier the study states."),
         meaning=Omitted,

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "9bab4eb9"
+ ],
+ "code": "B-10",
+ "created_time": "2026-11-30T18:17:10.963640Z",
+ "description": {
+  "message": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "0e9c13c5",
+ "references": [],
+ "subject": "reachable property payload build",
+ "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green."
+}

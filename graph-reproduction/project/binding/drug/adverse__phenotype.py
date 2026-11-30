@@ -1,12 +1,16 @@
 """Bind the OnSIDES ingredient-adverse-effect pairs to the drug-phenotype edge."""
 
 from ekatlas import (
+    ArrayType,
     BindingOptions,
     Claim,
     EdgeValues,
+    FLOAT,
     Limitation,
     Meaning,
+    NullableType,
     Purpose,
+    STR,
     edge_binding,
     value_expression,
 )
@@ -28,6 +32,14 @@ drug_phenotype_binding = edge_binding(
         source_build_key=row.ingredient_id.alter_rows().drop_null(),
         target_build_key=row.effect_meddra_id.alter_rows().drop_null(),
         properties=DrugPhenotypeEdge(
+            reference_ids=value_expression(
+                None, logical_type=NullableType(ArrayType(STR))
+            ),
+            highest_clinical_trial_phase=value_expression(
+                None, logical_type=NullableType(FLOAT)
+            ),
+            structure_id=value_expression(None, logical_type=NullableType(STR)),
+            drug_disease_id=value_expression(None, logical_type=NullableType(STR)),
             relation=value_expression("ADVERSE_DRUG_REACTION"),
             sources=value_expression(["onsides"]),
             relation_assertions=value_expression(

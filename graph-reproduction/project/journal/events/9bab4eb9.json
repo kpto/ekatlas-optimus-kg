@@ -1,0 +1,19 @@
+{
+ "based_revision": "8baec287",
+ "change": null,
+ "code": "P-30",
+ "created_time": "2026-11-30T18:03:22.484483Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9bab4eb9",
+ "rationale": "Implement the four preceding proposals as one declared increment: a ctd_age_buckets relation over ctd_canonical with a declared age_bucket operation; nested Open Targets references flattened and carried as source_ids, source_urls, reference_ids and highest_clinical_trial_phase; a DrugCentral omop_relationship source relation with drugcentral_drug_diseases and drugcentral_drug_phenotypes resolved through the already-declared crosswalks; and the UNII identifier as drug.unique_ingredient_identifier. The remaining keys stay absent with the recorded reasons (PrimeKG exposure rows, licence-absent UMLS/SNOMED node keys, transport-reserved type, phenotype code/obsolete keys, class-level ddi description).",
+ "references": [],
+ "subject": "CTD age buckets; Open Targets references; DrugCentral relationships and UNII",
+ "title": "Complete the reachable property payload"
+}

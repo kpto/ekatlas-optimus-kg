@@ -61,6 +61,7 @@ drugcentral_identifiers_binding = node_binding(
             status=value_expression(None, logical_type=NullableType(STR)),
             accession_numbers=row.identifier,
             source_ids=row.id_type,
+            unique_ingredient_identifier=value_expression(None, logical_type=NullableType(STR)),
         ),
     ),
     name="drugcentral_identifiers",

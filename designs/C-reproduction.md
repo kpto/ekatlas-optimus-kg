@@ -93,10 +93,10 @@ payload:
 
 Baseline before the payload build: **74/459 keys present (16%)** — the spine
 (`name`, `sources`, `relation`, `relation_assertions`, `relation_conflict`) and
-nothing else. **After the payload build: 271/459 (59%)** — gene **28/28** (Open Targets nested
-structures), drug **34/38** (DrugCentral descriptors, decoded by a project-local
-adapter), disease 12/18, phenotype 9/19, GO ×3 6/6, `disease_gene` 13/13,
-`disease_phenotype` 14/14, `exposure_disease` 28/33. Every added key is a
+nothing else. **After the payload build: 291/459 (63%)** — gene **28/28**, drug **37/38**, disease
+12/18, phenotype 9/19, anatomy 6/6, GO ×3 6/6, exposure 4/4, pathway 3/3;
+`disease_gene` 13/13, `drug_disease` 9/9, `drug_gene` 8/8, `drug_phenotype` 9/9,
+`exposure_disease` 33/33. Every added key is a
 `PropertySlot` with an inline `Meaning` (what it asserts), filled from the source
 that states it, or left absent — never fabricated, and never justified by naming
 an external artifact. The gap and what it exposes are in `comparison.md`.
@@ -104,9 +104,9 @@ an external artifact. The gap and what it exposes are in `comparison.md`.
 ## Status — built and verified (identity **and** relation space)
 
 - **gates:** `pytest` 10 passed; `pyright` 0 errors; `ekatlas check` → Nodes (10),
-  Edges (27), Source relations (24), **Derived relations (31)**, Bindings (61), no
+  Edges (27), Source relations (25), **Derived relations (41)**, Bindings (66), no
   review notes.
-- **build:** `ekatlas run` → **279,044 nodes, 21,377,516 edges**, 0 failures.
+- **build:** `ekatlas run` → **279,044 nodes, 21,469,767 edges**, 0 failures.
 - **argument check:** `designs/verify_evidence.py graph-reproduction` →
   **RESULT: PASS** — 27 families, **0 unresolved endpoints**, all node types
   `records == distinct`, and **0 rows beyond one-per-pair** (every family

@@ -68,6 +68,11 @@ class DrugNode(Node):
     trade_names: PropertySlot[Array[str] | None] = property(
         meaning=Meaning(claims=(Claim("The trade names the source states."),)),
     )
+    unique_ingredient_identifier: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The FDA Unique Ingredient Identifier the source states."),),
+        ),
+    )
     struct_id: PropertySlot[str | None] = property(
         meaning=Meaning(claims=(Claim("The DrugCentral structure identifier the source states."),)),
     )

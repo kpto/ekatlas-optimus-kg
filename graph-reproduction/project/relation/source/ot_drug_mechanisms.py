@@ -13,10 +13,26 @@ from ekatlas import (
     Purpose,
     SourceRelation,
     SourceRelationOptions,
+    Struct,
     field,
 )
 
 from project.asset.opentargets import OpenTargets
+
+
+class MechanismReference(Struct):
+    source: Field[str] = field(
+        definition=FieldDefinition("The evidence source the reference names."),
+        meaning=Omitted,
+    )
+    ids: Field[Array[str]] = field(
+        definition=FieldDefinition("The identifiers the reference states."),
+        meaning=Omitted,
+    )
+    urls: Field[Array[str]] = field(
+        definition=FieldDefinition("The URLs the reference states."),
+        meaning=Omitted,
+    )
 
 
 class OpenTargetsMechanisms(SourceRelation[OpenTargets]):
@@ -68,5 +84,11 @@ class OpenTargetsMechanisms(SourceRelation[OpenTargets]):
     )
     targets: Field[Array[str]] = field(
         definition=FieldDefinition("The Ensembl target ids the row names."),
+        meaning=Omitted,
+    )
+    references: Field[Array[MechanismReference]] = field(
+        definition=FieldDefinition(
+            "The evidence references the mechanism row states."
+        ),
         meaning=Omitted,
     )

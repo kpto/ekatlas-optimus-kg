@@ -17,8 +17,8 @@ OptimusKG's semantics, plus the downloadable sources they are built from.
 | record kinds | **10** node types, **27** edge families | **4** node types, **5** edge families | **10** node types, **27** edge families |
 | declarations | 22 source + 12 derived relations, 60 bindings | 8 source + 7 derived relations, 13 bindings | 22 source + **30** derived relations, 60 bindings |
 | identity | fragmented per source | partial | **canonical — crosswalks declared** |
-| produced evidence | **323,787 nodes, 21,408,242 edges** | **122,824 nodes, 157,652 edges** | **279,044 nodes, 21,377,516 edges** |
-| range (property payload) | — | — | **271/459 keys (59%)** vs the schema |
+| produced evidence | **323,787 nodes, 21,408,242 edges** | **122,824 nodes, 157,652 edges** | **279,044 nodes, 21,469,767 edges** |
+| range (property payload) | — | — | **291/459 keys (63%)** vs the schema |
 | argument check | `verify_evidence.py graph` → **PASS** | `verify_evidence.py graph-triage` → **PASS** | `verify_evidence.py graph-reproduction` → **PASS** (identity + relation space) |
 
 All three are real, gated ekatlas projects: every declared node type and edge

@@ -84,6 +84,31 @@ class ExposureDiseaseEdge(Edge[ExposureNode, DiseaseNode]):
     age_entries: PropertySlot[str | None] = property(
         meaning=Meaning(claims=(Claim("The age value the study states."),)),
     )
+    age_range_values: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The age value the study states, when it is a bounded range."),),
+        ),
+    )
+    age_mean_values: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The age value the study states, when its qualifier is a mean."),),
+        ),
+    )
+    age_median_values: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The age value the study states, when its qualifier is a median."),),
+        ),
+    )
+    age_point_values: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The age value the study states, when it is a bare point estimate."),),
+        ),
+    )
+    age_open_range_values: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The age value the study states, when it is an open-ended comparison bound."),),
+        ),
+    )
     sexes: PropertySlot[str | None] = property(
         meaning=Meaning(claims=(Claim("The sex the study states."),)),
     )

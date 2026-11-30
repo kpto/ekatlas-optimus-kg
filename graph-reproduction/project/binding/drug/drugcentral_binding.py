@@ -59,6 +59,7 @@ drugcentral_drug_binding = node_binding(
             has_been_withdrawn=_null_bool(),
             is_approved=_null_bool(),
             trade_names=_null_strings(),
+            unique_ingredient_identifier=value_expression(None, logical_type=NullableType(STR)),
             struct_id=row.struct_id,
             cd_id=row.cd_id,
             cd_formula=row.cd_formula,

@@ -1,0 +1,19 @@
+{
+ "code": "F-31",
+ "created_time": "2026-11-30T17:57:37.248439Z",
+ "event_type": "finding.created",
+ "evidence": "COPY public.ddi (id, drug_class1, drug_class2, ddi_ref_id, ddi_risk, description, source_id); row 15517: Monoamine Oxidase Inhibitors | Alpha/Beta Agonists | 3 | Potentially significant | ...; no struct_id column",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "5dacdcf7",
+ "metric": null,
+ "observation": "The ddi table has columns id, drug_class1, drug_class2, ddi_ref_id, ddi_risk, description, source_id. Its endpoints are therapeutic class names, not DrugCentral structure ids or ChEMBL identifiers, and the drug_class table maps class ids to names only. It cannot supply an interaction description for the parent-child molecule pair the DRG-DRG edge connects; that is a DrugBank/licence value, not a value the pinned dump states for the edge.",
+ "references": [],
+ "subject": "F-31",
+ "title": "DrugCentral ddi does not name a molecule pair"
+}

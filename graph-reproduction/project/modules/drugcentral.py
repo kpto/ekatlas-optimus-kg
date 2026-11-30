@@ -46,12 +46,18 @@ _TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
     "drugcentral_identifiers": (
         "id", "identifier", "id_type", "struct_id", "parent_match",
     ),
+    "drugcentral_omop_relationships": (
+        "id", "struct_id", "concept_id", "relationship_name", "concept_name",
+        "umls_cui", "snomed_full_name", "cui_semantic_type",
+        "snomed_conceptid",
+    ),
 }
 
 # The PostgreSQL table each relation decodes.
 _SQL_TABLE: dict[str, str] = {
     "drugcentral_structures": "structures",
     "drugcentral_identifiers": "identifier",
+    "drugcentral_omop_relationships": "omop_relationship",
 }
 
 _SEPARATOR = chr(1)

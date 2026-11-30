@@ -1,0 +1,19 @@
+{
+ "based_revision": "8baec287",
+ "change": null,
+ "code": "P-28",
+ "created_time": "2026-11-30T17:57:42.102925Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "2e71dfbf",
+ "rationale": "Declare the nested references on the Open Targets mechanism and indication source relations, flatten and deduplicate the ids and urls in the deriving relations, and carry them on drug_gene (source_ids, source_urls) and on the indication-derived drug_phenotype and drug_biological_process edges (reference_ids, highest_clinical_trial_phase). The flatten_items operation is a declared value operation; no adapter aggregates.",
+ "references": [],
+ "subject": "drug_gene source_ids/source_urls; drug_biological_process reference_ids/highest_clinical_trial_phase",
+ "title": "Carry Open Targets reference payload"
+}

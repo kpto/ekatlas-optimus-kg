@@ -110,6 +110,21 @@ joins or translates and no binding hides a match:
   it, so a source phenotype merges with the HPO term it denotes.
 - **`ctd_canonical`** resolves each CTD exposure event's outcome through the MeSH
   crosswalk; the CTD disease node and the EXP-DIS edge read it.
+- **`ctd_age_buckets`** reads each canonical exposure event's stated age as the
+  one bucket its qualifier and value shape name: a mean, average or geometric
+  mean; a median; a bounded range; an open comparison bound; or a bare
+  unqualified point. It keeps the source's number and unit and leaves every
+  bucket absent when the event states no time unit or an unnamed qualifier. The
+  EXP-DIS edge reads it.
+- **`drugcentral_unii_identifiers`** reads the `UNII` identifier each
+  ChEMBL-keyed structure states, so the drug record carries the FDA Unique
+  Ingredient Identifier without treating another namespace as if it were one.
+- **`drugcentral_drug_diseases`** and **`drugcentral_drug_phenotypes`** resolve
+  each DrugCentral `omop_relationship` row's structure to its ChEMBL identifier
+  and its UMLS concept through the declared disease or phenotype crosswalk; they
+  publish the contraindication, indication and off-label relationships as
+  drug-disease and drug-phenotype rows carrying the archive's structure and
+  relationship identifiers.
 - **`prime_kg_protein_pairs`** and **`prime_kg_exposure_gene`** resolve the
   PrimeKG protein-interaction and exposure-protein endpoints through the gene
   crosswalk; the two PrimeKG gene node bindings and the GEN-GEN and EXP-GEN edges
@@ -161,9 +176,10 @@ stated limitation, not a hidden deduplication.
   derivable from DrugCentral's `identifier` table (its `RXNORM` and `CHEMBL_ID`
   rows share a `struct_id`; the dump holds 3,525 RxNorm and 7,129 ChEMBL ids), and
   Open Targets molecule `crossReferences` states DrugBank (7,591) and ChEBI but
-  not RxNorm. The DrugCentral PostgreSQL dump needs a project-local decoder and is
-  staged, so no drug equivalence is declared yet and none is fabricated; a drug
-  asserted by both sources remains two records.
+  not RxNorm. The decoder now reads the table for descriptors, UNII and clinical
+  relationships, but no RxNorm → ChEMBL equivalence is declared here, so a drug
+  asserted by both sources still remains two records; the equivalence is a
+  separate identity decision, not a side effect of decoding.
 - Phenotypes that are not HPO-cross-referenced, and every MedDRA effect from
   OnSIDES, remain in their own vocabulary.
 
@@ -194,15 +210,27 @@ FDA-label flag and the structure status), read from the PostgreSQL dump by a
 project-local decoder and keyed by ChEMBL through a declared relation. Edges carry
 the recovered
 `undirected` direction; the CTD exposure-event evidence (receptors, smoking
-status, age, sexes, races, methods, detection limit and unit, frequency, medium,
-assay notes, study countries, states, cities, event and outcome notes,
-references, study titles, enrollment years, study factors) on `exposure_disease`;
-the DisGeNET (specificity, pleiotropy, evidence index, score, years, PMIDs, SNPs)
-and Open Targets (evidence score and count) evidence on `disease_gene` and
-`phenotype_gene`; the GO evidence, gene product and ECO id on the three gene-GO
-families; the Bgee call quality and rank on `anatomy_gene`; the clinical phase on
-`drug_disease`; and the mechanism text on `drug_gene`. A property a source does
-not state is left absent, never filled with a null or a constant.
+status, the five age buckets, sexes, races, methods, detection limit and unit,
+frequency, medium, assay notes, study countries, states, cities, event and
+outcome notes, references, study titles, enrollment years, study factors) on
+`exposure_disease`; the DisGeNET (specificity, pleiotropy, evidence index, score,
+years, PMIDs, SNPs) and Open Targets (evidence score and count) evidence on
+`disease_gene` and `phenotype_gene`; the GO evidence, gene product and ECO id on
+the three gene-GO families; the Bgee call quality and rank on `anatomy_gene`;
+the clinical phase and reference ids on `drug_disease`, `drug_phenotype` and
+`drug_biological_process`; the DrugCentral structure and relationship ids on
+`drug_disease` and `drug_phenotype`; the mechanism text and the source ids and
+URLs on `drug_gene`; and the UNII where the identifier table states it on `drug`.
+A property a source does not state is left absent, never filled with a null or a
+constant.
+
+The age buckets are a declared value operation, not a source column: `age`,
+`ageunitsofmeasurement` and `agequalifier` are decoded by the CTD adapter, and
+`ctd_age_buckets` applies the rule that an event's value belongs to exactly one
+of mean, median, bounded range, open range or point. The qualifier spellings and
+the bounds are stated in `expression/age_bucket.py` and the emitter. The parser
+does not convert units; a value stated in days and one stated in years remain
+different magnitudes even when both fall in the same bucket.
 
 ## Targets (the consumers)
 
@@ -225,14 +253,19 @@ The purpose names who reads the graph, and each reader gets one output:
 Every declared node type produces one record per build key, every edge family is
 one row per ordered endpoint pair, and every edge endpoint resolves to a node of
 its declared type. The build writes the canonical space to `graph.jsonl`
-(279,044 nodes, 21,377,516 edges), carrying 271 of 459 OptimusKG property keys
-(59%, up from 74/459): `property_coverage.py` reports it per label.
+(279,044 nodes, 21,469,767 edges), carrying 291 of 459 OptimusKG property keys
+(63%, up from 74/459): `property_coverage.py` reports it per label. The remaining
+168 keys are the 150 CTD-event fields on the four PrimeKG-backed exposure
+families (whose rows are interactions, not exposure events), the licence-absent
+UMLS/SNOMED node keys, the transport-reserved `type`, the phenotype `code` and
+obsolete-term keys the pinned releases do not state, and the DrugCentral
+class-level `interaction_description`.
 
 ```text
 $ uv run pytest -q                          # 10 passed
 $ uv run pyright                            # 0 errors, 0 warnings
 $ uv run ekatlas check --project project    # Nodes (10), Edges (27), no review notes
-$ uv run ekatlas run --project project      # 279,044 nodes, 21,377,516 edges
+$ uv run ekatlas run --project project      # 279,044 nodes, 21,469,767 edges
 $ uv run --directory graph-reproduction python ../designs/verify_evidence.py .
 RESULT: PASS (0 unresolved endpoints; 10/10 node types records == distinct;
              0 rows beyond one-per-pair on all 27 families)

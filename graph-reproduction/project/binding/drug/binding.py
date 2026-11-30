@@ -25,6 +25,7 @@ drug_binding = node_binding(
         properties=DrugNode(
             accession_numbers=value_expression(None, logical_type=NullableType(STR)),
             source_ids=value_expression(None, logical_type=NullableType(STR)),
+            unique_ingredient_identifier=value_expression(None, logical_type=NullableType(STR)),
             struct_id=value_expression(None, logical_type=NullableType(STR)),
             cd_id=value_expression(None, logical_type=NullableType(STR)),
             cd_formula=value_expression(None, logical_type=NullableType(STR)),

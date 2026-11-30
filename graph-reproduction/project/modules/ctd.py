@@ -49,6 +49,7 @@ _COLUMNS = (
     ("receptor_notes", "receptornotes"),
     ("smoking_statuses", "smokingstatus"),
     ("age", "age"),
+    ("age_units_of_measurement", "ageunitsofmeasurement"),
     ("age_qualifier", "agequalifier"),
     ("sexes", "sex"),
     ("races", "race"),

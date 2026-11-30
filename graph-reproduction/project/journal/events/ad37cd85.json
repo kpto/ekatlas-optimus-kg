@@ -1,0 +1,19 @@
+{
+ "code": "F-28",
+ "created_time": "2026-11-30T17:57:37.234696Z",
+ "event_type": "finding.created",
+ "evidence": "DESCRIBE read_parquet('../sources/open_targets/drug_mechanism_of_action/*.parquet') -> references STRUCT(source VARCHAR, ids VARCHAR[], urls VARCHAR[])[]; DESCRIBE drug_indication -> indications STRUCT(..., references STRUCT(source VARCHAR, ids VARCHAR[])[], maxPhaseForIndication DOUBLE)[]; 9,678 indication rows state at least one reference",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "ad37cd85",
+ "metric": null,
+ "observation": "The mechanism-of-action parquet has a references array whose items are {source, ids[], urls[]}. The drug-indication parquet has per-indication references items with source and ids. These identifiers and URLs are the source_ids, source_urls and reference_ids the OptimusKG-shaped edges carry.",
+ "references": [],
+ "subject": "F-28",
+ "title": "Open Targets mechanisms and indications state nested references"
+}

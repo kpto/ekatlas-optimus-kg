@@ -33,6 +33,9 @@ from ekatlas.distribution import (
     MergingPlanner,
 )
 
+from project.expression.age_bucket import AGE_BUCKET
+from project.expression.clinical_relationship import CLINICAL_RELATIONSHIP
+from project.expression.flatten_items import FLATTEN_ITEMS
 from project.expression.go_curie import GO_CURIE
 from project.expression.trim_text import TRIM_TEXT
 from project.graph.anatomy.node import AnatomyNode
@@ -45,8 +48,13 @@ from project.graph.gene.node import GeneNode
 from project.graph.molecular_function.node import MolecularFunctionNode
 from project.graph.pathway.node import PathwayNode
 from project.graph.phenotype.node import PhenotypeNode
+from project.modules.age_bucket_emitter import AgeBucketEmitter
+from project.modules.clinical_relationship_emitter import (
+    ClinicalRelationshipEmitter,
+)
 from project.modules.ctd import CtdExecutor, CtdPlanner
 from project.modules.drugcentral import DrugcentralExecutor, DrugcentralPlanner
+from project.modules.flatten_items_emitter import FlattenItemsEmitter
 from project.modules.go_curie_emitter import GoCurieEmitter
 from project.modules.largest_component import (
     LargestComponentExecutor,
@@ -64,7 +72,16 @@ from project.modules.trim_text_emitter import TrimTextEmitter
 
 ROOT = Path(__file__).parent
 
-expressions = ExpressionsLanguage((*DEFAULT_OPERATIONS, GO_CURIE, TRIM_TEXT))
+expressions = ExpressionsLanguage(
+    (
+        *DEFAULT_OPERATIONS,
+        GO_CURIE,
+        TRIM_TEXT,
+        FLATTEN_ITEMS,
+        AGE_BUCKET,
+        CLINICAL_RELATIONSHIP,
+    )
+)
 languages = default_languages(expressions=expressions)
 
 blueprint = Blueprint(namespace_path=ROOT, languages=languages)
@@ -73,6 +90,9 @@ engine = DuckDbSqlEmitter(
     instruction_emitter=DuckDbInstructionEmitter().with_operators(
         GoCurieEmitter(),
         TrimTextEmitter(),
+        FlattenItemsEmitter(),
+        AgeBucketEmitter(),
+        ClinicalRelationshipEmitter(),
     ),
 )
 

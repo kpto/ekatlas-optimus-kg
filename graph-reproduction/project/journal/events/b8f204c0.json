@@ -1,0 +1,19 @@
+{
+ "based_revision": "8baec287",
+ "change": null,
+ "code": "P-29",
+ "created_time": "2026-11-30T17:57:42.115278Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "b8f204c0",
+ "rationale": "Decode the omop_relationship table in the existing DrugCentral adapter, declare a source relation, and resolve its struct id to ChEMBL and its UMLS CUI through the declared disease and phenotype crosswalks. Publish the three therapeutic relationships as drug-disease and drug-phenotype bindings, carrying structure_id and drug_disease_id. This adds the missing DrugCentral payload without adding a join to the adapter.",
+ "references": [],
+ "subject": "drugcentral_omop_relationships + drugcentral_drug_diseases/drugcentral_drug_phenotypes + drug_disease/drug_phenotype slots",
+ "title": "Decode DrugCentral clinical relationships"
+}

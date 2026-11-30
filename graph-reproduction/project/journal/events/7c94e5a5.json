@@ -1,0 +1,19 @@
+{
+ "code": "F-27",
+ "created_time": "2026-11-30T17:57:37.232775Z",
+ "event_type": "finding.created",
+ "evidence": "SELECT agequalifier, count(*) FROM read_csv('../sources/ctd/CTD_exposure_events.csv.gz', header=false, skip=27, ignore_errors=true, strict_mode=false, names=[...]); qualifiers: None 92196, mean 72856, range 71001, median 13564, average 1452, geometric mean 48",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "7c94e5a5",
+ "metric": null,
+ "observation": "The CTD exposure-event file states a time value in age, a unit in ageunitsofmeasurement and a qualifier in agequalifier. The qualifier is one of mean, average, geometric mean, median, range, or blank; a range value is either two numeric bounds or a comparison bound. Over the file, 159,777 rows state an age: 74,356 mean/average/geometric-mean, 13,564 median, 52,421 bounded range, 18,580 open range and 856 bare unqualified numeric points. Disease-linked rows include 61 bare numeric ages. The adapter previously decoded only age and agequalifier.",
+ "references": [],
+ "subject": "F-27",
+ "title": "CTD age qualifiers divide into five stated buckets"
+}

@@ -14,12 +14,15 @@ from ekatlas import (
     computed_field,
 )
 
-from project.relation.source.ot_drug_indications import OpenTargetsIndications
+from project.expression.flatten_items import flatten_items
+from project.relation.derived.ot_drug_indications._rows import (
+    IndicationExpandedRows,
+)
 
-molecules = OpenTargetsIndications.row_source()
+rows = IndicationExpandedRows.row_source()
 
 
-class OpenTargetsDrugIndications(DerivedRelation(molecules)):
+class OpenTargetsDrugIndications(DerivedRelation(rows)):
     options = DerivedRelationOptions(
         name="ot_drug_indication_rows",
         contract=Contract(
@@ -46,12 +49,38 @@ class OpenTargetsDrugIndications(DerivedRelation(molecules)):
     )
 
     drug_id = computed_field(
-        molecules.shape.id,
+        rows.shape.drug_id,
         definition=FieldDefinition("The ChEMBL molecule identifier."),
         meaning=Omitted,
     )
     indication = computed_field(
-        molecules.shape.indications.alter_rows().expand(),
+        rows.shape.indication,
         definition=FieldDefinition("One indication the molecule states."),
+        meaning=Omitted,
+    )
+    disease_id = computed_field(
+        rows.shape.indication.extract(lambda value: value.disease),
+        definition=FieldDefinition("The disease or process identifier indicated."),
+        meaning=Omitted,
+    )
+    max_phase = computed_field(
+        rows.shape.indication.extract(lambda value: value.max_phase),
+        definition=FieldDefinition(
+            "The highest clinical trial phase the indication states."
+        ),
+        meaning=Omitted,
+    )
+    reference_ids = computed_field(
+        rows.shape.indication.extract(lambda value: value.references)
+        .alter_rows()
+        .drop_null()
+        .transform_items(lambda reference: reference.extract(lambda item: item.ids))
+        .custom_op(flatten_items)
+        .unique()
+        .sort(),
+        definition=FieldDefinition(
+            "The evidence identifiers the indication's references state, without "
+            "repetition."
+        ),
         meaning=Omitted,
     )

@@ -6,7 +6,9 @@ from ekatlas import (
     EdgeValues,
     Limitation,
     Meaning,
+    NullableType,
     Purpose,
+    STR,
     edge_binding,
     value_expression,
 )
@@ -31,6 +33,9 @@ drug_disease_binding = edge_binding(
         ).alter_rows().drop_null(),
         properties=DrugDiseaseEdge(
             highest_clinical_trial_phase=row.indication.extract(lambda indication: indication.max_phase),
+            reference_ids=row.reference_ids,
+            structure_id=value_expression(None, logical_type=NullableType(STR)),
+            drug_disease_id=value_expression(None, logical_type=NullableType(STR)),
             relation=value_expression("INDICATION"),
             sources=value_expression(["open_targets"]),
             relation_assertions=value_expression(["open_targets:INDICATION"]),

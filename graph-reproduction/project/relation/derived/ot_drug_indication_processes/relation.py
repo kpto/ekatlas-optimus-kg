@@ -14,6 +14,7 @@ from ekatlas import (
     computed_field,
 )
 
+from project.expression.flatten_items import flatten_items
 from project.relation.derived.ot_drug_indication_processes._rows import (
     DrugIndicationRows,
 )
@@ -58,5 +59,26 @@ class OpenTargetsDrugProcesses(DerivedRelation(rows)):
     indication = computed_field(
         rows.shape.indications,
         definition=FieldDefinition("One process indication the molecule states."),
+        meaning=Omitted,
+    )
+    reference_ids = computed_field(
+        rows.shape.indications.extract(lambda value: value.references)
+        .alter_rows()
+        .drop_null()
+        .transform_items(lambda reference: reference.extract(lambda item: item.ids))
+        .custom_op(flatten_items)
+        .unique()
+        .sort(),
+        definition=FieldDefinition(
+            "The evidence identifiers the indication's references state, without "
+            "repetition."
+        ),
+        meaning=Omitted,
+    )
+    max_phase = computed_field(
+        rows.shape.indications.extract(lambda value: value.max_phase),
+        definition=FieldDefinition(
+            "The highest clinical trial phase the indication states."
+        ),
         meaning=Omitted,
     )

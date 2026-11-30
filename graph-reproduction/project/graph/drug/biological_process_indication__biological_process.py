@@ -67,3 +67,13 @@ class DrugBiologicalProcessEdge(Edge[DrugNode, BiologicalProcessNode]):
             claims=(Claim("Whether the recovered direction treats the connection as symmetric."),),
         ),
     )
+    reference_ids: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The evidence identifiers the source states for the indication."),),
+        ),
+    )
+    highest_clinical_trial_phase: PropertySlot[float | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The highest clinical-trial phase the source states for the indication."),),
+        ),
+    )

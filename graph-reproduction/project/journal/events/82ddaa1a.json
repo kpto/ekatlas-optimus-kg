@@ -1,0 +1,19 @@
+{
+ "based_revision": "8baec287",
+ "change": null,
+ "code": "P-27",
+ "created_time": "2026-11-30T17:57:42.095244Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "82ddaa1a",
+ "rationale": "Add a declared age_bucket value operation and a ctd_age_buckets DerivedRelation over ctd_canonical; the relation applies the qualifier rule (mean/average/geometric mean, median, bounded range, open range, bare point) and keeps the source's number and unit. Add age_units_of_measurement to the decoded CTD source and the five age bucket slots to exposure_disease, bound from the new relation. This makes five previously absent OptimusKG keys reachable without parsing in the adapter or fabricating a bucket.",
+ "references": [],
+ "subject": "relation/derived/ctd_age_buckets + exposure_disease age_* slots",
+ "title": "Declare CTD age buckets"
+}

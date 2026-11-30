@@ -22,22 +22,24 @@ Measured on 459 per-label property slots (`designs/property_coverage.py`):
 | OptimusKG schema (`schema_config.yaml`) | 144 distinct / 145 counted |
 | a prior OptimusKG-shaped build (`reference/source-build`) | **106 / 145** (39 absent with a reason) |
 | this reproduction, before the payload build | 74 / 459 (16%) |
-| **this reproduction, after** | **271 / 459 (59%)** |
+| this reproduction, after the first payload build | 271 / 459 (59%) |
+| **this reproduction, after the reachable-key build** | **291 / 459 (63%)** |
 
-Per label: gene **28/28**, drug **34/38**, disease 12/18, phenotype 9/19, anatomy
+Per label: gene **28/28**, drug **37/38**, disease 12/18, phenotype 9/19, anatomy
 6/6, GO ×3 6/6, exposure 4/4, pathway 3/3; edges — `disease_gene` 13/13,
 `disease_phenotype` 14/14, `anatomy_gene` 5/5, GO-gene ×3 6/6,
-`exposure_disease` 28/33.
+`exposure_disease` **33/33**, `drug_gene` **8/8**, `drug_disease` **9/9**,
+`drug_phenotype` **9/9**, `drug_biological_process` **5/5**, `drug_drug` 5/6.
 
 ## 3. The gap, classified (each with its reason, not hidden)
 
 | class | examples | reason |
 | --- | --- | --- |
-| **source absent (substituted)** | the 30 CTD exposure-event fields on each of the five PrimeKG-backed exposure families | those families come from PrimeKG (interactions), not exposure events |
-| **licence-absent** | disease/phenotype `concept_ids`, `umls_cui`, `snomed_*`, `cui_semantic_type`; drug `accession_numbers`, `unique_ingredient_identifier` | DrugBank / UMLS / SNOMED terms are not in the pinned public releases |
-| **not in the decoded source** | drug `type`, `accession_numbers`, `source_ids`; CTD `age_*` buckets | the DrugCentral `structures` table lacks them (UNII/DrugBank sit in `identifier`, not joined); the release's age qualifiers cannot produce the buckets |
-| **not stated in the sources** | phenotype `code`, `obsolete_terms`, OnSIDES `drug_phenotype` phase/reference ids | the pinned releases state no value |
-| **transport collision** | `type` on drug/disease/phenotype | the file target reserves `type` for the record label |
+| **source absent (substituted)** | the 30 CTD exposure-event fields on each of the five PrimeKG-backed exposure families | those families come from PrimeKG (interactions), not exposure events; only `exposure_disease` carries the CTD event payload |
+| **licence-absent** | disease/phenotype `concept_ids`, `concept_names`, `umls_cui`, `snomed_*`, `cui_semantic_type` | UMLS / SNOMED terms are not carried as node properties from the pinned public releases, even where a source row states a CUI for a join |
+| **not derivable from the pinned source** | `drug_drug.interaction_description` | DrugCentral's `ddi` table states description text for a therapeutic-class/name pair, not for the parent-child molecule pair the DRG-DRG edge connects; the per-molecule description is a DrugBank/licence value |
+| **transport collision** | `type` on drug/disease/phenotype | the file target reserves `type` for the record label; `designs/property_coverage.py` also excludes it from the measured property keys |
+| **not stated in the sources** | phenotype `code`, `obsolete_terms`, `obsolete_xrefs` | the pinned releases state no value |
 
 ## 4. What it exposes (the point of doing it)
 
@@ -61,7 +63,14 @@ comparison turns up real semantic issues and assumptions:
   whose disease id is a `GO_*` term) are now declared choices.
 - **Typing is under-specified.** OptimusKG types array-valued properties as `str[]`
   (a string type); the reproduction carries real arrays — the schema and the data
-  disagree.
+  disagree. The reference aggregation (`source_ids`, `source_urls`,
+  `reference_ids`) is the clearest case: the source states nested arrays and the
+  edge carries a flattened, deduplicated array.
+- **A parser is a declared value operation.** The five CTD age buckets are not a
+  source column. The qualifier (mean/average/geometric mean, median, range, or a
+  bare point) selects exactly one bucket; the reproduction states the rule in
+  `expression/age_bucket.py` and the deriving relation, and keeps the source's
+  number and unit rather than converting it.
 - **A transport collision, surfaced.** OptimusKG's drug property named `type`
   cannot be carried under this project's file transport, which reserves `type` for
   the record label — a concrete place where OptimusKG's flat property bag is not
@@ -73,9 +82,12 @@ comparison turns up real semantic issues and assumptions:
 
 ## 5. Verdict
 
-The reproduction is **structurally equivalent and range-parity 48%**, with the
-remaining gap fully enumerated and reasoned. It is *not* a byte-equivalent drop-in:
-that needs the DrugCentral decoder, the nested-structure declarations, and the
-Parquet + LCC targets. What it *is*: the same canonicalization OptimusKG applies,
-in both identity and relation space, carrying half its payload — and, unlike
-OptimusKG, every equivalence and every absence is a declared, judgeable claim.
+The reproduction is **structurally equivalent and range-parity 63%** (291 of 459
+keys), with the remaining gap fully enumerated and reasoned. The 63% is the
+ceiling of the keys the pinned releases state for these labels: the 150
+CTD-event fields on the four PrimeKG-backed exposure families are not on those
+rows, and the measured `type` key collides with the file transport. It is *not* a
+byte-equivalent drop-in; what it *is*: the same canonicalization OptimusKG
+applies, in both identity and relation space, carrying the reachable payload —
+and, unlike OptimusKG, every equivalence, every parsed bucket and every absence
+is a declared, judgeable claim.
