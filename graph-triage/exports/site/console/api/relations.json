@@ -1,0 +1,345 @@
+{
+  "objects": [
+    {
+      "created": "2026-11-29T19:34:04.608530+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "reference/optimuskg/docs/graph-schema/edges.mdx:236-288"
+        }
+      ],
+      "id": "F-1",
+      "kind": "finding",
+      "links": [],
+      "summary": "OptimusKG retains 339 drug-disease pairs asserted as both an indication and a contraindication and tells clinical readers to read relation_assertions rather than the collapsed relation; the disagreement is disclosed but not the subject.",
+      "title": "Disagreement is the showcase"
+    },
+    {
+      "created": "2026-11-29T19:34:04.954525+00:00",
+      "fields": [],
+      "id": "P-1",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "BEGIN-1",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "One decision (which drug-disease associations to investigate first) for one consumer (a translational analyst); disagreement between sources becomes a first-class premise; scores are kept per-source and not combined.",
+      "title": "Bound the graph to drug-disease triage"
+    },
+    {
+      "created": "2026-11-29T19:34:05.298885+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-1",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-1",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
+      "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built."
+    },
+    {
+      "created": "2026-11-29T20:13:34.184874+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "Baseline build/graph.jsonl: disease 84038, gene 84038, disease_gene 84038; no drug, phenotype, drug_disease, drug_gene, drug_phenotype or phenotype_gene records."
+        }
+      ],
+      "id": "F-2",
+      "kind": "finding",
+      "links": [],
+      "summary": "Before this work the build produced rows only for the disease and gene node records and the disease_gene edge; the drug and phenotype nodes and the drug_disease, drug_gene, drug_phenotype and phenotype_gene edges produced no rows.",
+      "title": "Before this work the build produced rows only for the disease and gene node records and the disease_gene edge; the drug and phenotype nodes and the drug_disease, drug_gene, drug_phenotype and phenotype_gene edges produced no rows."
+    },
+    {
+      "created": "2026-11-29T20:13:34.529484+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "DuckDB over sources/open_targets/drug_indication: sum(len(indications))=61629, distinct (id, disease)=59055; built drug_disease had 2574 duplicate build keys before deduplication."
+        }
+      ],
+      "id": "F-3",
+      "kind": "finding",
+      "links": [],
+      "summary": "Open Targets drug_indication states the same drug-disease pair more than once; a raw nested expansion produced 61629 rows over 59055 distinct pairs.",
+      "title": "Open Targets drug_indication states the same drug-disease pair more than once; a raw nested expansion produced 61629 rows over 59055 distinct pairs."
+    },
+    {
+      "created": "2026-11-29T20:13:34.875694+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "DuckDB lateral unnest over sources/open_targets/drug_mechanism_of_action: sum(len(chemblIds)*len(targets))=14596, distinct pairs=13896, pairs with >1 action=30."
+        }
+      ],
+      "id": "F-4",
+      "kind": "finding",
+      "links": [],
+      "summary": "Open Targets mechanism_of_action pairs the same drug and gene under up to several action types; the true cross product is 14596 rows over 13896 pairs, and 30 pairs carry more than one action type.",
+      "title": "Open Targets mechanism_of_action pairs the same drug and gene under up to several action types; the true cross product is 14596 rows over 13896 pairs, and 30 pairs carry more than one action type."
+    },
+    {
+      "created": "2026-11-29T20:13:35.222071+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "DuckDB left join sources/onsides/extracted/csv/high_confidence.csv to vocab_meddra_adverse_effect.csv: 574 matches, 89 unmatched; built drug_phenotype had 89 dangling target keys before a reaction-keyed term relation was added."
+        }
+      ],
+      "id": "F-5",
+      "kind": "finding",
+      "links": [],
+      "summary": "89 of the 663 OnSIDES high-confidence effect identifiers are absent from the shipped MedDRA vocabulary, so the phenotype nodes for this family cannot be keyed from the vocabulary alone.",
+      "title": "89 of the 663 OnSIDES high-confidence effect identifiers are absent from the shipped MedDRA vocabulary, so the phenotype nodes for this family cannot be keyed from the vocabulary alone."
+    },
+    {
+      "created": "2026-11-29T20:13:38.974779+00:00",
+      "fields": [],
+      "id": "P-2",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-1",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Add the Open Targets parquet asset and source relations (drugs, indications, mechanisms, targets) with derived relations for the nested indication expansion and the mechanism cross product; add the OnSIDES zip asset with a project-local decoding adapter and the reaction/vocabulary source relations; split the DisGeNET rows into disease and phenotype derived relations; bind drug, disease, gene and p",
+      "title": "Add the Open Targets parquet asset and source relations (drugs, indications, mechanisms, targets) with derived relations for the nested indication expansion and the mechanism cross product; add the OnSIDES zip asset with a project-local decoding adapter and the reaction/vocabulary source relations; split the DisGeNET rows into disease and phenotype derived relations; bind drug, disease, gene and phenotype nodes and the drug_disease, drug_gene, drug_phenotype, phenotype_gene and disease_gene edges so every declared type has produced rows."
+    },
+    {
+      "created": "2026-11-29T20:13:42.322826+00:00",
+      "fields": [],
+      "id": "P-3",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-1",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops",
+      "title": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair."
+    },
+    {
+      "created": "2026-11-29T20:13:47.573168+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-2",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-2",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phe",
+      "title": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node."
+    },
+    {
+      "created": "2026-11-29T20:13:47.918345+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-3",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-3",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
+      "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it."
+    },
+    {
+      "created": "2026-11-29T20:16:13.795546+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "sources/open_targets/association_by_overall_indirect has 10563905 rows; DisGeNET already supplies 70385 disease_gene edges with resolving endpoints, so the family is backed without the larger file."
+        }
+      ],
+      "id": "F-6",
+      "kind": "finding",
+      "links": [],
+      "summary": "The disease_gene family is produced from DisGeNET alone; the Open Targets association_by_overall_indirect file (10.5M rows) is declared in the asset but not read, to keep the build bounded.",
+      "title": "The disease_gene family is produced from DisGeNET alone; the Open Targets association_by_overall_indirect file (10.5M rows) is declared in the asset but not read, to keep the build bounded."
+    },
+    {
+      "created": "2026-11-29T20:17:05.578940+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "grep record count vs distinct build_key count in build/graph.jsonl"
+        }
+      ],
+      "id": "F-7",
+      "kind": "finding",
+      "links": [],
+      "summary": "Several bindings emit a node from many rows (a disease from each of its associations), so without the de-duplication guard the build produced records that shared one build key: 129,440 disease records for 12,221 distinct keys.",
+      "title": "Duplicate node records"
+    },
+    {
+      "created": "2026-11-29T20:17:05.916814+00:00",
+      "fields": [],
+      "id": "P-4",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-3",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Keep one node per build key; the guard is needed because two rows can produce one key.",
+      "title": "Add the de-duplication guard"
+    },
+    {
+      "created": "2026-11-29T20:17:06.258246+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-4",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-4",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "De-duplication guard added; node records now equal distinct keys (122,824 nodes).",
+      "title": "De-duplication guard added; node records now equal distinct keys (122,824 nodes)."
+    }
+  ],
+  "project": "project",
+  "timeline": [
+    {
+      "id": "48dadc59",
+      "timestamp": "2026-11-29T19:34:03.608266+00:00",
+      "title": "Beginning",
+      "type": "beginning"
+    },
+    {
+      "id": "418ef1dc",
+      "timestamp": "2026-11-29T19:34:04.608530+00:00",
+      "title": "Disagreement is the showcase",
+      "type": "finding.created"
+    },
+    {
+      "id": "cc72aa11",
+      "timestamp": "2026-11-29T19:34:04.954525+00:00",
+      "title": "Bound the graph to drug-disease triage",
+      "type": "proposal.created"
+    },
+    {
+      "id": "6cfc7a14",
+      "timestamp": "2026-11-29T19:34:05.298885+00:00",
+      "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
+      "type": "revision.created"
+    },
+    {
+      "id": "19bfb1e9",
+      "timestamp": "2026-11-29T20:13:34.184874+00:00",
+      "title": "Before this work the build produced rows only for the disease and gene node records and the disease_gene edge; the drug and phenotype nodes and the drug_disease, drug_gene, drug_phenotype and phenotype_gene edges produced no rows.",
+      "type": "finding.created"
+    },
+    {
+      "id": "9afdee07",
+      "timestamp": "2026-11-29T20:13:34.529484+00:00",
+      "title": "Open Targets drug_indication states the same drug-disease pair more than once; a raw nested expansion produced 61629 rows over 59055 distinct pairs.",
+      "type": "finding.created"
+    },
+    {
+      "id": "a95bb22a",
+      "timestamp": "2026-11-29T20:13:34.875694+00:00",
+      "title": "Open Targets mechanism_of_action pairs the same drug and gene under up to several action types; the true cross product is 14596 rows over 13896 pairs, and 30 pairs carry more than one action type.",
+      "type": "finding.created"
+    },
+    {
+      "id": "53df6235",
+      "timestamp": "2026-11-29T20:13:35.222071+00:00",
+      "title": "89 of the 663 OnSIDES high-confidence effect identifiers are absent from the shipped MedDRA vocabulary, so the phenotype nodes for this family cannot be keyed from the vocabulary alone.",
+      "type": "finding.created"
+    },
+    {
+      "id": "01618e45",
+      "timestamp": "2026-11-29T20:13:38.974779+00:00",
+      "title": "Add the Open Targets parquet asset and source relations (drugs, indications, mechanisms, targets) with derived relations for the nested indication expansion and the mechanism cross product; add the OnSIDES zip asset with a project-local decoding adapter and the reaction/vocabulary source relations; split the DisGeNET rows into disease and phenotype derived relations; bind drug, disease, gene and phenotype nodes and the drug_disease, drug_gene, drug_phenotype, phenotype_gene and disease_gene edges so every declared type has produced rows.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "a907b54f",
+      "timestamp": "2026-11-29T20:13:42.322826+00:00",
+      "title": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "6fc3c5ba",
+      "timestamp": "2026-11-29T20:13:47.573168+00:00",
+      "title": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node.",
+      "type": "revision.created"
+    },
+    {
+      "id": "d1c655d4",
+      "timestamp": "2026-11-29T20:13:47.918345+00:00",
+      "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
+      "type": "revision.created"
+    },
+    {
+      "id": "3d713a71",
+      "timestamp": "2026-11-29T20:16:13.795546+00:00",
+      "title": "The disease_gene family is produced from DisGeNET alone; the Open Targets association_by_overall_indirect file (10.5M rows) is declared in the asset but not read, to keep the build bounded.",
+      "type": "finding.created"
+    },
+    {
+      "id": "dd62472c",
+      "timestamp": "2026-11-29T20:17:05.578940+00:00",
+      "title": "Duplicate node records",
+      "type": "finding.created"
+    },
+    {
+      "id": "2e9dc64c",
+      "timestamp": "2026-11-29T20:17:05.916814+00:00",
+      "title": "Add the de-duplication guard",
+      "type": "proposal.created"
+    },
+    {
+      "id": "6efb2ea1",
+      "timestamp": "2026-11-29T20:17:06.258246+00:00",
+      "title": "De-duplication guard added; node records now equal distinct keys (122,824 nodes).",
+      "type": "revision.created"
+    }
+  ]
+}

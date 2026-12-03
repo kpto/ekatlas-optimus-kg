@@ -1,0 +1,1654 @@
+{
+  "objects": [
+    {
+      "created": "2026-11-29T19:33:59.265751+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "reference/optimuskg/paper/optimuskg.md:209; RELATION_PRIORITY and name-based dedup live in ~/Repos/OptimusKG/pipelines"
+        }
+      ],
+      "id": "F-1",
+      "kind": "finding",
+      "links": [],
+      "summary": "OptimusKG's stated purpose names consumer classes (graph ML, LLM grounding, hypothesis generation) and delegates the purpose to them; its design principle is faithful integration plus deterministic resolution, a representation principle, not a use.",
+      "title": "OptimusKG has no recoverable root purpose"
+    },
+    {
+      "created": "2026-11-29T19:33:59.611995+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "~/Repos/OptimusKG/optimuskg/pipelines/silver/nodes/constants.py:262-450"
+        }
+      ],
+      "id": "F-2",
+      "kind": "finding",
+      "links": [],
+      "summary": "One edge per endpoint pair; relation chosen by lowest RELATION_PRIORITY, ties alphabetical; assertions retained and conflict flagged. The rule lives in pipeline code, not in the declarations.",
+      "title": "Collapse is hidden as policy"
+    },
+    {
+      "created": "2026-11-29T19:33:59.957058+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "~/Repos/OptimusKG/.../bronze/opentargets/disease.py unique(subset=[name])"
+        }
+      ],
+      "id": "F-3",
+      "kind": "finding",
+      "links": [],
+      "summary": "The Open Targets bronze step dedups diseases by name (a TODO notes two ids can share a name), so identity is treated as the label rather than the CURIE.",
+      "title": "Name used as disease identity"
+    },
+    {
+      "created": "2026-11-29T19:34:04.602563+00:00",
+      "fields": [],
+      "id": "P-1",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "BEGIN-1",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Root on OptimusKG's implicit purpose made first-order: cross-domain connection for hypothesis generation (paper:29 exposure rationale; Fig 1d metapaths). Breadth becomes content for one use; evidence heterogeneity, collapse and absence become declared limitations.",
+      "title": "Author the full-scope root purpose"
+    },
+    {
+      "created": "2026-11-29T19:34:04.947232+00:00",
+      "fields": [],
+      "id": "P-2",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "BEGIN-1",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Re-express all ten node types and twenty-seven edge families as Node/Edge declarations with inline Meaning; keep relation, sources, relation_assertions and relation_conflict as edge properties so the collapse and disagreement enter the argument.",
+      "title": "Declare the full 10/27 record inventory"
+    },
+    {
+      "created": "2026-11-29T19:34:05.291146+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-1",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-1",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired.",
+      "title": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired."
+    },
+    {
+      "created": "2026-11-29T19:44:27.254396+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "ConversionException at kg.csv line 321077: 'DB09130' not convertible to BIGINT"
+        }
+      ],
+      "id": "F-4",
+      "kind": "finding",
+      "links": [],
+      "summary": "PrimeKG kg.csv x_id/y_id mix Entrez gene ids with DrugBank ids (drug_protein rows), so the DuckDB auto-reader infers BIGINT from the sample and fails on the first non-numeric id. A typed adapter (all_varchar or declared types) is required; the gene-gene family is staged, not forced.",
+      "title": "PrimeKG x_id is heterogeneous"
+    },
+    {
+      "created": "2026-11-29T19:44:27.599072+00:00",
+      "fields": [],
+      "id": "P-3",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-1",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "A node-only graph answers nothing. Build the cross-domain disease-gene family from DisGeNET and HGNC end to end so the graph has traversable edges: 63,425 nodes and 84,038 DIS-GEN edges.",
+      "title": "Build the DIS-GEN family in the first slice"
+    },
+    {
+      "created": "2026-11-29T19:44:27.941552+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-2",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-3",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+      "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding."
+    },
+    {
+      "created": "2026-11-29T20:13:26.690037+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "sources/ctd/CTD_exposure_events.csv.gz lines 1-27; DuckDB read_csv strict fails at line 97107"
+        }
+      ],
+      "id": "F-5",
+      "kind": "finding",
+      "links": [],
+      "summary": "The CTD exposure-events CSV opens with 26 banner lines, its header sits on line 27 prefixed with '# ', and a few free-text fields carry unbalanced quoting that aborts a strict read.",
+      "title": "The CTD exposure-events CSV opens with 26 banner lines, its header sits on line 27 prefixed with '# ', and a few free-text fields carry unbalanced quoting that aborts a strict read."
+    },
+    {
+      "created": "2026-11-29T20:13:27.040356+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "sources/primekg/kg.csv; exposure_bioprocess y_id 8217 -> GO:0008217"
+        }
+      ],
+      "id": "F-6",
+      "kind": "finding",
+      "links": [],
+      "summary": "PrimeKG's x_id/y_id columns mix accession spaces (Entrez, DrugBank, MeSH) and its GO terms are unpadded node numbers, so a typed adapter must read every column as text and a value operation must recover the GO CURIE.",
+      "title": "PrimeKG's x_id/y_id columns mix accession spaces (Entrez, DrugBank, MeSH) and its GO terms are unpadded node numbers, so a typed adapter must read every column as text and a value operation must recover the GO CURIE."
+    },
+    {
+      "created": "2026-11-29T20:13:27.388661+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "sources/open_targets/drug_indication/*.parquet; paper optimuskg.md:163,280 (DRG-BPO count 62)"
+        }
+      ],
+      "id": "F-7",
+      "kind": "finding",
+      "links": [],
+      "summary": "Open Targets drug_indication carries 63 distinct GO-keyed indications, which are physiological processes rather than diseases; they are the source of the drug-biological-process family.",
+      "title": "Open Targets drug_indication carries 63 distinct GO-keyed indications, which are physiological processes rather than diseases; they are the source of the drug-biological-process family."
+    },
+    {
+      "created": "2026-11-29T20:13:27.736749+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "sources/go/go-plus.json 131MB; read_json_auto error 'maximum_object_size of 16777216 bytes exceeded'"
+        }
+      ],
+      "id": "F-8",
+      "kind": "finding",
+      "links": [],
+      "summary": "An OBO-graph JSON release is a single object larger than DuckDB's 16MB default maximum_object_size, so read_json_auto must raise it before unnesting graphs[1].nodes and graphs[1].edges.",
+      "title": "An OBO-graph JSON release is a single object larger than DuckDB's 16MB default maximum_object_size, so read_json_auto must raise it before unnesting graphs[1].nodes and graphs[1].edges."
+    },
+    {
+      "created": "2026-11-29T20:13:28.082104+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "sources/onsides/extracted/csv/high_confidence.csv; vocab_rxnorm_ingredient.csv"
+        }
+      ],
+      "id": "F-9",
+      "kind": "finding",
+      "links": [],
+      "summary": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use.",
+      "title": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use."
+    },
+    {
+      "created": "2026-11-29T20:13:33.275137+00:00",
+      "fields": [],
+      "id": "P-4",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-2",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions a",
+      "title": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations."
+    },
+    {
+      "created": "2026-11-29T20:13:33.627878+00:00",
+      "fields": [],
+      "id": "P-5",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-2",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
+      "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation."
+    },
+    {
+      "created": "2026-11-29T20:13:33.976691+00:00",
+      "fields": [],
+      "id": "P-6",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-2",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL v",
+      "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations."
+    },
+    {
+      "created": "2026-11-29T20:18:06.455196+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "3"
+        }
+      ],
+      "id": "B-3",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-4",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-5",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-6",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+      "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes)."
+    },
+    {
+      "created": "2026-11-29T20:31:50.462259+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "sources/primekg/kg.csv; exposure_protein x_type distribution exposure 1212 / gene_protein 1212"
+        }
+      ],
+      "id": "F-10",
+      "kind": "finding",
+      "links": [],
+      "summary": "PrimeKG stores several exposure relations in both directions: exposure_protein, exposure_bioprocess, exposure_molfunc, exposure_cellcomp and exposure_disease each carry one row per direction, with x_type alternating between the exposure and the other endpoint. An edge reader that assumes x is the exposure emits half its rows reversed and references non-exposure keys.",
+      "title": "PrimeKG stores several exposure relations in both directions: exposure_protein, exposure_bioprocess, exposure_molfunc, exposure_cellcomp and exposure_disease each carry one row per direction, with x_type alternating between the exposure and the other endpoint. An edge reader that assumes x is the exposure emits half its rows reversed and references non-exposure keys."
+    },
+    {
+      "created": "2026-11-29T20:31:50.806698+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "go-plus.json is_a edges whose object is BFO:0000015, BFO:0000040, CARO:0000000 or UBERON:0000061"
+        }
+      ],
+      "id": "F-11",
+      "kind": "finding",
+      "links": [],
+      "summary": "The Gene Ontology is_a release includes parents from upper ontologies (BFO, CARO, UBERON) that are absent from the GO term set, so a hierarchy edge can reference a parent with no node until the parent is published.",
+      "title": "The Gene Ontology is_a release includes parents from upper ontologies (BFO, CARO, UBERON) that are absent from the GO term set, so a hierarchy edge can reference a parent with no node until the parent is published."
+    },
+    {
+      "created": "2026-11-29T20:31:51.150131+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "build/graph.jsonl node gene records vs distinct build_key"
+        }
+      ],
+      "id": "F-12",
+      "kind": "finding",
+      "links": [],
+      "summary": "Parallel same-key node rows from different sources disagree on the label (an alias, a case), so an exact-duplicate step leaves several records for one build key; gene had 130,970 records for 121,327 keys.",
+      "title": "Parallel same-key node rows from different sources disagree on the label (an alias, a case), so an exact-duplicate step leaves several records for one build key; gene had 130,970 records for 121,327 keys."
+    },
+    {
+      "created": "2026-11-29T20:31:54.595952+00:00",
+      "fields": [],
+      "id": "P-7",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-3",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel fac",
+      "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope."
+    },
+    {
+      "created": "2026-11-29T20:31:54.940082+00:00",
+      "fields": [],
+      "id": "P-8",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-3",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents ",
+      "title": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one."
+    },
+    {
+      "created": "2026-11-29T20:31:55.285677+00:00",
+      "fields": [],
+      "id": "P-9",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-3",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves.",
+      "title": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves."
+    },
+    {
+      "created": "2026-11-29T20:34:18.688668+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "3"
+        }
+      ],
+      "id": "B-4",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-7",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-8",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-9",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 ",
+      "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes."
+    },
+    {
+      "created": "2026-11-29T23:02:38.834511+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "duckdb over sources/gene_names/gene_names.tsv JOIN sources/open_targets/target/*.parquet ON symbol: 41,716 rows, count(distinct ncbi)=39,241, count(distinct ensembl)=41,716, 449 ncbi groups with count>1."
+        }
+      ],
+      "id": "F-13",
+      "kind": "finding",
+      "links": [],
+      "summary": "The gene identity crosswalk (HGNC approved symbol = Open Targets approvedSymbol) yields 41,716 (NCBI, Ensembl) pairs covering 39,241 NCBI ids and 41,716 Ensembl ids; 449 NCBI ids map to more than one Ensembl id (up to 27) and no Ensembl id maps to more than one NCBI id.",
+      "title": "The gene identity crosswalk (HGNC approved symbol = Open Targets approvedSymbol) yields 41,716 (NCBI, Ensembl) pairs covering 39,241 NCBI ids and 41,716 Ensembl ids; 449 NCBI ids map to more than one Ensembl id (up to 27) and no Ensembl id maps to more than one NCBI id."
+    },
+    {
+      "created": "2026-11-29T23:02:41.085303+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "duckdb: disease.parquet dbXRefs array elements match regex UMLS:; curated_gene_disease_associations.tsv diseaseId values are bare Cxxxxxxx CUIs."
+        }
+      ],
+      "id": "F-14",
+      "kind": "finding",
+      "links": [],
+      "summary": "Open Targets disease dbXRefs carry UMLS identifiers as 'UMLS:Cxxxxxxx' strings and DisGeNET diseaseId is the bare UMLS CUI 'Cxxxxxxx'; the two join once the array is expanded and the prefix stripped.",
+      "title": "Open Targets disease dbXRefs carry UMLS identifiers as 'UMLS:Cxxxxxxx' strings and DisGeNET diseaseId is the bare UMLS CUI 'Cxxxxxxx'; the two join once the array is expanded and the prefix stripped."
+    },
+    {
+      "created": "2026-11-29T23:02:41.427657+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "duckdb over disease.parquet (unnest dbXRefs) and curated_gene_disease_associations.tsv: crosswalk 16,214 rows / 15,561 diseases / 15,406 umls / 791 many-to-one; DisGeNET 6,006 of 11,181 ids and 54,510 of 84,038 rows covered."
+        }
+      ],
+      "id": "F-15",
+      "kind": "finding",
+      "links": [],
+      "summary": "The disease identity crosswalk (Open Targets dbXRefs UMLS -> Open Targets disease id) has 16,214 rows covering 15,561 of 38,959 Open Targets diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open Targets disease id. DisGeNET names 11,181 distinct disease ids, of which 6,006 (54%) are covered; 54,510 of 84,038 DisGeNET rows resolve to an Open Targets disease id and the rest k",
+      "title": "The disease identity crosswalk (Open Targets dbXRefs UMLS -> Open Targets disease id) has 16,214 rows covering 15,561 of 38,959 Open Targets diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open Targets disease id. DisGeNET names 11,181 distinct disease ids, of which 6,006 (54%) are covered; 54,510 of 84,038 DisGeNET rows resolve to an Open Targets disease id and the rest keep their UMLS id."
+    },
+    {
+      "created": "2026-11-29T23:02:43.476929+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "ValueError: generated shape member 'Approved symbol' must be a public Python identifier, raised by derive_join over GeneNames; fixed with a private HgNcSymbols stage declaring ncbi_id and symbol."
+        }
+      ],
+      "id": "F-16",
+      "kind": "finding",
+      "links": [],
+      "summary": "A row-source join generates its result shape from the members' external column names, so joining a source relation whose columns are not Python identifiers (HGNC 'Approved symbol', 'NCBI Gene ID') fails at plan time; the join must read a private stage that renames those columns to identifiers first.",
+      "title": "A row-source join generates its result shape from the members' external column names, so joining a source relation whose columns are not Python identifiers (HGNC 'Approved symbol', 'NCBI Gene ID') fails at plan time; the join must read a private stage that renames those columns to identifiers first."
+    },
+    {
+      "created": "2026-11-29T23:05:08.782848+00:00",
+      "fields": [],
+      "id": "P-10",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Replace the cross-domain-connection purpose with the canonicalization purpose: make the pinned sources jointly addressable in one identity, relation and schema space (one key per entity, at most one edge per pair, one schema per property), with the equivalences declared and judgeable. Add claims for the canonical identity space and limitations that an equivalence is a claim, unmapped identifiers s",
+      "title": "Root purpose: canonicalization"
+    },
+    {
+      "created": "2026-11-29T23:05:09.127332+00:00",
+      "fields": [],
+      "id": "P-11",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Declare the gene equivalence HGNC approved symbol = Open Targets approvedSymbol as a DerivedRelation yielding (ncbi_id, ensembl_id), with the claim that an agreeing symbol denotes one gene and the limitation that symbol equality is the only evidence and may merge distinct loci or drop renamed genes. It is the equivalence the gene record and every gene connection merge on.",
+      "title": "Gene identity crosswalk"
+    },
+    {
+      "created": "2026-11-29T23:05:09.507587+00:00",
+      "fields": [],
+      "id": "P-12",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Declare the disease equivalence Open Targets dbXRefs UMLS -> Open Targets disease id as a DerivedRelation yielding (umls_id, disease_id), with the claim that a stated xref is an identity statement and the limitation that it is only as complete and correct as the release. A second declared crosswalk, disease_mesh_identity, does the same for MeSH so a CTD outcome joins the canonical disease space.",
+      "title": "Disease identity crosswalks (UMLS and MeSH)"
+    },
+    {
+      "created": "2026-11-29T23:05:13.383304+00:00",
+      "fields": [],
+      "id": "P-13",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Remap the DisGeNET curated associations through the gene and disease crosswalks before binding: a private stage resolves the gene, the published relation resolves the disease, and each row carries canonical endpoints where the crosswalks resolve them and the native identifier otherwise. Rebind the DisGeNET gene node, disease node, phenotype node, DIS-GEN edge and PHE-GEN edge to it, so a DisGeNET ",
+      "title": "Rebind DisGeNET to the canonical space"
+    },
+    {
+      "created": "2026-11-29T23:05:13.728764+00:00",
+      "fields": [],
+      "id": "P-14",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Key the approved-gene register by the canonical gene identifier: hgnc_canonical joins the register to gene_identity and keeps the Ensembl id where the crosswalk resolves one, the NCBI id otherwise. The gene node binding reads it, so register genes merge with the Open Targets targets they denote.",
+      "title": "Rebind HGNC to the canonical gene space"
+    },
+    {
+      "created": "2026-11-29T23:05:14.072298+00:00",
+      "fields": [],
+      "id": "P-15",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Remap the CTD exposure events through the MeSH disease crosswalk before binding: ctd_canonical publishes each event whose disease the crosswalk resolves with the Open Targets disease id. Rebind the CTD disease node and the EXP-DIS edge to it.",
+      "title": "Rebind CTD exposure outcomes to the canonical disease space"
+    },
+    {
+      "created": "2026-11-29T23:05:14.416464+00:00",
+      "fields": [],
+      "id": "P-16",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Remap the PrimeKG gene endpoints through the gene crosswalk before binding: prime_kg_protein_pairs resolves both interaction endpoints and prime_kg_exposure_gene resolves the exposure-protein gene. Rebind the two PrimeKG gene node bindings, the GEN-GEN edge and the EXP-GEN edge to them, so PrimeKG genes meet the Ensembl-keyed genes.",
+      "title": "Rebind PrimeKG genes to the canonical space"
+    },
+    {
+      "created": "2026-11-29T23:05:24.175082+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "duckdb over disease.parquet, CTD_exposure_events.csv.gz (8,141 rows with diseaseid), and primekg kg.csv: mesh xw 7,731 / 6,428; CTD 7,954/8,141; PrimeKG 18,171/18,354 and 628/631."
+        }
+      ],
+      "id": "F-17",
+      "kind": "finding",
+      "links": [],
+      "summary": "The MeSH disease crosswalk (Open Targets dbXRefs MESH/MeSH -> disease id) has 7,731 rows over 6,428 diseases; it covers 7,954 of the 8,141 CTD event rows that state a disease (98%). The gene crosswalk covers 18,171 of 18,354 distinct PrimeKG protein_protein Entrez ids and 628 of 631 exposure_protein genes.",
+      "title": "The MeSH disease crosswalk (Open Targets dbXRefs MESH/MeSH -> disease id) has 7,731 rows over 6,428 diseases; it covers 7,954 of the 8,141 CTD event rows that state a disease (98%). The gene crosswalk covers 18,171 of 18,354 distinct PrimeKG protein_protein Entrez ids and 628 of 631 exposure_protein genes."
+    },
+    {
+      "created": "2026-11-29T23:16:14.125042+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "Reproduced from the built plan: kg_table_2.geneId='1' unpadded but kg_rowsource_4.left.geneId='     8837' and only 526 of 84,038 gene_resolved rows matched; after adding trim_text to the HGNC and DisGeNET crosswalk inputs the join covers the register."
+        }
+      ],
+      "id": "F-18",
+      "kind": "finding",
+      "links": [],
+      "summary": "DuckDB's CSV sniffer reads the DisGeNET and HGNC fixed-width numeric id columns as text in some query plans (padding preserved: '     8943') and as BIGINT in others ('8943'), so the gene identity crosswalk matched only 526 rows and 83,466 DisGeNET gene ids fell back to a padded native key. The project normalises identifiers with a declared trim_text value operation in the crosswalk inputs, so an i",
+      "title": "DuckDB's CSV sniffer reads the DisGeNET and HGNC fixed-width numeric id columns as text in some query plans (padding preserved: '     8943') and as BIGINT in others ('8943'), so the gene identity crosswalk matched only 526 rows and 83,466 DisGeNET gene ids fell back to a padded native key. The project normalises identifiers with a declared trim_text value operation in the crosswalk inputs, so an identity key is the same value wherever it is stated."
+    },
+    {
+      "created": "2026-11-29T23:16:16.014273+00:00",
+      "fields": [],
+      "id": "P-17",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-4",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Add a declared value operation that strips surrounding whitespace from a source identifier, composed with ExpressionsLanguage and DuckDbInstructionEmitter. The pinned sources store some NCBI ids in fixed-width fields, so the same key reaches the graph padded or unpadded depending on the reader's inference; trimming at the crosswalk inputs makes an identity key the same value on every source.",
+      "title": "Normalise identifiers with a declared trim operation"
+    },
+    {
+      "created": "2026-11-29T23:25:03.787139+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "8"
+        }
+      ],
+      "id": "B-5",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-10",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-11",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-12",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-13",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-14",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-15",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-16",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-17",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_ca",
+      "title": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied."
+    },
+    {
+      "created": "2026-11-29T23:45:24.135211+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "duckdb over build/graph.jsonl: before, disease_gene rows 10,654,231 vs distinct pairs 10,614,738; after the collapse step, rows == distinct == 10,614,738, and 39,493 edges carry two sources."
+        }
+      ],
+      "id": "F-19",
+      "kind": "finding",
+      "links": [],
+      "summary": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair.",
+      "title": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair."
+    },
+    {
+      "created": "2026-11-29T23:45:24.476433+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "build/graph.jsonl: drug_gene relations are AGONIST/ANTAGONIST/INHIBITOR/ACTIVATOR/MODULATOR/SUBSTRATE; exactly 2 drug_gene edges have relation_conflict=true, e.g. CHEMBL27193::DRG-GEN::ENSG00000169252 with assertions ['open_targets|AGONIST','open_targets|ANTAGONIST'] and representative AGONIST."
+        }
+      ],
+      "id": "F-20",
+      "kind": "finding",
+      "links": [],
+      "summary": "The recovered relation priority and mutually-exclusive groups reproduce on the pinned data: the representative for a two-relation drug-gene pair is chosen by priority then alphabetically, and relation_conflict is true on the two drug_gene pairs that assert both AGONIST and ANTAGONIST.",
+      "title": "The recovered relation priority and mutually-exclusive groups reproduce on the pinned data: the representative for a two-relation drug-gene pair is chosen by priority then alphabetically, and relation_conflict is true on the two drug_gene pairs that assert both AGONIST and ANTAGONIST."
+    },
+    {
+      "created": "2026-11-29T23:45:24.815926+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "duckdb over sources/hp/hp-full.json (meta.xrefs): 11,504 of 19,651 HP terms carry a UMLS xref; build/graph.jsonl phenotype_gene HP-keyed edges = 3,689; phenotype node records 40,271."
+        }
+      ],
+      "id": "F-21",
+      "kind": "finding",
+      "links": [],
+      "summary": "A phenotype equivalence is derivable from the pinned HPO release: 11,504 HPO terms state a UMLS cross-reference. Applying it merges source phenotypes keyed by UMLS onto the HPO terms they denote (phenotype nodes 40,698 -> 40,271) and lets 3,689 PHE-GEN edges carry an HP id.",
+      "title": "A phenotype equivalence is derivable from the pinned HPO release: 11,504 HPO terms state a UMLS cross-reference. Applying it merges source phenotypes keyed by UMLS onto the HPO terms they denote (phenotype nodes 40,698 -> 40,271) and lets 3,689 PHE-GEN edges carry an HP id."
+    },
+    {
+      "created": "2026-11-29T23:45:27.268397+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "gzip -dc sources/drugcentral/drugcentral_dump.sql.gz | identifier COPY block: id_type counts include RXNORM 3,525 and ChEMBL_ID 7,129; OT crossReferences sources are drugbank, chEBI, DailyMed, USAN, EMA, INN only."
+        }
+      ],
+      "id": "F-22",
+      "kind": "finding",
+      "links": [],
+      "summary": "DrugCentral's identifier table is a derivable RxNorm-to-ChEMBL crosswalk: RXNORM and ChEMBL_ID rows share a struct_id (3,525 RxNorm and 7,129 ChEMBL ids). Open Targets molecule crossReferences states drugbank (7,591) and chEBI (3,750) but not RxNorm, so DrugCentral is the only pinned source that can join the OnSIDES RxNorm ingredients to the Open Targets ChEMBL drugs.",
+      "title": "DrugCentral's identifier table is a derivable RxNorm-to-ChEMBL crosswalk: RXNORM and ChEMBL_ID rows share a struct_id (3,525 RxNorm and 7,129 ChEMBL ids). Open Targets molecule crossReferences states drugbank (7,591) and chEBI (3,750) but not RxNorm, so DrugCentral is the only pinned source that can join the OnSIDES RxNorm ingredients to the Open Targets ChEMBL drugs."
+    },
+    {
+      "created": "2026-11-29T23:45:32.440577+00:00",
+      "fields": [],
+      "id": "P-18",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-5",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Apply OptimusKG's relation-space invariant as a declared step: one edge per ordered endpoint pair, with the representative relation chosen by the recovered priority (lowest wins, ties alphabetical), the union of contributing sources, the retained 'source|relation' assertions, and a conflict flag for two members of a mutually-exclusive group. The priority table and conflict groups are the operation",
+      "title": "Declare the relation-space collapse"
+    },
+    {
+      "created": "2026-11-29T23:45:32.783416+00:00",
+      "fields": [],
+      "id": "P-19",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-5",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Declare relation_assertions and relation_conflict on all 27 edge records (the five conflict families already had them), and supply them from every edge binding, so the published edge schema states the evidence the collapse retains. The collapse recomputes both fields; the binding value is the single-assertion pre-collapse statement.",
+      "title": "Declare the collapse evidence on every edge"
+    },
+    {
+      "created": "2026-11-29T23:45:33.126880+00:00",
+      "fields": [],
+      "id": "P-20",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-5",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Declare the phenotype equivalence UMLS -> HPO from the HPO release's term cross-references, and apply it: the DisGeNET phenotype node and the PHE-GEN edge read a relation that keys each source phenotype by the HPO term its xref states, or its UMLS id where none is stated. Expose the HPO xrefs from the obo_json decoder and add them to hp_terms.",
+      "title": "Phenotype crosswalk via HPO"
+    },
+    {
+      "created": "2026-11-29T23:45:33.468119+00:00",
+      "fields": [],
+      "id": "P-21",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-5",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Record that RxNorm -> ChEMBL is derivable from DrugCentral's identifier table (RXNORM and ChEMBL_ID share a struct_id) but is not applied, because the 1.4 GB PostgreSQL dump needs a project-local decoder and is staged; do not fabricate the equivalence. State it in DESIGN.md and the graph limitation.",
+      "title": "State the drug crosswalk as a staged limitation"
+    },
+    {
+      "created": "2026-11-29T23:45:38.314858+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "4"
+        }
+      ],
+      "id": "B-6",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-18",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-19",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-20",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-21",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the oper",
+      "title": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the operation's declared definition and appear in ekatlas workflow. Declared relation_assertions/relation_conflict on all 27 edges and supplied them in every edge binding; removed drug_gene from MergingPlanner. Added the phenotype crosswalk via HPO (phenotype_identity + disgenet_phenotype_canonical; exposed HPO xrefs in the OBO-JSON decoder) and rebound the DisGeNET phenotype node and PHE-GEN edge. Recorded the drug crosswalk as a staged limitation (RxNorm->ChEMBL derivable from DrugCentral identifier but the dump decoder is not built). Evidence: 277,648 nodes / 21,377,516 edges; disease_gene 10,614,738 rows == 10,614,738 distinct pairs (was 10,654,231 rows for 10,614,738 pairs); 39,493 edges carry two sources; 2 drug_gene edges flag a conflict; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes."
+    },
+    {
+      "created": "2026-11-30T00:27:56.161484+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "designs/property_coverage.py over build/graph.jsonl before 74/459 and after 222/459."
+        }
+      ],
+      "id": "F-23",
+      "kind": "finding",
+      "links": [],
+      "summary": "The property payload rose from 74/459 OptimusKG keys (16%) to 222/459 (48%). Node coverage: gene 9/28, drug 12/38, disease 12/18, phenotype 5/19, anatomy 5/6, GO 6/6 each, exposure 2/4, pathway 2/3. Edge coverage: disease_gene 13/13, disease_phenotype 14/14, anatomy_gene 5/5, GO-gene 6/6 each, exposure_disease 28/33; the five PrimeKG-backed exposure families stay at 3/33 because the CTD fields are",
+      "title": "The property payload rose from 74/459 OptimusKG keys (16%) to 222/459 (48%). Node coverage: gene 9/28, drug 12/38, disease 12/18, phenotype 5/19, anatomy 5/6, GO 6/6 each, exposure 2/4, pathway 2/3. Edge coverage: disease_gene 13/13, disease_phenotype 14/14, anatomy_gene 5/5, GO-gene 6/6 each, exposure_disease 28/33; the five PrimeKG-backed exposure families stay at 3/33 because the CTD fields are not on their rows."
+    },
+    {
+      "created": "2026-11-30T00:27:56.506788+00:00",
+      "fields": [],
+      "id": "P-22",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-6",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Carry the source-specific properties OptimusKG names: Open Targets target/disease/molecule fields on the gene, disease and drug records; HPO/GO/UBERON definition, xrefs and synonyms on the namespace records; CTD exposure-event fields on the exposure-disease edge; DisGeNET and Open Targets evidence on disease_gene and phenotype_gene; the GO annotation evidence on the gene-GO edges; the Bgee call fi",
+      "title": "Type-specific property payload"
+    },
+    {
+      "created": "2026-11-30T00:28:01.976892+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-7",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-22",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene",
+      "title": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields."
+    },
+    {
+      "created": "2026-11-30T01:01:51.378696+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "verify_evidence.py after the naive transform: RESULT FAIL, 0 unresolved endpoints? no, 10,139; gene rows 64,564. After casting: gene rows 83,454 and RESULT PASS."
+        }
+      ],
+      "id": "F-24",
+      "kind": "finding",
+      "links": [],
+      "summary": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies ",
+      "title": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies a row-dropping effect, so the binding dropped every gene whose array was null (gene nodes fell 83,454 -> 64,564) and 10,139 edge endpoints stopped resolving. Casting the nullable array to a non-null array before transform_items keeps the SQL null-safe (list_transform of NULL is NULL) and drops no rows."
+    },
+    {
+      "created": "2026-11-30T01:01:51.729664+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "duckdb over sources/drugcentral/drugcentral_dump.sql.gz: structures 5,305, identifiers 82,230, ChEMBL join 7,129; the COPY column orders are stated in the archive's COPY headers."
+        }
+      ],
+      "id": "F-25",
+      "kind": "finding",
+      "links": [],
+      "summary": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors.",
+      "title": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors."
+    },
+    {
+      "created": "2026-11-30T01:01:59.452871+00:00",
+      "fields": [],
+      "id": "P-23",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-7",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Declare the Open Targets target fields the gene record names: genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes and cancer hallmarks. Each nested structure is dec",
+      "title": "Gene nested target properties"
+    },
+    {
+      "created": "2026-11-30T01:01:59.798346+00:00",
+      "fields": [],
+      "id": "P-24",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-7",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Add a project-local Planner + StepExecutor that decodes the DrugCentral PostgreSQL dump's structures and identifier COPY blocks (tab-separated, \\N nulls, \\. terminator) into two source relations without joining or translating; a declared derived relation joins them on the structure identifier to key each structure's descriptors by its ChEMBL id. Bind those descriptors to the drug record, which car",
+      "title": "DrugCentral structure descriptors"
+    },
+    {
+      "created": "2026-11-30T01:02:00.143141+00:00",
+      "fields": [],
+      "id": "P-25",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-7",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Split the HPO synonym array by its statement predicate into exact/related/narrow/broad synonyms on the phenotype record; bind the Reactome species on the pathway record; bind the CTD stressor source category and details on the exposure record; and state the anatomy ontology as the identifier namespace.",
+      "title": "Remaining accessible property payload"
+    },
+    {
+      "created": "2026-11-30T01:09:20.911855+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "3"
+        }
+      ],
+      "id": "B-8",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-23",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-24",
+          "kind": "proposal",
+          "role": "implements"
+        },
+        {
+          "id": "P-25",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Carried the Open Targets target structures on the gene record (genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes, cancer hallmarks) via a cast that keeps the tran",
+      "title": "Carried the Open Targets target structures on the gene record (genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes, cancer hallmarks) via a cast that keeps the transform null-safe and drops no rows; added a project-local DrugCentral PostgreSQL-dump decoder (structures + identifier COPY blocks) and a derived relation joining them on struct_id to key each structure's descriptors by ChEMBL, bound to the drug record; split the HPO synonyms by predicate on the phenotype record; and added the Reactome species, CTD source category/details and the anatomy ontology. Evidence: property_coverage 222/459 (48%) -> 271/459 (59%); gene 9->28/28, drug 12->34/38, phenotype 5->9/19, anatomy 6/6, exposure 4/4, pathway 3/3; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Absent: disease concept/SNOMED ids (6, not in Open Targets), drug type (reserved by the file target), accession_numbers/unique_ingredient_identifier/source_ids (4), phenotype code/obsolete/concept/SNOMED ids (10), and the PrimeKG-backed exposure families' CTD fields."
+    },
+    {
+      "created": "2026-11-30T15:11:49.169001+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "pytest 10 passed; pyright 0; ekatlas run nodes 279044 edges 21377516; verify_evidence PASS; property_coverage 274/459"
+        }
+      ],
+      "id": "F-26",
+      "kind": "finding",
+      "links": [],
+      "summary": "Reproduction verified at 274/459 property keys (59%), one edge per pair, 0 unresolved endpoints; adds per-component Parquet tables and a largest-connected-component output.",
+      "title": "Working state: range + release-format parity"
+    },
+    {
+      "created": "2026-11-30T15:11:49.671039+00:00",
+      "fields": [],
+      "id": "P-26",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-8",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "A columnar consumer reads per-component Parquet; a path consumer reads the largest connected component. Declared as project-local passes.",
+      "title": "Release-format parity and payload increment"
+    },
+    {
+      "created": "2026-11-30T15:11:50.167693+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-9",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-26",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs.",
+      "title": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs."
+    },
+    {
+      "created": "2026-11-30T17:57:37.232775+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "SELECT agequalifier, count(*) FROM read_csv('../sources/ctd/CTD_exposure_events.csv.gz', header=false, skip=27, ignore_errors=true, strict_mode=false, names=[...]); qualifiers: None 92196, mean 72856, range 71001, median 13564, average 1452, geometric mean 48"
+        }
+      ],
+      "id": "F-27",
+      "kind": "finding",
+      "links": [],
+      "summary": "The CTD exposure-event file states a time value in age, a unit in ageunitsofmeasurement and a qualifier in agequalifier. The qualifier is one of mean, average, geometric mean, median, range, or blank; a range value is either two numeric bounds or a comparison bound. Over the file, 159,777 rows state an age: 74,356 mean/average/geometric-mean, 13,564 median, 52,421 bounded range, 18,580 open range ",
+      "title": "CTD age qualifiers divide into five stated buckets"
+    },
+    {
+      "created": "2026-11-30T17:57:37.234696+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "DESCRIBE read_parquet('../sources/open_targets/drug_mechanism_of_action/*.parquet') -> references STRUCT(source VARCHAR, ids VARCHAR[], urls VARCHAR[])[]; DESCRIBE drug_indication -> indications STRUCT(..., references STRUCT(source VARCHAR, ids VARCHAR[])[], maxPhaseForIndication DOUBLE)[]; 9,678 indication rows state at least one reference"
+        }
+      ],
+      "id": "F-28",
+      "kind": "finding",
+      "links": [],
+      "summary": "The mechanism-of-action parquet has a references array whose items are {source, ids[], urls[]}. The drug-indication parquet has per-indication references items with source and ids. These identifiers and URLs are the source_ids, source_urls and reference_ids the OptimusKG-shaped edges carry.",
+      "title": "Open Targets mechanisms and indications state nested references"
+    },
+    {
+      "created": "2026-11-30T17:57:37.236768+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "COPY public.omop_relationship (id, struct_id, concept_id, relationship_name, concept_name, umls_cui, snomed_full_name, cui_semantic_type, snomed_conceptid) FROM stdin; row 5391 40249429 indication ... C3539878; distinct relationship_name: indication 5333, contraindication 13524, off-label 1143, reduce 1"
+        }
+      ],
+      "id": "F-29",
+      "kind": "finding",
+      "links": [],
+      "summary": "The DrugCentral dump's omop_relationship table has columns id, struct_id, concept_id, relationship_name, concept_name, umls_cui, snomed_full_name, cui_semantic_type, snomed_conceptid. Its relationship names are indication, contraindication, off-label and reduce. The UMLS CUI is stated directly, so a relationship can meet the declared disease and phenotype crosswalks; reduce is not a therapeutic-us",
+      "title": "DrugCentral omop_relationship is a structure-to-UMLS clinical relationship"
+    },
+    {
+      "created": "2026-11-30T17:57:37.244192+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "COPY public.identifier (id, identifier, id_type, struct_id, parent_match); rows: 1750685 M9BYU8XDQ6 UNII 5391 \\N; 1750686 TY34L4F9OZ UNII 5392 \\N"
+        }
+      ],
+      "id": "F-30",
+      "kind": "finding",
+      "links": [],
+      "summary": "The identifier table has id, identifier, id_type, struct_id, parent_match, and states UNII rows (for example M9BYU8XDQ6, UNII, struct_id 5391). The identifier decoder already reads this table, so a ChEMBL-keyed drug's UNII is reachable without a new adapter.",
+      "title": "DrugCentral identifier states UNII per structure"
+    },
+    {
+      "created": "2026-11-30T17:57:37.248439+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "COPY public.ddi (id, drug_class1, drug_class2, ddi_ref_id, ddi_risk, description, source_id); row 15517: Monoamine Oxidase Inhibitors | Alpha/Beta Agonists | 3 | Potentially significant | ...; no struct_id column"
+        }
+      ],
+      "id": "F-31",
+      "kind": "finding",
+      "links": [],
+      "summary": "The ddi table has columns id, drug_class1, drug_class2, ddi_ref_id, ddi_risk, description, source_id. Its endpoints are therapeutic class names, not DrugCentral structure ids or ChEMBL identifiers, and the drug_class table maps class ids to names only. It cannot supply an interaction description for the parent-child molecule pair the DRG-DRG edge connects; that is a DrugBank/licence value, not a v",
+      "title": "DrugCentral ddi does not name a molecule pair"
+    },
+    {
+      "created": "2026-11-30T17:57:37.264748+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "build/graph.jsonl records carry top-level type as the label; designs/property_coverage.py INTERNAL includes 'type'"
+        }
+      ],
+      "id": "F-32",
+      "kind": "finding",
+      "links": [],
+      "summary": "Every record's type key is the record label, and designs/property_coverage.py excludes type from the property keys it counts. A source molecule type cannot be published under the same key without a transport naming decision; the reproduction leaves the drug type key absent and states the reason.",
+      "title": "The file transport reserves the property name type"
+    },
+    {
+      "created": "2026-11-30T17:57:42.095244+00:00",
+      "fields": [],
+      "id": "P-27",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-9",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Add a declared age_bucket value operation and a ctd_age_buckets DerivedRelation over ctd_canonical; the relation applies the qualifier rule (mean/average/geometric mean, median, bounded range, open range, bare point) and keeps the source's number and unit. Add age_units_of_measurement to the decoded CTD source and the five age bucket slots to exposure_disease, bound from the new relation. This mak",
+      "title": "Declare CTD age buckets"
+    },
+    {
+      "created": "2026-11-30T17:57:42.102925+00:00",
+      "fields": [],
+      "id": "P-28",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-9",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Declare the nested references on the Open Targets mechanism and indication source relations, flatten and deduplicate the ids and urls in the deriving relations, and carry them on drug_gene (source_ids, source_urls) and on the indication-derived drug_phenotype and drug_biological_process edges (reference_ids, highest_clinical_trial_phase). The flatten_items operation is a declared value operation; ",
+      "title": "Carry Open Targets reference payload"
+    },
+    {
+      "created": "2026-11-30T17:57:42.114769+00:00",
+      "fields": [],
+      "id": "P-29",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-9",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Carry the identifier whose id_type is UNII as drug.unique_ingredient_identifier from the already-decoded identifier table. Leave drug.type absent because the file transport reserves that property name, and leave drug_drug.interaction_description absent because the pinned ddi table states class-to-class text, not a molecule-pair description. Both absences are recorded with their source reason rathe",
+      "title": "Carry the UNII and leave non-derivable keys absent"
+    },
+    {
+      "created": "2026-11-30T17:57:42.115278+00:00",
+      "fields": [],
+      "id": "P-29",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-9",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Decode the omop_relationship table in the existing DrugCentral adapter, declare a source relation, and resolve its struct id to ChEMBL and its UMLS CUI through the declared disease and phenotype crosswalks. Publish the three therapeutic relationships as drug-disease and drug-phenotype bindings, carrying structure_id and drug_disease_id. This adds the missing DrugCentral payload without adding a jo",
+      "title": "Decode DrugCentral clinical relationships"
+    },
+    {
+      "created": "2026-11-30T18:03:22.484483+00:00",
+      "fields": [],
+      "id": "P-30",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-9",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Implement the four preceding proposals as one declared increment: a ctd_age_buckets relation over ctd_canonical with a declared age_bucket operation; nested Open Targets references flattened and carried as source_ids, source_urls, reference_ids and highest_clinical_trial_phase; a DrugCentral omop_relationship source relation with drugcentral_drug_diseases and drugcentral_drug_phenotypes resolved t",
+      "title": "Complete the reachable property payload"
+    },
+    {
+      "created": "2026-11-30T18:17:10.963640+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-10",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-30",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.ty",
+      "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green."
+    }
+  ],
+  "project": "project",
+  "timeline": [
+    {
+      "id": "39020ed0",
+      "timestamp": "2026-11-29T19:33:58.265487+00:00",
+      "title": "Beginning",
+      "type": "beginning"
+    },
+    {
+      "id": "df83a5bc",
+      "timestamp": "2026-11-29T19:33:59.265751+00:00",
+      "title": "OptimusKG has no recoverable root purpose",
+      "type": "finding.created"
+    },
+    {
+      "id": "5b041ca3",
+      "timestamp": "2026-11-29T19:33:59.611995+00:00",
+      "title": "Collapse is hidden as policy",
+      "type": "finding.created"
+    },
+    {
+      "id": "d2e4961d",
+      "timestamp": "2026-11-29T19:33:59.957058+00:00",
+      "title": "Name used as disease identity",
+      "type": "finding.created"
+    },
+    {
+      "id": "46887105",
+      "timestamp": "2026-11-29T19:34:04.602563+00:00",
+      "title": "Author the full-scope root purpose",
+      "type": "proposal.created"
+    },
+    {
+      "id": "77fdd714",
+      "timestamp": "2026-11-29T19:34:04.947232+00:00",
+      "title": "Declare the full 10/27 record inventory",
+      "type": "proposal.created"
+    },
+    {
+      "id": "b6ec3f1c",
+      "timestamp": "2026-11-29T19:34:05.291146+00:00",
+      "title": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired.",
+      "type": "revision.created"
+    },
+    {
+      "id": "823e691f",
+      "timestamp": "2026-11-29T19:44:27.254396+00:00",
+      "title": "PrimeKG x_id is heterogeneous",
+      "type": "finding.created"
+    },
+    {
+      "id": "71b57aa8",
+      "timestamp": "2026-11-29T19:44:27.599072+00:00",
+      "title": "Build the DIS-GEN family in the first slice",
+      "type": "proposal.created"
+    },
+    {
+      "id": "37a5bde2",
+      "timestamp": "2026-11-29T19:44:27.941552+00:00",
+      "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+      "type": "revision.created"
+    },
+    {
+      "id": "85ec9f5f",
+      "timestamp": "2026-11-29T20:13:26.690037+00:00",
+      "title": "The CTD exposure-events CSV opens with 26 banner lines, its header sits on line 27 prefixed with '# ', and a few free-text fields carry unbalanced quoting that aborts a strict read.",
+      "type": "finding.created"
+    },
+    {
+      "id": "27838a7e",
+      "timestamp": "2026-11-29T20:13:27.040356+00:00",
+      "title": "PrimeKG's x_id/y_id columns mix accession spaces (Entrez, DrugBank, MeSH) and its GO terms are unpadded node numbers, so a typed adapter must read every column as text and a value operation must recover the GO CURIE.",
+      "type": "finding.created"
+    },
+    {
+      "id": "920f015e",
+      "timestamp": "2026-11-29T20:13:27.388661+00:00",
+      "title": "Open Targets drug_indication carries 63 distinct GO-keyed indications, which are physiological processes rather than diseases; they are the source of the drug-biological-process family.",
+      "type": "finding.created"
+    },
+    {
+      "id": "383c836d",
+      "timestamp": "2026-11-29T20:13:27.736749+00:00",
+      "title": "An OBO-graph JSON release is a single object larger than DuckDB's 16MB default maximum_object_size, so read_json_auto must raise it before unnesting graphs[1].nodes and graphs[1].edges.",
+      "type": "finding.created"
+    },
+    {
+      "id": "231c021c",
+      "timestamp": "2026-11-29T20:13:28.082104+00:00",
+      "title": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use.",
+      "type": "finding.created"
+    },
+    {
+      "id": "9c22bdb9",
+      "timestamp": "2026-11-29T20:13:33.275137+00:00",
+      "title": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "1cca1f18",
+      "timestamp": "2026-11-29T20:13:33.627878+00:00",
+      "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "8e7f23d3",
+      "timestamp": "2026-11-29T20:13:33.976691+00:00",
+      "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "80205ac9",
+      "timestamp": "2026-11-29T20:18:06.455196+00:00",
+      "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+      "type": "revision.created"
+    },
+    {
+      "id": "0840e229",
+      "timestamp": "2026-11-29T20:31:50.462259+00:00",
+      "title": "PrimeKG stores several exposure relations in both directions: exposure_protein, exposure_bioprocess, exposure_molfunc, exposure_cellcomp and exposure_disease each carry one row per direction, with x_type alternating between the exposure and the other endpoint. An edge reader that assumes x is the exposure emits half its rows reversed and references non-exposure keys.",
+      "type": "finding.created"
+    },
+    {
+      "id": "a0c9409e",
+      "timestamp": "2026-11-29T20:31:50.806698+00:00",
+      "title": "The Gene Ontology is_a release includes parents from upper ontologies (BFO, CARO, UBERON) that are absent from the GO term set, so a hierarchy edge can reference a parent with no node until the parent is published.",
+      "type": "finding.created"
+    },
+    {
+      "id": "927509d2",
+      "timestamp": "2026-11-29T20:31:51.150131+00:00",
+      "title": "Parallel same-key node rows from different sources disagree on the label (an alias, a case), so an exact-duplicate step leaves several records for one build key; gene had 130,970 records for 121,327 keys.",
+      "type": "finding.created"
+    },
+    {
+      "id": "bf3b891c",
+      "timestamp": "2026-11-29T20:31:54.595952+00:00",
+      "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "1da491ef",
+      "timestamp": "2026-11-29T20:31:54.940082+00:00",
+      "title": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "440758a3",
+      "timestamp": "2026-11-29T20:31:55.285677+00:00",
+      "title": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves.",
+      "type": "proposal.created"
+    },
+    {
+      "id": "3af0b74a",
+      "timestamp": "2026-11-29T20:34:18.688668+00:00",
+      "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
+      "type": "revision.created"
+    },
+    {
+      "id": "a22fa241",
+      "timestamp": "2026-11-29T23:02:38.834511+00:00",
+      "title": "The gene identity crosswalk (HGNC approved symbol = Open Targets approvedSymbol) yields 41,716 (NCBI, Ensembl) pairs covering 39,241 NCBI ids and 41,716 Ensembl ids; 449 NCBI ids map to more than one Ensembl id (up to 27) and no Ensembl id maps to more than one NCBI id.",
+      "type": "finding.created"
+    },
+    {
+      "id": "8a747b3d",
+      "timestamp": "2026-11-29T23:02:41.085303+00:00",
+      "title": "Open Targets disease dbXRefs carry UMLS identifiers as 'UMLS:Cxxxxxxx' strings and DisGeNET diseaseId is the bare UMLS CUI 'Cxxxxxxx'; the two join once the array is expanded and the prefix stripped.",
+      "type": "finding.created"
+    },
+    {
+      "id": "c6b5a3c7",
+      "timestamp": "2026-11-29T23:02:41.427657+00:00",
+      "title": "The disease identity crosswalk (Open Targets dbXRefs UMLS -> Open Targets disease id) has 16,214 rows covering 15,561 of 38,959 Open Targets diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open Targets disease id. DisGeNET names 11,181 distinct disease ids, of which 6,006 (54%) are covered; 54,510 of 84,038 DisGeNET rows resolve to an Open Targets disease id and the rest keep their UMLS id.",
+      "type": "finding.created"
+    },
+    {
+      "id": "ef29a37a",
+      "timestamp": "2026-11-29T23:02:43.476929+00:00",
+      "title": "A row-source join generates its result shape from the members' external column names, so joining a source relation whose columns are not Python identifiers (HGNC 'Approved symbol', 'NCBI Gene ID') fails at plan time; the join must read a private stage that renames those columns to identifiers first.",
+      "type": "finding.created"
+    },
+    {
+      "id": "cd7ddaf0",
+      "timestamp": "2026-11-29T23:05:08.782848+00:00",
+      "title": "Root purpose: canonicalization",
+      "type": "proposal.created"
+    },
+    {
+      "id": "5d7a9c7f",
+      "timestamp": "2026-11-29T23:05:09.127332+00:00",
+      "title": "Gene identity crosswalk",
+      "type": "proposal.created"
+    },
+    {
+      "id": "0fe551f5",
+      "timestamp": "2026-11-29T23:05:09.507587+00:00",
+      "title": "Disease identity crosswalks (UMLS and MeSH)",
+      "type": "proposal.created"
+    },
+    {
+      "id": "8270f0d7",
+      "timestamp": "2026-11-29T23:05:13.383304+00:00",
+      "title": "Rebind DisGeNET to the canonical space",
+      "type": "proposal.created"
+    },
+    {
+      "id": "72ed7dc0",
+      "timestamp": "2026-11-29T23:05:13.728764+00:00",
+      "title": "Rebind HGNC to the canonical gene space",
+      "type": "proposal.created"
+    },
+    {
+      "id": "cc890992",
+      "timestamp": "2026-11-29T23:05:14.072298+00:00",
+      "title": "Rebind CTD exposure outcomes to the canonical disease space",
+      "type": "proposal.created"
+    },
+    {
+      "id": "44df3c6d",
+      "timestamp": "2026-11-29T23:05:14.416464+00:00",
+      "title": "Rebind PrimeKG genes to the canonical space",
+      "type": "proposal.created"
+    },
+    {
+      "id": "587802f2",
+      "timestamp": "2026-11-29T23:05:24.175082+00:00",
+      "title": "The MeSH disease crosswalk (Open Targets dbXRefs MESH/MeSH -> disease id) has 7,731 rows over 6,428 diseases; it covers 7,954 of the 8,141 CTD event rows that state a disease (98%). The gene crosswalk covers 18,171 of 18,354 distinct PrimeKG protein_protein Entrez ids and 628 of 631 exposure_protein genes.",
+      "type": "finding.created"
+    },
+    {
+      "id": "90c737b5",
+      "timestamp": "2026-11-29T23:16:14.125042+00:00",
+      "title": "DuckDB's CSV sniffer reads the DisGeNET and HGNC fixed-width numeric id columns as text in some query plans (padding preserved: '     8943') and as BIGINT in others ('8943'), so the gene identity crosswalk matched only 526 rows and 83,466 DisGeNET gene ids fell back to a padded native key. The project normalises identifiers with a declared trim_text value operation in the crosswalk inputs, so an identity key is the same value wherever it is stated.",
+      "type": "finding.created"
+    },
+    {
+      "id": "bfbeea46",
+      "timestamp": "2026-11-29T23:16:16.014273+00:00",
+      "title": "Normalise identifiers with a declared trim operation",
+      "type": "proposal.created"
+    },
+    {
+      "id": "38f125e6",
+      "timestamp": "2026-11-29T23:25:03.787139+00:00",
+      "title": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied.",
+      "type": "revision.created"
+    },
+    {
+      "id": "e651b84e",
+      "timestamp": "2026-11-29T23:45:24.135211+00:00",
+      "title": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair.",
+      "type": "finding.created"
+    },
+    {
+      "id": "996e2804",
+      "timestamp": "2026-11-29T23:45:24.476433+00:00",
+      "title": "The recovered relation priority and mutually-exclusive groups reproduce on the pinned data: the representative for a two-relation drug-gene pair is chosen by priority then alphabetically, and relation_conflict is true on the two drug_gene pairs that assert both AGONIST and ANTAGONIST.",
+      "type": "finding.created"
+    },
+    {
+      "id": "42dbe6f9",
+      "timestamp": "2026-11-29T23:45:24.815926+00:00",
+      "title": "A phenotype equivalence is derivable from the pinned HPO release: 11,504 HPO terms state a UMLS cross-reference. Applying it merges source phenotypes keyed by UMLS onto the HPO terms they denote (phenotype nodes 40,698 -> 40,271) and lets 3,689 PHE-GEN edges carry an HP id.",
+      "type": "finding.created"
+    },
+    {
+      "id": "40c7fb79",
+      "timestamp": "2026-11-29T23:45:27.268397+00:00",
+      "title": "DrugCentral's identifier table is a derivable RxNorm-to-ChEMBL crosswalk: RXNORM and ChEMBL_ID rows share a struct_id (3,525 RxNorm and 7,129 ChEMBL ids). Open Targets molecule crossReferences states drugbank (7,591) and chEBI (3,750) but not RxNorm, so DrugCentral is the only pinned source that can join the OnSIDES RxNorm ingredients to the Open Targets ChEMBL drugs.",
+      "type": "finding.created"
+    },
+    {
+      "id": "e48b2c58",
+      "timestamp": "2026-11-29T23:45:32.440577+00:00",
+      "title": "Declare the relation-space collapse",
+      "type": "proposal.created"
+    },
+    {
+      "id": "ca4a6bad",
+      "timestamp": "2026-11-29T23:45:32.783416+00:00",
+      "title": "Declare the collapse evidence on every edge",
+      "type": "proposal.created"
+    },
+    {
+      "id": "37077031",
+      "timestamp": "2026-11-29T23:45:33.126880+00:00",
+      "title": "Phenotype crosswalk via HPO",
+      "type": "proposal.created"
+    },
+    {
+      "id": "124b20a9",
+      "timestamp": "2026-11-29T23:45:33.468119+00:00",
+      "title": "State the drug crosswalk as a staged limitation",
+      "type": "proposal.created"
+    },
+    {
+      "id": "12e6a7d7",
+      "timestamp": "2026-11-29T23:45:38.314858+00:00",
+      "title": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the operation's declared definition and appear in ekatlas workflow. Declared relation_assertions/relation_conflict on all 27 edges and supplied them in every edge binding; removed drug_gene from MergingPlanner. Added the phenotype crosswalk via HPO (phenotype_identity + disgenet_phenotype_canonical; exposed HPO xrefs in the OBO-JSON decoder) and rebound the DisGeNET phenotype node and PHE-GEN edge. Recorded the drug crosswalk as a staged limitation (RxNorm->ChEMBL derivable from DrugCentral identifier but the dump decoder is not built). Evidence: 277,648 nodes / 21,377,516 edges; disease_gene 10,614,738 rows == 10,614,738 distinct pairs (was 10,654,231 rows for 10,614,738 pairs); 39,493 edges carry two sources; 2 drug_gene edges flag a conflict; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
+      "type": "revision.created"
+    },
+    {
+      "id": "fbcf4d22",
+      "timestamp": "2026-11-30T00:27:56.161484+00:00",
+      "title": "The property payload rose from 74/459 OptimusKG keys (16%) to 222/459 (48%). Node coverage: gene 9/28, drug 12/38, disease 12/18, phenotype 5/19, anatomy 5/6, GO 6/6 each, exposure 2/4, pathway 2/3. Edge coverage: disease_gene 13/13, disease_phenotype 14/14, anatomy_gene 5/5, GO-gene 6/6 each, exposure_disease 28/33; the five PrimeKG-backed exposure families stay at 3/33 because the CTD fields are not on their rows.",
+      "type": "finding.created"
+    },
+    {
+      "id": "cf1e2006",
+      "timestamp": "2026-11-30T00:27:56.506788+00:00",
+      "title": "Type-specific property payload",
+      "type": "proposal.created"
+    },
+    {
+      "id": "41984ab5",
+      "timestamp": "2026-11-30T00:28:01.976892+00:00",
+      "title": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields.",
+      "type": "revision.created"
+    },
+    {
+      "id": "52a03a5a",
+      "timestamp": "2026-11-30T01:01:51.378696+00:00",
+      "title": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies a row-dropping effect, so the binding dropped every gene whose array was null (gene nodes fell 83,454 -> 64,564) and 10,139 edge endpoints stopped resolving. Casting the nullable array to a non-null array before transform_items keeps the SQL null-safe (list_transform of NULL is NULL) and drops no rows.",
+      "type": "finding.created"
+    },
+    {
+      "id": "daaf721c",
+      "timestamp": "2026-11-30T01:01:51.729664+00:00",
+      "title": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors.",
+      "type": "finding.created"
+    },
+    {
+      "id": "64eaca9b",
+      "timestamp": "2026-11-30T01:01:59.452871+00:00",
+      "title": "Gene nested target properties",
+      "type": "proposal.created"
+    },
+    {
+      "id": "fca3b9b0",
+      "timestamp": "2026-11-30T01:01:59.798346+00:00",
+      "title": "DrugCentral structure descriptors",
+      "type": "proposal.created"
+    },
+    {
+      "id": "8d0225d3",
+      "timestamp": "2026-11-30T01:02:00.143141+00:00",
+      "title": "Remaining accessible property payload",
+      "type": "proposal.created"
+    },
+    {
+      "id": "9e063b47",
+      "timestamp": "2026-11-30T01:09:20.911855+00:00",
+      "title": "Carried the Open Targets target structures on the gene record (genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes, cancer hallmarks) via a cast that keeps the transform null-safe and drops no rows; added a project-local DrugCentral PostgreSQL-dump decoder (structures + identifier COPY blocks) and a derived relation joining them on struct_id to key each structure's descriptors by ChEMBL, bound to the drug record; split the HPO synonyms by predicate on the phenotype record; and added the Reactome species, CTD source category/details and the anatomy ontology. Evidence: property_coverage 222/459 (48%) -> 271/459 (59%); gene 9->28/28, drug 12->34/38, phenotype 5->9/19, anatomy 6/6, exposure 4/4, pathway 3/3; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Absent: disease concept/SNOMED ids (6, not in Open Targets), drug type (reserved by the file target), accession_numbers/unique_ingredient_identifier/source_ids (4), phenotype code/obsolete/concept/SNOMED ids (10), and the PrimeKG-backed exposure families' CTD fields.",
+      "type": "revision.created"
+    },
+    {
+      "id": "34b1bc68",
+      "timestamp": "2026-11-30T15:11:49.169001+00:00",
+      "title": "Working state: range + release-format parity",
+      "type": "finding.created"
+    },
+    {
+      "id": "335f2253",
+      "timestamp": "2026-11-30T15:11:49.671039+00:00",
+      "title": "Release-format parity and payload increment",
+      "type": "proposal.created"
+    },
+    {
+      "id": "8baec287",
+      "timestamp": "2026-11-30T15:11:50.167693+00:00",
+      "title": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs.",
+      "type": "revision.created"
+    },
+    {
+      "id": "7c94e5a5",
+      "timestamp": "2026-11-30T17:57:37.232775+00:00",
+      "title": "CTD age qualifiers divide into five stated buckets",
+      "type": "finding.created"
+    },
+    {
+      "id": "ad37cd85",
+      "timestamp": "2026-11-30T17:57:37.234696+00:00",
+      "title": "Open Targets mechanisms and indications state nested references",
+      "type": "finding.created"
+    },
+    {
+      "id": "a5d88352",
+      "timestamp": "2026-11-30T17:57:37.236768+00:00",
+      "title": "DrugCentral omop_relationship is a structure-to-UMLS clinical relationship",
+      "type": "finding.created"
+    },
+    {
+      "id": "a0cc12bf",
+      "timestamp": "2026-11-30T17:57:37.244192+00:00",
+      "title": "DrugCentral identifier states UNII per structure",
+      "type": "finding.created"
+    },
+    {
+      "id": "5dacdcf7",
+      "timestamp": "2026-11-30T17:57:37.248439+00:00",
+      "title": "DrugCentral ddi does not name a molecule pair",
+      "type": "finding.created"
+    },
+    {
+      "id": "5cd2ff5a",
+      "timestamp": "2026-11-30T17:57:37.264748+00:00",
+      "title": "The file transport reserves the property name type",
+      "type": "finding.created"
+    },
+    {
+      "id": "82ddaa1a",
+      "timestamp": "2026-11-30T17:57:42.095244+00:00",
+      "title": "Declare CTD age buckets",
+      "type": "proposal.created"
+    },
+    {
+      "id": "2e71dfbf",
+      "timestamp": "2026-11-30T17:57:42.102925+00:00",
+      "title": "Carry Open Targets reference payload",
+      "type": "proposal.created"
+    },
+    {
+      "id": "f8b7f983",
+      "timestamp": "2026-11-30T17:57:42.114769+00:00",
+      "title": "Carry the UNII and leave non-derivable keys absent",
+      "type": "proposal.created"
+    },
+    {
+      "id": "b8f204c0",
+      "timestamp": "2026-11-30T17:57:42.115278+00:00",
+      "title": "Decode DrugCentral clinical relationships",
+      "type": "proposal.created"
+    },
+    {
+      "id": "9bab4eb9",
+      "timestamp": "2026-11-30T18:03:22.484483+00:00",
+      "title": "Complete the reachable property payload",
+      "type": "proposal.created"
+    },
+    {
+      "id": "0e9c13c5",
+      "timestamp": "2026-11-30T18:17:10.963640+00:00",
+      "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green.",
+      "type": "revision.created"
+    }
+  ]
+}

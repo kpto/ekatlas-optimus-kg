@@ -1,0 +1,679 @@
+{
+  "collapsed": 4,
+  "details": {
+    "01618e45": {
+      "code": "P-2",
+      "id": "01618e45",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-1"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Add the Open Targets parquet asset and source relations (drugs, indications, mechanisms, targets) with derived relations for the nested indication expansion and the mechanism cross product; add the OnSIDES zip asset with a project-local decoding adapter and the reaction/vocabulary source relations; split the DisGeNET rows into disease and phenotype derived relations; bind drug, disease, gene and phenotype nodes and the drug_disease, drug_gene, drug_phenotype, phenotype_gene and disease_gene edges so every declared type has produced rows."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Add the Open Targets parquet asset and source relations (drugs, indications, mechanisms, targets) with derived relations for the nested indication expansion and the mechanism cross product; add the OnSIDES zip asset with a project-local decoding adapter and the reaction/vocabulary source relations; split the DisGeNET rows into disease and phenotype derived relations; bind drug, disease, gene and phenotype nodes and the drug_disease, drug_gene, drug_phenotype, phenotype_gene and disease_gene edges so every declared type has produced rows.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:13"
+    },
+    "19bfb1e9": {
+      "code": "F-2",
+      "id": "19bfb1e9",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Before this work the build produced rows only for the disease and gene node records and the disease_gene edge; the drug and phenotype nodes and the drug_disease, drug_gene, drug_phenotype and phenotype_gene edges produced no rows."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "Baseline build/graph.jsonl: disease 84038, gene 84038, disease_gene 84038; no drug, phenotype, drug_disease, drug_gene, drug_phenotype or phenotype_gene records."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Before this work the build produced rows only for the disease and gene node records and the disease_gene edge; the drug and phenotype nodes and the drug_disease, drug_gene, drug_phenotype and phenotype_gene edges produced no rows.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "2e9dc64c": {
+      "code": "P-4",
+      "id": "2e9dc64c",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-3"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Keep one node per build key; the guard is needed because two rows can produce one key."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Add the de-duplication guard",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:17"
+    },
+    "3d713a71": {
+      "code": "F-6",
+      "id": "3d713a71",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The disease_gene family is produced from DisGeNET alone; the Open Targets association_by_overall_indirect file (10.5M rows) is declared in the asset but not read, to keep the build bounded."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/open_targets/association_by_overall_indirect has 10563905 rows; DisGeNET already supplies 70385 disease_gene edges with resolving endpoints, so the family is backed without the larger file."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The disease_gene family is produced from DisGeNET alone; the Open Targets association_by_overall_indirect file (10.5M rows) is declared in the asset but not read, to keep the build bounded.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:16"
+    },
+    "418ef1dc": {
+      "code": "F-1",
+      "id": "418ef1dc",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "OptimusKG retains 339 drug-disease pairs asserted as both an indication and a contraindication and tells clinical readers to read relation_assertions rather than the collapsed relation; the disagreement is disclosed but not the subject."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "reference/optimuskg/docs/graph-schema/edges.mdx:236-288"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Disagreement is the showcase",
+      "type": "finding.created",
+      "when": "2026-11-29 19:34"
+    },
+    "48dadc59": {
+      "code": "BEGIN-1",
+      "id": "48dadc59",
+      "rows": [
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas init"
+          }
+        ]
+      ],
+      "title": "Beginning",
+      "type": "beginning",
+      "when": "2026-11-29 19:34"
+    },
+    "53df6235": {
+      "code": "F-5",
+      "id": "53df6235",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "89 of the 663 OnSIDES high-confidence effect identifiers are absent from the shipped MedDRA vocabulary, so the phenotype nodes for this family cannot be keyed from the vocabulary alone."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "DuckDB left join sources/onsides/extracted/csv/high_confidence.csv to vocab_meddra_adverse_effect.csv: 574 matches, 89 unmatched; built drug_phenotype had 89 dangling target keys before a reaction-keyed term relation was added."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "89 of the 663 OnSIDES high-confidence effect identifiers are absent from the shipped MedDRA vocabulary, so the phenotype nodes for this family cannot be keyed from the vocabulary alone.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "6cfc7a14": {
+      "code": "B-1",
+      "id": "6cfc7a14",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-1"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
+      "type": "revision.created",
+      "when": "2026-11-29 19:34"
+    },
+    "6efb2ea1": {
+      "code": "B-4",
+      "id": "6efb2ea1",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-4"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "De-duplication guard added; node records now equal distinct keys (122,824 nodes).",
+      "type": "revision.created",
+      "when": "2026-11-29 20:17"
+    },
+    "6fc3c5ba": {
+      "code": "B-2",
+      "id": "6fc3c5ba",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-2"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node.",
+      "type": "revision.created",
+      "when": "2026-11-29 20:13"
+    },
+    "9afdee07": {
+      "code": "F-3",
+      "id": "9afdee07",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Open Targets drug_indication states the same drug-disease pair more than once; a raw nested expansion produced 61629 rows over 59055 distinct pairs."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "DuckDB over sources/open_targets/drug_indication: sum(len(indications))=61629, distinct (id, disease)=59055; built drug_disease had 2574 duplicate build keys before deduplication."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets drug_indication states the same drug-disease pair more than once; a raw nested expansion produced 61629 rows over 59055 distinct pairs.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "a907b54f": {
+      "code": "P-3",
+      "id": "a907b54f",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-1"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:13"
+    },
+    "a95bb22a": {
+      "code": "F-4",
+      "id": "a95bb22a",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Open Targets mechanism_of_action pairs the same drug and gene under up to several action types; the true cross product is 14596 rows over 13896 pairs, and 30 pairs carry more than one action type."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "DuckDB lateral unnest over sources/open_targets/drug_mechanism_of_action: sum(len(chemblIds)*len(targets))=14596, distinct pairs=13896, pairs with >1 action=30."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets mechanism_of_action pairs the same drug and gene under up to several action types; the true cross product is 14596 rows over 13896 pairs, and 30 pairs carry more than one action type.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "cc72aa11": {
+      "code": "P-1",
+      "id": "cc72aa11",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "BEGIN-1"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "One decision (which drug-disease associations to investigate first) for one consumer (a translational analyst); disagreement between sources becomes a first-class premise; scores are kept per-source and not combined."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Bound the graph to drug-disease triage",
+      "type": "proposal.created",
+      "when": "2026-11-29 19:34"
+    },
+    "d1c655d4": {
+      "code": "B-3",
+      "id": "d1c655d4",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-3"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
+      "type": "revision.created",
+      "when": "2026-11-29 20:13"
+    },
+    "dd62472c": {
+      "code": "F-7",
+      "id": "dd62472c",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Several bindings emit a node from many rows (a disease from each of its associations), so without the de-duplication guard the build produced records that shared one build key: 129,440 disease records for 12,221 distinct keys."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "grep record count vs distinct build_key count in build/graph.jsonl"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Duplicate node records",
+      "type": "finding.created",
+      "when": "2026-11-29 20:17"
+    },
+    "ext:48dadc59:0": {
+      "code": "cli",
+      "id": "ext:48dadc59:0",
+      "rows": [
+        [
+          "attached to",
+          {
+            "kind": "scalar",
+            "text": "BEGIN-1"
+          }
+        ],
+        [
+          "type",
+          {
+            "kind": "scalar",
+            "text": "cli"
+          }
+        ],
+        [
+          "name",
+          {
+            "kind": "scalar",
+            "text": "ekatlas init"
+          }
+        ],
+        [
+          "detail",
+          {
+            "kind": "scalar",
+            "text": "null",
+            "tone": "muted"
+          }
+        ]
+      ],
+      "title": "ekatlas init",
+      "type": "external_reference",
+      "when": ""
+    }
+  },
+  "edges": [
+    {
+      "count": 1,
+      "detail": "P-1  proposal.created\n    Bound the graph to drug-disease triage",
+      "from": "48dadc59",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "6cfc7a14"
+    },
+    {
+      "count": 1,
+      "detail": "P-2  proposal.created\n    Add the Open Targets parquet asset and source relations (drugs, i\u2026",
+      "from": "6cfc7a14",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "6fc3c5ba"
+    },
+    {
+      "count": 1,
+      "detail": "P-3  proposal.created\n    Several Open Targets mechanism rows pair the same drug and gene u\u2026",
+      "from": "6cfc7a14",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "d1c655d4"
+    },
+    {
+      "count": 1,
+      "detail": "P-4  proposal.created\n    Add the de-duplication guard",
+      "from": "d1c655d4",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "6efb2ea1"
+    }
+  ],
+  "focus": {
+    "edges": [
+      {
+        "from": "ext:48dadc59:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "48dadc59"
+      }
+    ],
+    "nodes": [
+      {
+        "code": "BEGIN-1",
+        "group": "beginning",
+        "h": 34,
+        "id": "48dadc59",
+        "title": "Beginning",
+        "title_lines": [
+          "Beginning"
+        ],
+        "type": "beginning",
+        "when": "2026-11-29 19:34"
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:48dadc59:0",
+        "title": "ekatlas init",
+        "title_lines": [
+          "ekatlas init"
+        ],
+        "type": "external",
+        "when": ""
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "code": "BEGIN-1",
+      "counts": [],
+      "detail": "BEGIN-1  beginning\n    Beginning\n    2026-11-29 19:34\n    source: cli ekatlas init",
+      "evaluations": [],
+      "h": 34,
+      "id": "48dadc59",
+      "kind": "beginning",
+      "title": "Beginning",
+      "title_lines": [
+        "Beginning"
+      ],
+      "type": "beginning",
+      "when": "2026-11-29 19:34"
+    },
+    {
+      "code": "B-1",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-1  revision.created\n    Bounded root purpose authored; 4 nodes and 5 edge families declar\u2026\n    2026-11-29 19:34\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 84,
+      "id": "6cfc7a14",
+      "kind": "revision",
+      "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
+      "title_lines": [
+        "Bounded root purpose authored; 4",
+        "nodes and 5 edge families",
+        "declared; first slice (DisGeNET",
+        "gene/disease/support edge) wired",
+        "and built."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 19:34"
+    },
+    {
+      "code": "B-2",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-2  revision.created\n    Added the Open Targets and OnSIDES assets and their source relati\u2026\n    2026-11-29 20:13\n    source: cli ekatlas revision record\n\nDangling: no revision descends from this one.",
+      "evaluations": [],
+      "h": 194,
+      "id": "6fc3c5ba",
+      "kind": "dangling",
+      "title": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node.",
+      "title_lines": [
+        "Added the Open Targets and OnSIDES",
+        "assets and their source relations,",
+        "the indication, mechanism,",
+        "adverse-effect-term,",
+        "disease-association and",
+        "phenotype-association derived",
+        "relations, the OnSIDES zip",
+        "adapter, and the node and edge",
+        "bindings for every declared type.",
+        "Built graph: disease 129440, drug",
+        "20643, gene 162764, phenotype",
+        "14316, disease_gene 70385,",
+        "drug_disease 59055, drug_gene",
+        "13896, drug_phenotype 663,",
+        "phenotype_gene 13653; every edge",
+        "endpoint resolves to a node."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 20:13"
+    },
+    {
+      "code": "B-3",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-3  revision.created\n    Added the collapse_mechanisms relation operation so each drug-gen\u2026\n    2026-11-29 20:13\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 124,
+      "id": "d1c655d4",
+      "kind": "revision",
+      "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
+      "title_lines": [
+        "Added the collapse_mechanisms",
+        "relation operation so each",
+        "drug-gene pair has one",
+        "representative action type with",
+        "its relation_assertions and",
+        "relation_conflict; removed the",
+        "unused max-phase column from",
+        "drug_indications and deduplicated",
+        "it."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 20:13"
+    },
+    {
+      "code": "B-4",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-4  revision.created\n    De-duplication guard added; node records now equal distinct keys\u2026\n    2026-11-29 20:17\n    source: cli ekatlas revision record\n\nLatest revision.",
+      "evaluations": [],
+      "h": 64,
+      "id": "6efb2ea1",
+      "kind": "latest",
+      "title": "De-duplication guard added; node records now equal distinct keys (122,824 nodes).",
+      "title_lines": [
+        "De-duplication guard added; node",
+        "records now equal distinct keys",
+        "(122,824 nodes)."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 20:17"
+    }
+  ],
+  "project": "project",
+  "summary": "4 revisions \u00b7 4 links \u00b7 1 dangling \u00b7 4 events collapsed"
+}

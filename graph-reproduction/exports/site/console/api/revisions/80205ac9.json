@@ -1,0 +1,3091 @@
+{
+  "collapsed": 26,
+  "details": {
+    "0840e229": {
+      "code": "F-10",
+      "id": "0840e229",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "PrimeKG stores several exposure relations in both directions: exposure_protein, exposure_bioprocess, exposure_molfunc, exposure_cellcomp and exposure_disease each carry one row per direction, with x_type alternating between the exposure and the other endpoint. An edge reader that assumes x is the exposure emits half its rows reversed and references non-exposure keys."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/primekg/kg.csv; exposure_protein x_type distribution exposure 1212 / gene_protein 1212"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "PrimeKG stores several exposure relations in both directions: exposure_protein, exposure_bioprocess, exposure_molfunc, exposure_cellcomp and exposure_disease each carry one row per direction, with x_type alternating between the exposure and the other endpoint. An edge reader that assumes x is the exposure emits half its rows reversed and references non-exposure keys.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:31"
+    },
+    "0e9c13c5": {
+      "code": "B-10",
+      "id": "0e9c13c5",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-30"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green.",
+      "type": "revision.created",
+      "when": "2026-11-30 18:17"
+    },
+    "0fe551f5": {
+      "code": "P-12",
+      "id": "0fe551f5",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare the disease equivalence Open Targets dbXRefs UMLS -> Open Targets disease id as a DerivedRelation yielding (umls_id, disease_id), with the claim that a stated xref is an identity statement and the limitation that it is only as complete and correct as the release. A second declared crosswalk, disease_mesh_identity, does the same for MeSH so a CTD outcome joins the canonical disease space."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Disease identity crosswalks (UMLS and MeSH)",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:05"
+    },
+    "124b20a9": {
+      "code": "P-21",
+      "id": "124b20a9",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-5"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Record that RxNorm -> ChEMBL is derivable from DrugCentral's identifier table (RXNORM and ChEMBL_ID share a struct_id) but is not applied, because the 1.4 GB PostgreSQL dump needs a project-local decoder and is staged; do not fabricate the equivalence. State it in DESIGN.md and the graph limitation."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "State the drug crosswalk as a staged limitation",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:45"
+    },
+    "12e6a7d7": {
+      "code": "B-6",
+      "id": "12e6a7d7",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-18, P-19, P-20, P-21"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the operation's declared definition and appear in ekatlas workflow. Declared relation_assertions/relation_conflict on all 27 edges and supplied them in every edge binding; removed drug_gene from MergingPlanner. Added the phenotype crosswalk via HPO (phenotype_identity + disgenet_phenotype_canonical; exposed HPO xrefs in the OBO-JSON decoder) and rebound the DisGeNET phenotype node and PHE-GEN edge. Recorded the drug crosswalk as a staged limitation (RxNorm->ChEMBL derivable from DrugCentral identifier but the dump decoder is not built). Evidence: 277,648 nodes / 21,377,516 edges; disease_gene 10,614,738 rows == 10,614,738 distinct pairs (was 10,654,231 rows for 10,614,738 pairs); 39,493 edges carry two sources; 2 drug_gene edges flag a conflict; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
+      "type": "revision.created",
+      "when": "2026-11-29 23:45"
+    },
+    "1cca1f18": {
+      "code": "P-5",
+      "id": "1cca1f18",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-2"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:13"
+    },
+    "1da491ef": {
+      "code": "P-8",
+      "id": "1da491ef",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-3"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:31"
+    },
+    "231c021c": {
+      "code": "F-9",
+      "id": "231c021c",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/onsides/extracted/csv/high_confidence.csv; vocab_rxnorm_ingredient.csv"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "27838a7e": {
+      "code": "F-6",
+      "id": "27838a7e",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "PrimeKG's x_id/y_id columns mix accession spaces (Entrez, DrugBank, MeSH) and its GO terms are unpadded node numbers, so a typed adapter must read every column as text and a value operation must recover the GO CURIE."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/primekg/kg.csv; exposure_bioprocess y_id 8217 -> GO:0008217"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "PrimeKG's x_id/y_id columns mix accession spaces (Entrez, DrugBank, MeSH) and its GO terms are unpadded node numbers, so a typed adapter must read every column as text and a value operation must recover the GO CURIE.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "2e71dfbf": {
+      "code": "P-28",
+      "id": "2e71dfbf",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-9"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare the nested references on the Open Targets mechanism and indication source relations, flatten and deduplicate the ids and urls in the deriving relations, and carry them on drug_gene (source_ids, source_urls) and on the indication-derived drug_phenotype and drug_biological_process edges (reference_ids, highest_clinical_trial_phase). The flatten_items operation is a declared value operation; no adapter aggregates."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Carry Open Targets reference payload",
+      "type": "proposal.created",
+      "when": "2026-11-30 17:57"
+    },
+    "335f2253": {
+      "code": "P-26",
+      "id": "335f2253",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-8"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "A columnar consumer reads per-component Parquet; a path consumer reads the largest connected component. Declared as project-local passes."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Release-format parity and payload increment",
+      "type": "proposal.created",
+      "when": "2026-11-30 15:11"
+    },
+    "34b1bc68": {
+      "code": "F-26",
+      "id": "34b1bc68",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Reproduction verified at 274/459 property keys (59%), one edge per pair, 0 unresolved endpoints; adds per-component Parquet tables and a largest-connected-component output."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "pytest 10 passed; pyright 0; ekatlas run nodes 279044 edges 21377516; verify_evidence PASS; property_coverage 274/459"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Working state: range + release-format parity",
+      "type": "finding.created",
+      "when": "2026-11-30 15:11"
+    },
+    "37077031": {
+      "code": "P-20",
+      "id": "37077031",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-5"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare the phenotype equivalence UMLS -> HPO from the HPO release's term cross-references, and apply it: the DisGeNET phenotype node and the PHE-GEN edge read a relation that keys each source phenotype by the HPO term its xref states, or its UMLS id where none is stated. Expose the HPO xrefs from the obo_json decoder and add them to hp_terms."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Phenotype crosswalk via HPO",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:45"
+    },
+    "37a5bde2": {
+      "code": "B-2",
+      "id": "37a5bde2",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-3"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+      "type": "revision.created",
+      "when": "2026-11-29 19:44"
+    },
+    "383c836d": {
+      "code": "F-8",
+      "id": "383c836d",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "An OBO-graph JSON release is a single object larger than DuckDB's 16MB default maximum_object_size, so read_json_auto must raise it before unnesting graphs[1].nodes and graphs[1].edges."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/go/go-plus.json 131MB; read_json_auto error 'maximum_object_size of 16777216 bytes exceeded'"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "An OBO-graph JSON release is a single object larger than DuckDB's 16MB default maximum_object_size, so read_json_auto must raise it before unnesting graphs[1].nodes and graphs[1].edges.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "38f125e6": {
+      "code": "B-5",
+      "id": "38f125e6",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-10, P-11, P-12, P-13, P-14, P-15, P-16, P-17"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied.",
+      "type": "revision.created",
+      "when": "2026-11-29 23:25"
+    },
+    "39020ed0": {
+      "code": "BEGIN-1",
+      "id": "39020ed0",
+      "rows": [
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas init"
+          }
+        ]
+      ],
+      "title": "Beginning",
+      "type": "beginning",
+      "when": "2026-11-29 19:33"
+    },
+    "3af0b74a": {
+      "code": "B-4",
+      "id": "3af0b74a",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-7, P-8, P-9"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
+      "type": "revision.created",
+      "when": "2026-11-29 20:34"
+    },
+    "40c7fb79": {
+      "code": "F-22",
+      "id": "40c7fb79",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "DrugCentral's identifier table is a derivable RxNorm-to-ChEMBL crosswalk: RXNORM and ChEMBL_ID rows share a struct_id (3,525 RxNorm and 7,129 ChEMBL ids). Open Targets molecule crossReferences states drugbank (7,591) and chEBI (3,750) but not RxNorm, so DrugCentral is the only pinned source that can join the OnSIDES RxNorm ingredients to the Open Targets ChEMBL drugs."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "gzip -dc sources/drugcentral/drugcentral_dump.sql.gz | identifier COPY block: id_type counts include RXNORM 3,525 and ChEMBL_ID 7,129; OT crossReferences sources are drugbank, chEBI, DailyMed, USAN, EMA, INN only."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "DrugCentral's identifier table is a derivable RxNorm-to-ChEMBL crosswalk: RXNORM and ChEMBL_ID rows share a struct_id (3,525 RxNorm and 7,129 ChEMBL ids). Open Targets molecule crossReferences states drugbank (7,591) and chEBI (3,750) but not RxNorm, so DrugCentral is the only pinned source that can join the OnSIDES RxNorm ingredients to the Open Targets ChEMBL drugs.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:45"
+    },
+    "41984ab5": {
+      "code": "B-7",
+      "id": "41984ab5",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-22"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields.",
+      "type": "revision.created",
+      "when": "2026-11-30 00:28"
+    },
+    "42dbe6f9": {
+      "code": "F-21",
+      "id": "42dbe6f9",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "A phenotype equivalence is derivable from the pinned HPO release: 11,504 HPO terms state a UMLS cross-reference. Applying it merges source phenotypes keyed by UMLS onto the HPO terms they denote (phenotype nodes 40,698 -> 40,271) and lets 3,689 PHE-GEN edges carry an HP id."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb over sources/hp/hp-full.json (meta.xrefs): 11,504 of 19,651 HP terms carry a UMLS xref; build/graph.jsonl phenotype_gene HP-keyed edges = 3,689; phenotype node records 40,271."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "A phenotype equivalence is derivable from the pinned HPO release: 11,504 HPO terms state a UMLS cross-reference. Applying it merges source phenotypes keyed by UMLS onto the HPO terms they denote (phenotype nodes 40,698 -> 40,271) and lets 3,689 PHE-GEN edges carry an HP id.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:45"
+    },
+    "440758a3": {
+      "code": "P-9",
+      "id": "440758a3",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-3"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:31"
+    },
+    "44df3c6d": {
+      "code": "P-16",
+      "id": "44df3c6d",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Remap the PrimeKG gene endpoints through the gene crosswalk before binding: prime_kg_protein_pairs resolves both interaction endpoints and prime_kg_exposure_gene resolves the exposure-protein gene. Rebind the two PrimeKG gene node bindings, the GEN-GEN edge and the EXP-GEN edge to them, so PrimeKG genes meet the Ensembl-keyed genes."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Rebind PrimeKG genes to the canonical space",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:05"
+    },
+    "46887105": {
+      "code": "P-1",
+      "id": "46887105",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "BEGIN-1"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Root on OptimusKG's implicit purpose made first-order: cross-domain connection for hypothesis generation (paper:29 exposure rationale; Fig 1d metapaths). Breadth becomes content for one use; evidence heterogeneity, collapse and absence become declared limitations."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Author the full-scope root purpose",
+      "type": "proposal.created",
+      "when": "2026-11-29 19:34"
+    },
+    "52a03a5a": {
+      "code": "F-24",
+      "id": "52a03a5a",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies a row-dropping effect, so the binding dropped every gene whose array was null (gene nodes fell 83,454 -> 64,564) and 10,139 edge endpoints stopped resolving. Casting the nullable array to a non-null array before transform_items keeps the SQL null-safe (list_transform of NULL is NULL) and drops no rows."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "verify_evidence.py after the naive transform: RESULT FAIL, 0 unresolved endpoints? no, 10,139; gene rows 64,564. After casting: gene rows 83,454 and RESULT PASS."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies a row-dropping effect, so the binding dropped every gene whose array was null (gene nodes fell 83,454 -> 64,564) and 10,139 edge endpoints stopped resolving. Casting the nullable array to a non-null array before transform_items keeps the SQL null-safe (list_transform of NULL is NULL) and drops no rows.",
+      "type": "finding.created",
+      "when": "2026-11-30 01:01"
+    },
+    "587802f2": {
+      "code": "F-17",
+      "id": "587802f2",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The MeSH disease crosswalk (Open Targets dbXRefs MESH/MeSH -> disease id) has 7,731 rows over 6,428 diseases; it covers 7,954 of the 8,141 CTD event rows that state a disease (98%). The gene crosswalk covers 18,171 of 18,354 distinct PrimeKG protein_protein Entrez ids and 628 of 631 exposure_protein genes."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb over disease.parquet, CTD_exposure_events.csv.gz (8,141 rows with diseaseid), and primekg kg.csv: mesh xw 7,731 / 6,428; CTD 7,954/8,141; PrimeKG 18,171/18,354 and 628/631."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The MeSH disease crosswalk (Open Targets dbXRefs MESH/MeSH -> disease id) has 7,731 rows over 6,428 diseases; it covers 7,954 of the 8,141 CTD event rows that state a disease (98%). The gene crosswalk covers 18,171 of 18,354 distinct PrimeKG protein_protein Entrez ids and 628 of 631 exposure_protein genes.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:05"
+    },
+    "5b041ca3": {
+      "code": "F-2",
+      "id": "5b041ca3",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "One edge per endpoint pair; relation chosen by lowest RELATION_PRIORITY, ties alphabetical; assertions retained and conflict flagged. The rule lives in pipeline code, not in the declarations."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "~/Repos/OptimusKG/optimuskg/pipelines/silver/nodes/constants.py:262-450"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Collapse is hidden as policy",
+      "type": "finding.created",
+      "when": "2026-11-29 19:33"
+    },
+    "5cd2ff5a": {
+      "code": "F-32",
+      "id": "5cd2ff5a",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Every record's type key is the record label, and designs/property_coverage.py excludes type from the property keys it counts. A source molecule type cannot be published under the same key without a transport naming decision; the reproduction leaves the drug type key absent and states the reason."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "build/graph.jsonl records carry top-level type as the label; designs/property_coverage.py INTERNAL includes 'type'"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The file transport reserves the property name type",
+      "type": "finding.created",
+      "when": "2026-11-30 17:57"
+    },
+    "5d7a9c7f": {
+      "code": "P-11",
+      "id": "5d7a9c7f",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare the gene equivalence HGNC approved symbol = Open Targets approvedSymbol as a DerivedRelation yielding (ncbi_id, ensembl_id), with the claim that an agreeing symbol denotes one gene and the limitation that symbol equality is the only evidence and may merge distinct loci or drop renamed genes. It is the equivalence the gene record and every gene connection merge on."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Gene identity crosswalk",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:05"
+    },
+    "5dacdcf7": {
+      "code": "F-31",
+      "id": "5dacdcf7",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The ddi table has columns id, drug_class1, drug_class2, ddi_ref_id, ddi_risk, description, source_id. Its endpoints are therapeutic class names, not DrugCentral structure ids or ChEMBL identifiers, and the drug_class table maps class ids to names only. It cannot supply an interaction description for the parent-child molecule pair the DRG-DRG edge connects; that is a DrugBank/licence value, not a value the pinned dump states for the edge."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "COPY public.ddi (id, drug_class1, drug_class2, ddi_ref_id, ddi_risk, description, source_id); row 15517: Monoamine Oxidase Inhibitors | Alpha/Beta Agonists | 3 | Potentially significant | ...; no struct_id column"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "DrugCentral ddi does not name a molecule pair",
+      "type": "finding.created",
+      "when": "2026-11-30 17:57"
+    },
+    "64eaca9b": {
+      "code": "P-23",
+      "id": "64eaca9b",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-7"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare the Open Targets target fields the gene record names: genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes and cancer hallmarks. Each nested structure is declared beside the source relation; the binding projects a list-valued property, casting the nullable array so no row is dropped."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Gene nested target properties",
+      "type": "proposal.created",
+      "when": "2026-11-30 01:01"
+    },
+    "71b57aa8": {
+      "code": "P-3",
+      "id": "71b57aa8",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-1"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "A node-only graph answers nothing. Build the cross-domain disease-gene family from DisGeNET and HGNC end to end so the graph has traversable edges: 63,425 nodes and 84,038 DIS-GEN edges."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Build the DIS-GEN family in the first slice",
+      "type": "proposal.created",
+      "when": "2026-11-29 19:44"
+    },
+    "72ed7dc0": {
+      "code": "P-14",
+      "id": "72ed7dc0",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Key the approved-gene register by the canonical gene identifier: hgnc_canonical joins the register to gene_identity and keeps the Ensembl id where the crosswalk resolves one, the NCBI id otherwise. The gene node binding reads it, so register genes merge with the Open Targets targets they denote."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Rebind HGNC to the canonical gene space",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:05"
+    },
+    "77fdd714": {
+      "code": "P-2",
+      "id": "77fdd714",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "BEGIN-1"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Re-express all ten node types and twenty-seven edge families as Node/Edge declarations with inline Meaning; keep relation, sources, relation_assertions and relation_conflict as edge properties so the collapse and disagreement enter the argument."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Declare the full 10/27 record inventory",
+      "type": "proposal.created",
+      "when": "2026-11-29 19:34"
+    },
+    "7c94e5a5": {
+      "code": "F-27",
+      "id": "7c94e5a5",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The CTD exposure-event file states a time value in age, a unit in ageunitsofmeasurement and a qualifier in agequalifier. The qualifier is one of mean, average, geometric mean, median, range, or blank; a range value is either two numeric bounds or a comparison bound. Over the file, 159,777 rows state an age: 74,356 mean/average/geometric-mean, 13,564 median, 52,421 bounded range, 18,580 open range and 856 bare unqualified numeric points. Disease-linked rows include 61 bare numeric ages. The adapter previously decoded only age and agequalifier."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "SELECT agequalifier, count(*) FROM read_csv('../sources/ctd/CTD_exposure_events.csv.gz', header=false, skip=27, ignore_errors=true, strict_mode=false, names=[...]); qualifiers: None 92196, mean 72856, range 71001, median 13564, average 1452, geometric mean 48"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "CTD age qualifiers divide into five stated buckets",
+      "type": "finding.created",
+      "when": "2026-11-30 17:57"
+    },
+    "80205ac9": {
+      "code": "B-3",
+      "id": "80205ac9",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-4, P-5, P-6"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+      "type": "revision.created",
+      "when": "2026-11-29 20:18"
+    },
+    "823e691f": {
+      "code": "F-4",
+      "id": "823e691f",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "PrimeKG kg.csv x_id/y_id mix Entrez gene ids with DrugBank ids (drug_protein rows), so the DuckDB auto-reader infers BIGINT from the sample and fails on the first non-numeric id. A typed adapter (all_varchar or declared types) is required; the gene-gene family is staged, not forced."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "ConversionException at kg.csv line 321077: 'DB09130' not convertible to BIGINT"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "PrimeKG x_id is heterogeneous",
+      "type": "finding.created",
+      "when": "2026-11-29 19:44"
+    },
+    "8270f0d7": {
+      "code": "P-13",
+      "id": "8270f0d7",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Remap the DisGeNET curated associations through the gene and disease crosswalks before binding: a private stage resolves the gene, the published relation resolves the disease, and each row carries canonical endpoints where the crosswalks resolve them and the native identifier otherwise. Rebind the DisGeNET gene node, disease node, phenotype node, DIS-GEN edge and PHE-GEN edge to it, so a DisGeNET edge and an Open Targets edge meet on the same gene and disease nodes."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Rebind DisGeNET to the canonical space",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:05"
+    },
+    "82ddaa1a": {
+      "code": "P-27",
+      "id": "82ddaa1a",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-9"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Add a declared age_bucket value operation and a ctd_age_buckets DerivedRelation over ctd_canonical; the relation applies the qualifier rule (mean/average/geometric mean, median, bounded range, open range, bare point) and keeps the source's number and unit. Add age_units_of_measurement to the decoded CTD source and the five age bucket slots to exposure_disease, bound from the new relation. This makes five previously absent OptimusKG keys reachable without parsing in the adapter or fabricating a bucket."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Declare CTD age buckets",
+      "type": "proposal.created",
+      "when": "2026-11-30 17:57"
+    },
+    "85ec9f5f": {
+      "code": "F-5",
+      "id": "85ec9f5f",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The CTD exposure-events CSV opens with 26 banner lines, its header sits on line 27 prefixed with '# ', and a few free-text fields carry unbalanced quoting that aborts a strict read."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/ctd/CTD_exposure_events.csv.gz lines 1-27; DuckDB read_csv strict fails at line 97107"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The CTD exposure-events CSV opens with 26 banner lines, its header sits on line 27 prefixed with '# ', and a few free-text fields carry unbalanced quoting that aborts a strict read.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "8a747b3d": {
+      "code": "F-14",
+      "id": "8a747b3d",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Open Targets disease dbXRefs carry UMLS identifiers as 'UMLS:Cxxxxxxx' strings and DisGeNET diseaseId is the bare UMLS CUI 'Cxxxxxxx'; the two join once the array is expanded and the prefix stripped."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb: disease.parquet dbXRefs array elements match regex UMLS:; curated_gene_disease_associations.tsv diseaseId values are bare Cxxxxxxx CUIs."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets disease dbXRefs carry UMLS identifiers as 'UMLS:Cxxxxxxx' strings and DisGeNET diseaseId is the bare UMLS CUI 'Cxxxxxxx'; the two join once the array is expanded and the prefix stripped.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:02"
+    },
+    "8baec287": {
+      "code": "B-9",
+      "id": "8baec287",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-26"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs.",
+      "type": "revision.created",
+      "when": "2026-11-30 15:11"
+    },
+    "8d0225d3": {
+      "code": "P-25",
+      "id": "8d0225d3",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-7"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Split the HPO synonym array by its statement predicate into exact/related/narrow/broad synonyms on the phenotype record; bind the Reactome species on the pathway record; bind the CTD stressor source category and details on the exposure record; and state the anatomy ontology as the identifier namespace."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Remaining accessible property payload",
+      "type": "proposal.created",
+      "when": "2026-11-30 01:02"
+    },
+    "8e7f23d3": {
+      "code": "P-6",
+      "id": "8e7f23d3",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-2"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:13"
+    },
+    "90c737b5": {
+      "code": "F-18",
+      "id": "90c737b5",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "DuckDB's CSV sniffer reads the DisGeNET and HGNC fixed-width numeric id columns as text in some query plans (padding preserved: '     8943') and as BIGINT in others ('8943'), so the gene identity crosswalk matched only 526 rows and 83,466 DisGeNET gene ids fell back to a padded native key. The project normalises identifiers with a declared trim_text value operation in the crosswalk inputs, so an identity key is the same value wherever it is stated."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "Reproduced from the built plan: kg_table_2.geneId='1' unpadded but kg_rowsource_4.left.geneId='     8837' and only 526 of 84,038 gene_resolved rows matched; after adding trim_text to the HGNC and DisGeNET crosswalk inputs the join covers the register."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "DuckDB's CSV sniffer reads the DisGeNET and HGNC fixed-width numeric id columns as text in some query plans (padding preserved: '     8943') and as BIGINT in others ('8943'), so the gene identity crosswalk matched only 526 rows and 83,466 DisGeNET gene ids fell back to a padded native key. The project normalises identifiers with a declared trim_text value operation in the crosswalk inputs, so an identity key is the same value wherever it is stated.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:16"
+    },
+    "920f015e": {
+      "code": "F-7",
+      "id": "920f015e",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Open Targets drug_indication carries 63 distinct GO-keyed indications, which are physiological processes rather than diseases; they are the source of the drug-biological-process family."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/open_targets/drug_indication/*.parquet; paper optimuskg.md:163,280 (DRG-BPO count 62)"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets drug_indication carries 63 distinct GO-keyed indications, which are physiological processes rather than diseases; they are the source of the drug-biological-process family.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:13"
+    },
+    "927509d2": {
+      "code": "F-12",
+      "id": "927509d2",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Parallel same-key node rows from different sources disagree on the label (an alias, a case), so an exact-duplicate step leaves several records for one build key; gene had 130,970 records for 121,327 keys."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "build/graph.jsonl node gene records vs distinct build_key"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Parallel same-key node rows from different sources disagree on the label (an alias, a case), so an exact-duplicate step leaves several records for one build key; gene had 130,970 records for 121,327 keys.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:31"
+    },
+    "996e2804": {
+      "code": "F-20",
+      "id": "996e2804",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The recovered relation priority and mutually-exclusive groups reproduce on the pinned data: the representative for a two-relation drug-gene pair is chosen by priority then alphabetically, and relation_conflict is true on the two drug_gene pairs that assert both AGONIST and ANTAGONIST."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "build/graph.jsonl: drug_gene relations are AGONIST/ANTAGONIST/INHIBITOR/ACTIVATOR/MODULATOR/SUBSTRATE; exactly 2 drug_gene edges have relation_conflict=true, e.g. CHEMBL27193::DRG-GEN::ENSG00000169252 with assertions ['open_targets|AGONIST','open_targets|ANTAGONIST'] and representative AGONIST."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The recovered relation priority and mutually-exclusive groups reproduce on the pinned data: the representative for a two-relation drug-gene pair is chosen by priority then alphabetically, and relation_conflict is true on the two drug_gene pairs that assert both AGONIST and ANTAGONIST.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:45"
+    },
+    "9bab4eb9": {
+      "code": "P-30",
+      "id": "9bab4eb9",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-9"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Implement the four preceding proposals as one declared increment: a ctd_age_buckets relation over ctd_canonical with a declared age_bucket operation; nested Open Targets references flattened and carried as source_ids, source_urls, reference_ids and highest_clinical_trial_phase; a DrugCentral omop_relationship source relation with drugcentral_drug_diseases and drugcentral_drug_phenotypes resolved through the already-declared crosswalks; and the UNII identifier as drug.unique_ingredient_identifier. The remaining keys stay absent with the recorded reasons (PrimeKG exposure rows, licence-absent UMLS/SNOMED node keys, transport-reserved type, phenotype code/obsolete keys, class-level ddi description)."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Complete the reachable property payload",
+      "type": "proposal.created",
+      "when": "2026-11-30 18:03"
+    },
+    "9c22bdb9": {
+      "code": "P-4",
+      "id": "9c22bdb9",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-2"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:13"
+    },
+    "9e063b47": {
+      "code": "B-8",
+      "id": "9e063b47",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-23, P-24, P-25"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Carried the Open Targets target structures on the gene record (genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes, cancer hallmarks) via a cast that keeps the transform null-safe and drops no rows; added a project-local DrugCentral PostgreSQL-dump decoder (structures + identifier COPY blocks) and a derived relation joining them on struct_id to key each structure's descriptors by ChEMBL, bound to the drug record; split the HPO synonyms by predicate on the phenotype record; and added the Reactome species, CTD source category/details and the anatomy ontology. Evidence: property_coverage 222/459 (48%) -> 271/459 (59%); gene 9->28/28, drug 12->34/38, phenotype 5->9/19, anatomy 6/6, exposure 4/4, pathway 3/3; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Absent: disease concept/SNOMED ids (6, not in Open Targets), drug type (reserved by the file target), accession_numbers/unique_ingredient_identifier/source_ids (4), phenotype code/obsolete/concept/SNOMED ids (10), and the PrimeKG-backed exposure families' CTD fields.",
+      "type": "revision.created",
+      "when": "2026-11-30 01:09"
+    },
+    "a0c9409e": {
+      "code": "F-11",
+      "id": "a0c9409e",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The Gene Ontology is_a release includes parents from upper ontologies (BFO, CARO, UBERON) that are absent from the GO term set, so a hierarchy edge can reference a parent with no node until the parent is published."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "go-plus.json is_a edges whose object is BFO:0000015, BFO:0000040, CARO:0000000 or UBERON:0000061"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The Gene Ontology is_a release includes parents from upper ontologies (BFO, CARO, UBERON) that are absent from the GO term set, so a hierarchy edge can reference a parent with no node until the parent is published.",
+      "type": "finding.created",
+      "when": "2026-11-29 20:31"
+    },
+    "a0cc12bf": {
+      "code": "F-30",
+      "id": "a0cc12bf",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The identifier table has id, identifier, id_type, struct_id, parent_match, and states UNII rows (for example M9BYU8XDQ6, UNII, struct_id 5391). The identifier decoder already reads this table, so a ChEMBL-keyed drug's UNII is reachable without a new adapter."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "COPY public.identifier (id, identifier, id_type, struct_id, parent_match); rows: 1750685 M9BYU8XDQ6 UNII 5391 \\N; 1750686 TY34L4F9OZ UNII 5392 \\N"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "DrugCentral identifier states UNII per structure",
+      "type": "finding.created",
+      "when": "2026-11-30 17:57"
+    },
+    "a22fa241": {
+      "code": "F-13",
+      "id": "a22fa241",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The gene identity crosswalk (HGNC approved symbol = Open Targets approvedSymbol) yields 41,716 (NCBI, Ensembl) pairs covering 39,241 NCBI ids and 41,716 Ensembl ids; 449 NCBI ids map to more than one Ensembl id (up to 27) and no Ensembl id maps to more than one NCBI id."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb over sources/gene_names/gene_names.tsv JOIN sources/open_targets/target/*.parquet ON symbol: 41,716 rows, count(distinct ncbi)=39,241, count(distinct ensembl)=41,716, 449 ncbi groups with count>1."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The gene identity crosswalk (HGNC approved symbol = Open Targets approvedSymbol) yields 41,716 (NCBI, Ensembl) pairs covering 39,241 NCBI ids and 41,716 Ensembl ids; 449 NCBI ids map to more than one Ensembl id (up to 27) and no Ensembl id maps to more than one NCBI id.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:02"
+    },
+    "a5d88352": {
+      "code": "F-29",
+      "id": "a5d88352",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The DrugCentral dump's omop_relationship table has columns id, struct_id, concept_id, relationship_name, concept_name, umls_cui, snomed_full_name, cui_semantic_type, snomed_conceptid. Its relationship names are indication, contraindication, off-label and reduce. The UMLS CUI is stated directly, so a relationship can meet the declared disease and phenotype crosswalks; reduce is not a therapeutic-use relation."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "COPY public.omop_relationship (id, struct_id, concept_id, relationship_name, concept_name, umls_cui, snomed_full_name, cui_semantic_type, snomed_conceptid) FROM stdin; row 5391 40249429 indication ... C3539878; distinct relationship_name: indication 5333, contraindication 13524, off-label 1143, reduce 1"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "DrugCentral omop_relationship is a structure-to-UMLS clinical relationship",
+      "type": "finding.created",
+      "when": "2026-11-30 17:57"
+    },
+    "ad37cd85": {
+      "code": "F-28",
+      "id": "ad37cd85",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The mechanism-of-action parquet has a references array whose items are {source, ids[], urls[]}. The drug-indication parquet has per-indication references items with source and ids. These identifiers and URLs are the source_ids, source_urls and reference_ids the OptimusKG-shaped edges carry."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "DESCRIBE read_parquet('../sources/open_targets/drug_mechanism_of_action/*.parquet') -> references STRUCT(source VARCHAR, ids VARCHAR[], urls VARCHAR[])[]; DESCRIBE drug_indication -> indications STRUCT(..., references STRUCT(source VARCHAR, ids VARCHAR[])[], maxPhaseForIndication DOUBLE)[]; 9,678 indication rows state at least one reference"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets mechanisms and indications state nested references",
+      "type": "finding.created",
+      "when": "2026-11-30 17:57"
+    },
+    "b6ec3f1c": {
+      "code": "B-1",
+      "id": "b6ec3f1c",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-1"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired.",
+      "type": "revision.created",
+      "when": "2026-11-29 19:34"
+    },
+    "b8f204c0": {
+      "code": "P-29",
+      "id": "b8f204c0",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-9"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Decode the omop_relationship table in the existing DrugCentral adapter, declare a source relation, and resolve its struct id to ChEMBL and its UMLS CUI through the declared disease and phenotype crosswalks. Publish the three therapeutic relationships as drug-disease and drug-phenotype bindings, carrying structure_id and drug_disease_id. This adds the missing DrugCentral payload without adding a join to the adapter."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Decode DrugCentral clinical relationships",
+      "type": "proposal.created",
+      "when": "2026-11-30 17:57"
+    },
+    "bf3b891c": {
+      "code": "P-7",
+      "id": "bf3b891c",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-3"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
+      "type": "proposal.created",
+      "when": "2026-11-29 20:31"
+    },
+    "bfbeea46": {
+      "code": "P-17",
+      "id": "bfbeea46",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Add a declared value operation that strips surrounding whitespace from a source identifier, composed with ExpressionsLanguage and DuckDbInstructionEmitter. The pinned sources store some NCBI ids in fixed-width fields, so the same key reaches the graph padded or unpadded depending on the reader's inference; trimming at the crosswalk inputs makes an identity key the same value on every source."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Normalise identifiers with a declared trim operation",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:16"
+    },
+    "c6b5a3c7": {
+      "code": "F-15",
+      "id": "c6b5a3c7",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The disease identity crosswalk (Open Targets dbXRefs UMLS -> Open Targets disease id) has 16,214 rows covering 15,561 of 38,959 Open Targets diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open Targets disease id. DisGeNET names 11,181 distinct disease ids, of which 6,006 (54%) are covered; 54,510 of 84,038 DisGeNET rows resolve to an Open Targets disease id and the rest keep their UMLS id."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb over disease.parquet (unnest dbXRefs) and curated_gene_disease_associations.tsv: crosswalk 16,214 rows / 15,561 diseases / 15,406 umls / 791 many-to-one; DisGeNET 6,006 of 11,181 ids and 54,510 of 84,038 rows covered."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The disease identity crosswalk (Open Targets dbXRefs UMLS -> Open Targets disease id) has 16,214 rows covering 15,561 of 38,959 Open Targets diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open Targets disease id. DisGeNET names 11,181 distinct disease ids, of which 6,006 (54%) are covered; 54,510 of 84,038 DisGeNET rows resolve to an Open Targets disease id and the rest keep their UMLS id.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:02"
+    },
+    "ca4a6bad": {
+      "code": "P-19",
+      "id": "ca4a6bad",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-5"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare relation_assertions and relation_conflict on all 27 edge records (the five conflict families already had them), and supply them from every edge binding, so the published edge schema states the evidence the collapse retains. The collapse recomputes both fields; the binding value is the single-assertion pre-collapse statement."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Declare the collapse evidence on every edge",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:45"
+    },
+    "cc890992": {
+      "code": "P-15",
+      "id": "cc890992",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Remap the CTD exposure events through the MeSH disease crosswalk before binding: ctd_canonical publishes each event whose disease the crosswalk resolves with the Open Targets disease id. Rebind the CTD disease node and the EXP-DIS edge to it."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Rebind CTD exposure outcomes to the canonical disease space",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:05"
+    },
+    "cd7ddaf0": {
+      "code": "P-10",
+      "id": "cd7ddaf0",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-4"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Replace the cross-domain-connection purpose with the canonicalization purpose: make the pinned sources jointly addressable in one identity, relation and schema space (one key per entity, at most one edge per pair, one schema per property), with the equivalences declared and judgeable. Add claims for the canonical identity space and limitations that an equivalence is a claim, unmapped identifiers stay native, and the canonical relation is one representative with disagreements flagged."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Root purpose: canonicalization",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:05"
+    },
+    "cf1e2006": {
+      "code": "P-22",
+      "id": "cf1e2006",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-6"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Carry the source-specific properties OptimusKG names: Open Targets target/disease/molecule fields on the gene, disease and drug records; HPO/GO/UBERON definition, xrefs and synonyms on the namespace records; CTD exposure-event fields on the exposure-disease edge; DisGeNET and Open Targets evidence on disease_gene and phenotype_gene; the GO annotation evidence on the gene-GO edges; the Bgee call fields on anatomy_gene; the Open Targets indication phase on drug_disease; the mechanism text on drug_gene; and the direction as an undirected boolean on every edge. Absent keys are left absent, not nulled."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Type-specific property payload",
+      "type": "proposal.created",
+      "when": "2026-11-30 00:27"
+    },
+    "d2e4961d": {
+      "code": "F-3",
+      "id": "d2e4961d",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The Open Targets bronze step dedups diseases by name (a TODO notes two ids can share a name), so identity is treated as the label rather than the CURIE."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "~/Repos/OptimusKG/.../bronze/opentargets/disease.py unique(subset=[name])"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Name used as disease identity",
+      "type": "finding.created",
+      "when": "2026-11-29 19:33"
+    },
+    "daaf721c": {
+      "code": "F-25",
+      "id": "daaf721c",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb over sources/drugcentral/drugcentral_dump.sql.gz: structures 5,305, identifiers 82,230, ChEMBL join 7,129; the COPY column orders are stated in the archive's COPY headers."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors.",
+      "type": "finding.created",
+      "when": "2026-11-30 01:01"
+    },
+    "df83a5bc": {
+      "code": "F-1",
+      "id": "df83a5bc",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "OptimusKG's stated purpose names consumer classes (graph ML, LLM grounding, hypothesis generation) and delegates the purpose to them; its design principle is faithful integration plus deterministic resolution, a representation principle, not a use."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "reference/optimuskg/paper/optimuskg.md:209; RELATION_PRIORITY and name-based dedup live in ~/Repos/OptimusKG/pipelines"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "OptimusKG has no recoverable root purpose",
+      "type": "finding.created",
+      "when": "2026-11-29 19:33"
+    },
+    "e48b2c58": {
+      "code": "P-18",
+      "id": "e48b2c58",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-5"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Apply OptimusKG's relation-space invariant as a declared step: one edge per ordered endpoint pair, with the representative relation chosen by the recovered priority (lowest wins, ties alphabetical), the union of contributing sources, the retained 'source|relation' assertions, and a conflict flag for two members of a mutually-exclusive group. The priority table and conflict groups are the operation's declared definition, passed into the plan so ekatlas workflow shows them. It is a project-local Planner + StepExecutor, not a post-build script and not MergingPlanner (which only takes a per-column minimum and cannot union); it replaces the per-edge merging of drug_gene."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Declare the relation-space collapse",
+      "type": "proposal.created",
+      "when": "2026-11-29 23:45"
+    },
+    "e651b84e": {
+      "code": "F-19",
+      "id": "e651b84e",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb over build/graph.jsonl: before, disease_gene rows 10,654,231 vs distinct pairs 10,614,738; after the collapse step, rows == distinct == 10,614,738, and 39,493 edges carry two sources."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:45"
+    },
+    "ef29a37a": {
+      "code": "F-16",
+      "id": "ef29a37a",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "A row-source join generates its result shape from the members' external column names, so joining a source relation whose columns are not Python identifiers (HGNC 'Approved symbol', 'NCBI Gene ID') fails at plan time; the join must read a private stage that renames those columns to identifiers first."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "ValueError: generated shape member 'Approved symbol' must be a public Python identifier, raised by derive_join over GeneNames; fixed with a private HgNcSymbols stage declaring ncbi_id and symbol."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "A row-source join generates its result shape from the members' external column names, so joining a source relation whose columns are not Python identifiers (HGNC 'Approved symbol', 'NCBI Gene ID') fails at plan time; the join must read a private stage that renames those columns to identifiers first.",
+      "type": "finding.created",
+      "when": "2026-11-29 23:02"
+    },
+    "ext:1cca1f18:0": {
+      "code": "cli",
+      "id": "ext:1cca1f18:0",
+      "rows": [
+        [
+          "attached to",
+          {
+            "kind": "scalar",
+            "text": "P-5"
+          }
+        ],
+        [
+          "type",
+          {
+            "kind": "scalar",
+            "text": "cli"
+          }
+        ],
+        [
+          "name",
+          {
+            "kind": "scalar",
+            "text": "ekatlas proposal create"
+          }
+        ],
+        [
+          "detail",
+          {
+            "kind": "scalar",
+            "text": "null",
+            "tone": "muted"
+          }
+        ]
+      ],
+      "title": "ekatlas proposal create",
+      "type": "external_reference",
+      "when": ""
+    },
+    "ext:37a5bde2:0": {
+      "code": "cli",
+      "id": "ext:37a5bde2:0",
+      "rows": [
+        [
+          "attached to",
+          {
+            "kind": "scalar",
+            "text": "B-2"
+          }
+        ],
+        [
+          "type",
+          {
+            "kind": "scalar",
+            "text": "cli"
+          }
+        ],
+        [
+          "name",
+          {
+            "kind": "scalar",
+            "text": "ekatlas revision record"
+          }
+        ],
+        [
+          "detail",
+          {
+            "kind": "scalar",
+            "text": "null",
+            "tone": "muted"
+          }
+        ]
+      ],
+      "title": "ekatlas revision record",
+      "type": "external_reference",
+      "when": ""
+    },
+    "ext:80205ac9:0": {
+      "code": "cli",
+      "id": "ext:80205ac9:0",
+      "rows": [
+        [
+          "attached to",
+          {
+            "kind": "scalar",
+            "text": "B-3"
+          }
+        ],
+        [
+          "type",
+          {
+            "kind": "scalar",
+            "text": "cli"
+          }
+        ],
+        [
+          "name",
+          {
+            "kind": "scalar",
+            "text": "ekatlas revision record"
+          }
+        ],
+        [
+          "detail",
+          {
+            "kind": "scalar",
+            "text": "null",
+            "tone": "muted"
+          }
+        ]
+      ],
+      "title": "ekatlas revision record",
+      "type": "external_reference",
+      "when": ""
+    },
+    "ext:8e7f23d3:0": {
+      "code": "cli",
+      "id": "ext:8e7f23d3:0",
+      "rows": [
+        [
+          "attached to",
+          {
+            "kind": "scalar",
+            "text": "P-6"
+          }
+        ],
+        [
+          "type",
+          {
+            "kind": "scalar",
+            "text": "cli"
+          }
+        ],
+        [
+          "name",
+          {
+            "kind": "scalar",
+            "text": "ekatlas proposal create"
+          }
+        ],
+        [
+          "detail",
+          {
+            "kind": "scalar",
+            "text": "null",
+            "tone": "muted"
+          }
+        ]
+      ],
+      "title": "ekatlas proposal create",
+      "type": "external_reference",
+      "when": ""
+    },
+    "ext:9c22bdb9:0": {
+      "code": "cli",
+      "id": "ext:9c22bdb9:0",
+      "rows": [
+        [
+          "attached to",
+          {
+            "kind": "scalar",
+            "text": "P-4"
+          }
+        ],
+        [
+          "type",
+          {
+            "kind": "scalar",
+            "text": "cli"
+          }
+        ],
+        [
+          "name",
+          {
+            "kind": "scalar",
+            "text": "ekatlas proposal create"
+          }
+        ],
+        [
+          "detail",
+          {
+            "kind": "scalar",
+            "text": "null",
+            "tone": "muted"
+          }
+        ]
+      ],
+      "title": "ekatlas proposal create",
+      "type": "external_reference",
+      "when": ""
+    },
+    "f8b7f983": {
+      "code": "P-29",
+      "id": "f8b7f983",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-9"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Carry the identifier whose id_type is UNII as drug.unique_ingredient_identifier from the already-decoded identifier table. Leave drug.type absent because the file transport reserves that property name, and leave drug_drug.interaction_description absent because the pinned ddi table states class-to-class text, not a molecule-pair description. Both absences are recorded with their source reason rather than filled with a null or a guess."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Carry the UNII and leave non-derivable keys absent",
+      "type": "proposal.created",
+      "when": "2026-11-30 17:57"
+    },
+    "fbcf4d22": {
+      "code": "F-23",
+      "id": "fbcf4d22",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The property payload rose from 74/459 OptimusKG keys (16%) to 222/459 (48%). Node coverage: gene 9/28, drug 12/38, disease 12/18, phenotype 5/19, anatomy 5/6, GO 6/6 each, exposure 2/4, pathway 2/3. Edge coverage: disease_gene 13/13, disease_phenotype 14/14, anatomy_gene 5/5, GO-gene 6/6 each, exposure_disease 28/33; the five PrimeKG-backed exposure families stay at 3/33 because the CTD fields are not on their rows."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "designs/property_coverage.py over build/graph.jsonl before 74/459 and after 222/459."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The property payload rose from 74/459 OptimusKG keys (16%) to 222/459 (48%). Node coverage: gene 9/28, drug 12/38, disease 12/18, phenotype 5/19, anatomy 5/6, GO 6/6 each, exposure 2/4, pathway 2/3. Edge coverage: disease_gene 13/13, disease_phenotype 14/14, anatomy_gene 5/5, GO-gene 6/6 each, exposure_disease 28/33; the five PrimeKG-backed exposure families stay at 3/33 because the CTD fields are not on their rows.",
+      "type": "finding.created",
+      "when": "2026-11-30 00:27"
+    },
+    "fca3b9b0": {
+      "code": "P-24",
+      "id": "fca3b9b0",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-7"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Add a project-local Planner + StepExecutor that decodes the DrugCentral PostgreSQL dump's structures and identifier COPY blocks (tab-separated, \\N nulls, \\. terminator) into two source relations without joining or translating; a declared derived relation joins them on the structure identifier to key each structure's descriptors by its ChEMBL id. Bind those descriptors to the drug record, which carries the drug to 34 of 38 keys; a structure without a ChEMBL id supplies no node."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "DrugCentral structure descriptors",
+      "type": "proposal.created",
+      "when": "2026-11-30 01:01"
+    }
+  },
+  "edges": [
+    {
+      "count": 1,
+      "detail": "P-1  proposal.created\n    Author the full-scope root purpose",
+      "from": "39020ed0",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "b6ec3f1c"
+    },
+    {
+      "count": 1,
+      "detail": "P-3  proposal.created\n    Build the DIS-GEN family in the first slice",
+      "from": "b6ec3f1c",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "37a5bde2"
+    },
+    {
+      "count": 3,
+      "detail": "P-4  proposal.created\n    Declare four project-local decoders as Planner/StepExecutor pairs\u2026\nP-5  proposal.created\n    Add one value operation that recovers a GO CURIE from an unpadded\u2026\nP-6  proposal.created\n    Back every one of the ten node types and twenty-seven edge famili\u2026",
+      "from": "37a5bde2",
+      "kind": "typed",
+      "label": "3 proposals",
+      "to": "80205ac9"
+    },
+    {
+      "count": 3,
+      "detail": "P-7  proposal.created\n    Compose the shipped MergingPlanner over the ten node components s\u2026\nP-8  proposal.created\n    Publish every edge endpoint in the edge's own key space: bind dis\u2026\nP-9  proposal.created\n    Join each is_a edge to the subject term's namespace so a hierarch\u2026",
+      "from": "80205ac9",
+      "kind": "typed",
+      "label": "3 proposals",
+      "to": "3af0b74a"
+    },
+    {
+      "count": 8,
+      "detail": "P-10  proposal.created\n    Root purpose: canonicalization\nP-11  proposal.created\n    Gene identity crosswalk\nP-12  proposal.created\n    Disease identity crosswalks (UMLS and MeSH)\nP-13  proposal.created\n    Rebind DisGeNET to the canonical space\nP-14  proposal.created\n    Rebind HGNC to the canonical gene space\nP-15  proposal.created\n    Rebind CTD exposure outcomes to the canonical disease space\nP-16  proposal.created\n    Rebind PrimeKG genes to the canonical space\nP-17  proposal.created\n    Normalise identifiers with a declared trim operation",
+      "from": "3af0b74a",
+      "kind": "typed",
+      "label": "8 proposals",
+      "to": "38f125e6"
+    },
+    {
+      "count": 4,
+      "detail": "P-18  proposal.created\n    Declare the relation-space collapse\nP-19  proposal.created\n    Declare the collapse evidence on every edge\nP-20  proposal.created\n    Phenotype crosswalk via HPO\nP-21  proposal.created\n    State the drug crosswalk as a staged limitation",
+      "from": "38f125e6",
+      "kind": "typed",
+      "label": "4 proposals",
+      "to": "12e6a7d7"
+    },
+    {
+      "count": 1,
+      "detail": "P-22  proposal.created\n    Type-specific property payload",
+      "from": "12e6a7d7",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "41984ab5"
+    },
+    {
+      "count": 3,
+      "detail": "P-23  proposal.created\n    Gene nested target properties\nP-24  proposal.created\n    DrugCentral structure descriptors\nP-25  proposal.created\n    Remaining accessible property payload",
+      "from": "41984ab5",
+      "kind": "typed",
+      "label": "3 proposals",
+      "to": "9e063b47"
+    },
+    {
+      "count": 1,
+      "detail": "P-26  proposal.created\n    Release-format parity and payload increment",
+      "from": "9e063b47",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "8baec287"
+    },
+    {
+      "count": 1,
+      "detail": "P-30  proposal.created\n    Complete the reachable property payload",
+      "from": "8baec287",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "0e9c13c5"
+    }
+  ],
+  "focus": {
+    "edges": [
+      {
+        "from": "1cca1f18",
+        "kind": "typed",
+        "label": "implements",
+        "to": "80205ac9"
+      },
+      {
+        "from": "37a5bde2",
+        "kind": "typed",
+        "label": "based_revision",
+        "to": "1cca1f18"
+      },
+      {
+        "from": "37a5bde2",
+        "kind": "typed",
+        "label": "based_revision",
+        "to": "8e7f23d3"
+      },
+      {
+        "from": "37a5bde2",
+        "kind": "typed",
+        "label": "based_revision",
+        "to": "9c22bdb9"
+      },
+      {
+        "from": "8e7f23d3",
+        "kind": "typed",
+        "label": "implements",
+        "to": "80205ac9"
+      },
+      {
+        "from": "9c22bdb9",
+        "kind": "typed",
+        "label": "implements",
+        "to": "80205ac9"
+      },
+      {
+        "from": "ext:37a5bde2:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "37a5bde2"
+      },
+      {
+        "from": "ext:8e7f23d3:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "8e7f23d3"
+      },
+      {
+        "from": "ext:9c22bdb9:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "9c22bdb9"
+      },
+      {
+        "from": "ext:1cca1f18:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "1cca1f18"
+      },
+      {
+        "from": "ext:80205ac9:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "80205ac9"
+      }
+    ],
+    "nodes": [
+      {
+        "code": "B-2",
+        "group": "revision",
+        "h": 74,
+        "id": "37a5bde2",
+        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+        "title_lines": [
+          "DIS-GEN family built (gene +",
+          "disease + edges from HGNC and",
+          "DisGeNET); de-duplication guard",
+          "added; PrimeKG gene-gene recorded",
+          "as a typed-adapter finding."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 19:44"
+      },
+      {
+        "code": "P-6",
+        "group": "proposal",
+        "h": 184,
+        "id": "8e7f23d3",
+        "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
+        "title_lines": [
+          "Back every one of the ten node",
+          "types and twenty-seven edge",
+          "families with real rows: source",
+          "relations over OT",
+          "target/disease/molecule/indication/mechanism/disease-phenotype,",
+          "Bgee, DisGeNET, PrimeKG, Reactome,",
+          "CTD, OnSIDES, GO/HP/Uberon;",
+          "derived relations for each array",
+          "expansion, namespace split and",
+          "hierarchy join; one binding per",
+          "record grouped by the edge's",
+          "source node. Mixed key spaces",
+          "(ChEMBL vs RxNorm drugs, HPO vs",
+          "MedDRA phenotypes, Ensembl vs",
+          "Entrez genes) are carried as",
+          "declared limitations."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "P-4",
+        "group": "proposal",
+        "h": 174,
+        "id": "9c22bdb9",
+        "title": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations.",
+        "title_lines": [
+          "Declare four project-local",
+          "decoders as Planner/StepExecutor",
+          "pairs and compose them in",
+          "manifest.py: OBO-graph JSON",
+          "(raises maximum_object_size,",
+          "unnests nodes/edges, converts purl",
+          "ids to CURIEs), the PrimeKG quoted",
+          "edge list (quote/escape,",
+          "all_varchar), the headerless",
+          "Reactome text (explicit names),",
+          "and the commented CTD CSV (skip",
+          "27, ignore unreadable rows). Each",
+          "decodes only; filters, expansions",
+          "and joins stay in declared",
+          "relations."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "P-5",
+        "group": "proposal",
+        "h": 94,
+        "id": "1cca1f18",
+        "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
+        "title_lines": [
+          "Add one value operation that",
+          "recovers a GO CURIE from an",
+          "unpadded term number, so every",
+          "source that spells a GO term",
+          "numerically is translated in one",
+          "declared place rather than per",
+          "relation."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "B-3",
+        "group": "revision",
+        "h": 144,
+        "id": "80205ac9",
+        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+        "title_lines": [
+          "Every declared node type and edge",
+          "family now produced: 10 nodes, 27",
+          "families, 327,402 nodes and",
+          "21,411,147 edges. Four",
+          "project-local decoders (OBO JSON,",
+          "PrimeKG, Reactome, CTD), one",
+          "go_curie value operation, 22",
+          "source relations, 11 derived",
+          "relations and 42 bindings; pytest",
+          "10 passed, pyright 0 errors,",
+          "ekatlas check (10 nodes, 27 edges,",
+          "no review notes)."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 20:18"
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:37a5bde2:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:8e7f23d3:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:9c22bdb9:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:1cca1f18:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:80205ac9:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "code": "BEGIN-1",
+      "counts": [],
+      "detail": "BEGIN-1  beginning\n    Beginning\n    2026-11-29 19:33\n    source: cli ekatlas init",
+      "evaluations": [],
+      "h": 34,
+      "id": "39020ed0",
+      "kind": "beginning",
+      "title": "Beginning",
+      "title_lines": [
+        "Beginning"
+      ],
+      "type": "beginning",
+      "when": "2026-11-29 19:33"
+    },
+    {
+      "code": "B-1",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-1  revision.created\n    Root purpose authored; graph/, START-HERE.md and the record inven\u2026\n    2026-11-29 19:34\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 74,
+      "id": "b6ec3f1c",
+      "kind": "revision",
+      "title": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired.",
+      "title_lines": [
+        "Root purpose authored; graph/,",
+        "START-HERE.md and the record",
+        "inventory declared; first slice",
+        "(HGNC gene identity) wired."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 19:34"
+    },
+    {
+      "code": "B-2",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-2  revision.created\n    DIS-GEN family built (gene + disease + edges from HGNC and DisGeN\u2026\n    2026-11-29 19:44\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 84,
+      "id": "37a5bde2",
+      "kind": "revision",
+      "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+      "title_lines": [
+        "DIS-GEN family built (gene +",
+        "disease + edges from HGNC and",
+        "DisGeNET); de-duplication guard",
+        "added; PrimeKG gene-gene recorded",
+        "as a typed-adapter finding."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 19:44"
+    },
+    {
+      "code": "B-3",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "3 proposals"
+        }
+      ],
+      "detail": "B-3  revision.created\n    Every declared node type and edge family now produced: 10 nodes,\u2026\n    2026-11-29 20:18\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 154,
+      "id": "80205ac9",
+      "kind": "revision",
+      "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+      "title_lines": [
+        "Every declared node type and edge",
+        "family now produced: 10 nodes, 27",
+        "families, 327,402 nodes and",
+        "21,411,147 edges. Four",
+        "project-local decoders (OBO JSON,",
+        "PrimeKG, Reactome, CTD), one",
+        "go_curie value operation, 22",
+        "source relations, 11 derived",
+        "relations and 42 bindings; pytest",
+        "10 passed, pyright 0 errors,",
+        "ekatlas check (10 nodes, 27 edges,",
+        "no review notes)."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 20:18"
+    },
+    {
+      "code": "B-4",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "3 proposals"
+        }
+      ],
+      "detail": "B-4  revision.created\n    Full argument closed: every node type one record per key and ever\u2026\n    2026-11-29 20:34\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 204,
+      "id": "3af0b74a",
+      "kind": "revision",
+      "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
+      "title_lines": [
+        "Full argument closed: every node",
+        "type one record per key and every",
+        "edge endpoint resolves.",
+        "MergingPlanner folds same-key node",
+        "rows (gene duplicates fixed); node",
+        "bindings publish each edge",
+        "endpoint in its own key space; the",
+        "HPO key is normalised in a derived",
+        "relation; PrimeKG exposure rows",
+        "are filtered by x_type. Evidence:",
+        "323,787 nodes, 21,408,242 edges;",
+        "designs/verify_evidence.py RESULT:",
+        "PASS (0 unresolved, 10/10",
+        "records==distinct); pytest 10",
+        "passed; pyright 0 errors; ekatlas",
+        "check 10 nodes / 27 edges / no",
+        "review notes."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 20:34"
+    },
+    {
+      "code": "B-5",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "8 proposals"
+        }
+      ],
+      "detail": "B-5  revision.created\n    Root purpose replaced with the canonicalization purpose. Added tw\u2026\n    2026-11-29 23:25\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 404,
+      "id": "38f125e6",
+      "kind": "revision",
+      "title": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied.",
+      "title_lines": [
+        "Root purpose replaced with the",
+        "canonicalization purpose. Added",
+        "two declared identity crosswalks",
+        "(gene_identity: HGNC symbol = Open",
+        "Targets approvedSymbol ->",
+        "(ncbi_id, ensembl_id), 41,716",
+        "pairs; disease_identity: Open",
+        "Targets dbXRefs UMLS -> (umls_id,",
+        "disease_id), 16,214 rows;",
+        "disease_mesh_identity: MeSH, 7,731",
+        "rows) and applied them in declared",
+        "relations before binding",
+        "(hgnc_canonical,",
+        "disgenet_canonical, ctd_canonical,",
+        "prime_kg_protein_pairs,",
+        "prime_kg_exposure_gene). Keyed",
+        "genes by Ensembl and diseases by",
+        "the Open Targets disease id, with",
+        "unmapped identifiers kept native",
+        "per the limitations. Added a",
+        "trim_text value operation because",
+        "the pinned sources store some ids",
+        "in fixed-width fields. Evidence:",
+        "278,075 nodes / 21,417,470 edges;",
+        "verify_evidence.py RESULT: PASS (0",
+        "unresolved, 10/10",
+        "records==distinct); 39,493 ordered",
+        "(disease,gene) pairs asserted by",
+        "both DisGeNET and Open Targets",
+        "under the one shared key; pytest",
+        "10 passed; pyright 0 errors;",
+        "ekatlas check 10 nodes / 27 edges",
+        "/ no review notes. The",
+        "relation-collapse into one",
+        "representative edge per pair",
+        "remains the one declared step not",
+        "yet applied."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 23:25"
+    },
+    {
+      "code": "B-6",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "4 proposals"
+        }
+      ],
+      "detail": "B-6  revision.created\n    Added the declared relation collapse (modules/relation_collapse.p\u2026\n    2026-11-29 23:45\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 474,
+      "id": "12e6a7d7",
+      "kind": "revision",
+      "title": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the operation's declared definition and appear in ekatlas workflow. Declared relation_assertions/relation_conflict on all 27 edges and supplied them in every edge binding; removed drug_gene from MergingPlanner. Added the phenotype crosswalk via HPO (phenotype_identity + disgenet_phenotype_canonical; exposed HPO xrefs in the OBO-JSON decoder) and rebound the DisGeNET phenotype node and PHE-GEN edge. Recorded the drug crosswalk as a staged limitation (RxNorm->ChEMBL derivable from DrugCentral identifier but the dump decoder is not built). Evidence: 277,648 nodes / 21,377,516 edges; disease_gene 10,614,738 rows == 10,614,738 distinct pairs (was 10,654,231 rows for 10,614,738 pairs); 39,493 edges carry two sources; 2 drug_gene edges flag a conflict; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
+      "title_lines": [
+        "Added the declared relation",
+        "collapse",
+        "(modules/relation_collapse.py:",
+        "Planner + StepExecutor) that turns",
+        "each edge family into one edge per",
+        "ordered endpoint pair, with the",
+        "representative relation by the",
+        "recovered priority (lowest wins,",
+        "ties alphabetical), the union of",
+        "sources, the retained",
+        "source|relation assertions and the",
+        "mutually-exclusive conflict flag;",
+        "the priority table and groups are",
+        "the operation's declared",
+        "definition and appear in ekatlas",
+        "workflow. Declared",
+        "relation_assertions/relation_conflict",
+        "on all 27 edges and supplied them",
+        "in every edge binding; removed",
+        "drug_gene from MergingPlanner.",
+        "Added the phenotype crosswalk via",
+        "HPO (phenotype_identity +",
+        "disgenet_phenotype_canonical;",
+        "exposed HPO xrefs in the OBO-JSON",
+        "decoder) and rebound the DisGeNET",
+        "phenotype node and PHE-GEN edge.",
+        "Recorded the drug crosswalk as a",
+        "staged limitation (RxNorm->ChEMBL",
+        "derivable from DrugCentral",
+        "identifier but the dump decoder is",
+        "not built). Evidence: 277,648",
+        "nodes / 21,377,516 edges;",
+        "disease_gene 10,614,738 rows ==",
+        "10,614,738 distinct pairs (was",
+        "10,654,231 rows for 10,614,738",
+        "pairs); 39,493 edges carry two",
+        "sources; 2 drug_gene edges flag a",
+        "conflict; verify_evidence.py",
+        "RESULT: PASS (0 unresolved, 10/10",
+        "records==distinct, 0 rows beyond",
+        "one-per-pair on all 27 families);",
+        "pytest 10 passed; pyright 0",
+        "errors; ekatlas check 10 nodes /",
+        "27 edges / no review notes."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-29 23:45"
+    },
+    {
+      "code": "B-7",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-7  revision.created\n    Added the type-specific property payload the sources state: Open\u2026\n    2026-11-30 00:28\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 424,
+      "id": "41984ab5",
+      "kind": "revision",
+      "title": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields.",
+      "title_lines": [
+        "Added the type-specific property",
+        "payload the sources state: Open",
+        "Targets gene/disease/drug",
+        "attributes, OBO",
+        "definition/xrefs/synonyms/namespace",
+        "on the anatomy and GO records, HPO",
+        "description/xrefs/ontology on",
+        "phenotypes, CTD evidence on the",
+        "exposure-disease edge, DisGeNET",
+        "and Open Targets evidence on",
+        "disease_gene and phenotype_gene,",
+        "GO evidence on the gene-GO edges,",
+        "Bgee call fields on anatomy_gene,",
+        "the indication phase and mechanism",
+        "text, and the recovered direction",
+        "as an undirected boolean on every",
+        "edge; also the contributing",
+        "sources on every node. Extended",
+        "the collapse to fold the carried",
+        "edge properties (min per column).",
+        "Evidence: property_coverage 74/459",
+        "(16%) -> 222/459 (48%);",
+        "verify_evidence.py RESULT: PASS (0",
+        "unresolved, 10/10",
+        "records==distinct, 0 rows beyond",
+        "one-per-pair); pytest 10 passed;",
+        "pyright 0 errors; ekatlas check 10",
+        "nodes / 27 edges / no review",
+        "notes. Keys still absent: gene",
+        "nested structures (19), drug",
+        "DrugCentral chemical descriptors",
+        "and 'type' (which the file target",
+        "reserves, 26), disease",
+        "concept/snomed ids (6), phenotype",
+        "synonym-predicate and concept ids",
+        "(14), anatomy ontology, exposure",
+        "source categories, pathway",
+        "species, and the PrimeKG-backed",
+        "exposure families' CTD fields."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-30 00:28"
+    },
+    {
+      "code": "B-8",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "3 proposals"
+        }
+      ],
+      "detail": "B-8  revision.created\n    Carried the Open Targets target structures on the gene record (ge\u2026\n    2026-11-30 01:09\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 484,
+      "id": "9e063b47",
+      "kind": "revision",
+      "title": "Carried the Open Targets target structures on the gene record (genomic location, canonical transcript, synonyms, symbol/name synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraint scores, target-enabling package, associated proteins, obsolete symbols/names, xrefs, hallmark attributes, cancer hallmarks) via a cast that keeps the transform null-safe and drops no rows; added a project-local DrugCentral PostgreSQL-dump decoder (structures + identifier COPY blocks) and a derived relation joining them on struct_id to key each structure's descriptors by ChEMBL, bound to the drug record; split the HPO synonyms by predicate on the phenotype record; and added the Reactome species, CTD source category/details and the anatomy ontology. Evidence: property_coverage 222/459 (48%) -> 271/459 (59%); gene 9->28/28, drug 12->34/38, phenotype 5->9/19, anatomy 6/6, exposure 4/4, pathway 3/3; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Absent: disease concept/SNOMED ids (6, not in Open Targets), drug type (reserved by the file target), accession_numbers/unique_ingredient_identifier/source_ids (4), phenotype code/obsolete/concept/SNOMED ids (10), and the PrimeKG-backed exposure families' CTD fields.",
+      "title_lines": [
+        "Carried the Open Targets target",
+        "structures on the gene record",
+        "(genomic location, canonical",
+        "transcript, synonyms, symbol/name",
+        "synonyms, subcellular locations,",
+        "target class, chemical probes,",
+        "homologues, tractability, safety",
+        "liabilities, constraint scores,",
+        "target-enabling package,",
+        "associated proteins, obsolete",
+        "symbols/names, xrefs, hallmark",
+        "attributes, cancer hallmarks) via",
+        "a cast that keeps the transform",
+        "null-safe and drops no rows; added",
+        "a project-local DrugCentral",
+        "PostgreSQL-dump decoder",
+        "(structures + identifier COPY",
+        "blocks) and a derived relation",
+        "joining them on struct_id to key",
+        "each structure's descriptors by",
+        "ChEMBL, bound to the drug record;",
+        "split the HPO synonyms by",
+        "predicate on the phenotype record;",
+        "and added the Reactome species,",
+        "CTD source category/details and",
+        "the anatomy ontology. Evidence:",
+        "property_coverage 222/459 (48%) ->",
+        "271/459 (59%); gene 9->28/28, drug",
+        "12->34/38, phenotype 5->9/19,",
+        "anatomy 6/6, exposure 4/4, pathway",
+        "3/3; verify_evidence.py RESULT:",
+        "PASS (0 unresolved, 10/10",
+        "records==distinct, 0 rows beyond",
+        "one-per-pair); pytest 10 passed;",
+        "pyright 0 errors; ekatlas check 10",
+        "nodes / 27 edges / no review",
+        "notes. Absent: disease",
+        "concept/SNOMED ids (6, not in Open",
+        "Targets), drug type (reserved by",
+        "the file target),",
+        "accession_numbers/unique_ingredient_identifier/source_ids",
+        "(4), phenotype",
+        "code/obsolete/concept/SNOMED ids",
+        "(10), and the PrimeKG-backed",
+        "exposure families' CTD fields."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-30 01:09"
+    },
+    {
+      "code": "B-9",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-9  revision.created\n    Working state for presentation: canonical identity and relation s\u2026\n    2026-11-30 15:11\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 84,
+      "id": "8baec287",
+      "kind": "revision",
+      "title": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs.",
+      "title_lines": [
+        "Working state for presentation:",
+        "canonical identity and relation",
+        "space, 274/459 (59%) payload, one",
+        "edge per pair, Parquet + LCC",
+        "outputs."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-30 15:11"
+    },
+    {
+      "code": "B-10",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-10  revision.created\n    Declared the reachable property payload: ctd_age_buckets with the\u2026\n    2026-11-30 18:17\n    source: cli ekatlas revision record\n\nLatest revision.",
+      "evaluations": [],
+      "h": 224,
+      "id": "0e9c13c5",
+      "kind": "latest",
+      "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green.",
+      "title_lines": [
+        "Declared the reachable property",
+        "payload: ctd_age_buckets with the",
+        "age_bucket operation; Open Targets",
+        "nested references flattened into",
+        "source_ids/source_urls/reference_ids",
+        "and highest_clinical_trial_phase;",
+        "DrugCentral omop_relationship",
+        "decoded into",
+        "drugcentral_drug_diseases,",
+        "drugcentral_drug_phenotypes and",
+        "drugcentral_unii_identifiers; UNII",
+        "carried as",
+        "drug.unique_ingredient_identifier.",
+        "Left drug.type and",
+        "drug_drug.interaction_description",
+        "absent with recorded reasons.",
+        "property_coverage 291/459 (63%);",
+        "verify_evidence PASS; pytest,",
+        "pyright and ekatlas check green."
+      ],
+      "type": "revision.created",
+      "when": "2026-11-30 18:17"
+    }
+  ],
+  "project": "project",
+  "summary": "10 revisions \u00b7 10 links \u00b7 0 dangling \u00b7 26 events collapsed"
+}

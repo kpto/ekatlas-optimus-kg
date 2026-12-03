@@ -12,6 +12,3 @@ wheels/
 # Large local data / scratch (never commit)
 sources/
 .pytest_cache/
-
-# Generated viewer exports (built from declarations; not committed)
-exports/
