@@ -14,6 +14,43 @@ OptimusKG manuscripts actually name, and which is the declared public stand-in f
 the private PPI file. Unfolding is only the right call if the project's purpose
 changes to "ship no composite aggregator".
 
+## Direct inspection of the repositories
+
+Both repos are open and were cloned and read directly (this is the primary evidence,
+not a summary):
+
+**PrimeKG** (`github.com/mims-harvard/PrimeKG`, MIT; HEAD `32a3818`, 2026-06-30 —
+whose README now carries the note *"PrimeKG has been superseded by OptimusKG"*):
+
+- `knowledge_graph/build_graph.ipynb` **reads** `data/ppi/protein_protein.csv`
+  (columns `proteinA_entrezid`, `proteinB_entrezid`) and *hardcodes*
+  `x_source = 'NCBI'` / `y_source = 'NCBI'` for every PPI endpoint. It never builds
+  that file.
+- `datasets/primary_data_resources.sh` downloads and processes **every** primary
+  except PPI; for PPI it ends with literally `# Copy PPI data manually.` followed by
+  `mkdir data/ppi`.
+- `datasets/processing_scripts/` holds 18 processing scripts (bgee, ctd,
+  drugbank_drug_drug, drugbank_drug_protein, drugcentral, go, hpo, mondo, ncbigene,
+  reactome, sider, uberon, umls, …) — **none for PPI** (the only protein script is
+  `drugbank_drug_protein.py`, i.e. drug→protein).
+- The README's "Processing scripts / expected output" table has **no PPI row**, and
+  states: *"We would be happy to share the intermediate processing datasets that were
+  used to create PrimeKG on request."*
+
+**OptimusKG** (the successor, the file we actually stand in for):
+
+- `optimuskg/pipelines/bronze/nodes/ppi.py` **reads** `landing.ppi.protein_protein`
+  and only prefixes `NCBIGene:` and splits the `databases` column.
+- `conf/base/catalog/landing/ppi/protein_protein.yml` declares a `checksum` but **no
+  `origin`** — a manually placed file with no retrieval.
+- No PPI build or merge script exists anywhere in the repo.
+
+So we *can* inspect both pipelines — and doing so confirms the gap precisely: the
+PPI **input and its construction are the one part neither repo publishes**, while
+every other relation's processing script is present. The `databases` per-edge
+provenance OptimusKG expects exists only in its private landing file; the public
+PrimeKG `kg.csv` flattens it away.
+
 ## What the artifact we hold exposes
 
 `sources/primekg/kg.csv` is byte-identical to the published PrimeKG file (Dataverse
