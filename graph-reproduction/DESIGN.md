@@ -125,10 +125,18 @@ joins or translates and no binding hides a match:
   publish the contraindication, indication and off-label relationships as
   drug-disease and drug-phenotype rows carrying the archive's structure and
   relationship identifiers.
-- **`prime_kg_protein_pairs`** and **`prime_kg_exposure_gene`** resolve the
-  PrimeKG protein-interaction and exposure-protein endpoints through the gene
-  crosswalk; the two PrimeKG gene node bindings and the GEN-GEN and EXP-GEN edges
-  read them.
+- **`ctd_exposure_gene`** reads each exposure event whose measured marker symbol
+  equals an Open Targets approved symbol, with the gene keyed by its Ensembl
+  identifier; **`ctd_go_terms`** reads each exposure event whose stated phenotype
+  is a Gene Ontology class, carrying the class's namespace so the process,
+  component and function records can each be selected; and
+  **`ctd_exposure_exposure`** reads each exposure event whose measured marker is
+  itself a stressor the file names. The exposure-gene, exposure-GO and
+  exposure-exposure edges read them, so the five exposure families read the
+  exposure-event source rather than a gene-interaction source.
+- **`prime_kg_protein_pairs`** resolves the PrimeKG protein-interaction endpoints
+  through the gene crosswalk; the two PrimeKG gene node bindings and the GEN-GEN
+  edge read it.
 
 ## The relation-space invariant
 
@@ -164,8 +172,10 @@ stated limitation, not a hidden deduplication.
   identifier; of 11,181 DisGeNET disease ids, 6,006 (54%) resolve, and 54,510 of
   84,038 rows resolve to an Open Targets disease id.
 - A PrimeKG Entrez gene the symbol crosswalk does not cover keeps its Entrez
-  identifier (18,171 of 18,354 protein endpoints and 628 of 631 exposure-protein
-  genes resolve).
+  identifier (18,171 of 18,354 protein endpoints resolve). The CTD
+  marker-to-gene join is an inner join, so an exposure event whose marker symbol
+  the gene register does not state supplies no exposure-gene edge rather than a
+  fabricated identifier.
 - A CTD outcome the MeSH crosswalk does not cover supplies no canonical node
   (7,954 of the 8,141 disease-bearing CTD rows resolve).
 - A DisGeNET phenotype the HPO crosswalk does not cover keeps its UMLS
@@ -213,11 +223,14 @@ the recovered
 status, the five age buckets, sexes, races, methods, detection limit and unit,
 frequency, medium, assay notes, study countries, states, cities, event and
 outcome notes, references, study titles, enrollment years, study factors) on
-`exposure_disease`; the DisGeNET (specificity, pleiotropy, evidence index, score,
-years, PMIDs, SNPs) and Open Targets (evidence score and count) evidence on
-`disease_gene` and `phenotype_gene`; the GO evidence, gene product and ECO id on
-the three gene-GO families; the Bgee call quality and rank on `anatomy_gene`;
-the clinical phase and reference ids on `drug_disease`, `drug_phenotype` and
+`exposure_disease` and, through the CTD-sourced exposure relations, on
+`exposure_gene`, `exposure_biological_process`, `exposure_cellular_component`,
+`exposure_molecular_function` and `exposure_exposure`; the DisGeNET
+(specificity, pleiotropy, evidence index, score, years, PMIDs, SNPs) and Open
+Targets (evidence score and count) evidence on `disease_gene` and
+`phenotype_gene`; the GO evidence, gene product and ECO id on the three gene-GO
+families; the Bgee call quality and rank on `anatomy_gene`; the clinical phase
+and reference ids on `drug_disease`, `drug_phenotype` and
 `drug_biological_process`; the DrugCentral structure and relationship ids on
 `drug_disease` and `drug_phenotype`; the mechanism text and the source ids and
 URLs on `drug_gene`; and the UNII where the identifier table states it on `drug`.
@@ -253,19 +266,21 @@ The purpose names who reads the graph, and each reader gets one output:
 Every declared node type produces one record per build key, every edge family is
 one row per ordered endpoint pair, and every edge endpoint resolves to a node of
 its declared type. The build writes the canonical space to `graph.jsonl`
-(279,044 nodes, 21,469,767 edges), carrying 291 of 459 OptimusKG property keys
-(63%, up from 74/459): `property_coverage.py` reports it per label. The remaining
-168 keys are the 150 CTD-event fields on the four PrimeKG-backed exposure
-families (whose rows are interactions, not exposure events), the licence-absent
-UMLS/SNOMED node keys, the transport-reserved `type`, the phenotype `code` and
-obsolete-term keys the pinned releases do not state, and the DrugCentral
-class-level `interaction_description`.
+(279,036 nodes, 21,471,448 edges), carrying 441 of 459 OptimusKG property keys
+(96%, up from 74/459): `property_coverage.py` reports it per label, and the five
+exposure families read from the CTD exposure events now each carry the full
+33/33. The remaining 18 keys are the licence-absent UMLS/SNOMED node keys on
+disease and phenotype (12), the transport-reserved `type` on the drug and
+phenotype records (the drug molecule `type` is carried in the Parquet target,
+which labels the record separately), the phenotype `code` and obsolete-term keys
+the pinned releases do not state (3), and the DrugCentral class-level
+`interaction_description` (1).
 
 ```text
 $ uv run pytest -q                          # 10 passed
 $ uv run pyright                            # 0 errors, 0 warnings
 $ uv run ekatlas check --project project    # Nodes (10), Edges (27), no review notes
-$ uv run ekatlas run --project project      # 279,044 nodes, 21,469,767 edges
+$ uv run ekatlas run --project project      # 279,036 nodes, 21,471,448 edges
 $ uv run --directory graph-reproduction python ../designs/verify_evidence.py .
 RESULT: PASS (0 unresolved endpoints; 10/10 node types records == distinct;
              0 rows beyond one-per-pair on all 27 families)
@@ -306,13 +321,16 @@ asserted by both Open Targets and OnSIDES remains two records, and none is
 fabricated. The DrugCentral descriptors the decoder reads *are* declared and bound
 to the drug record, keyed by ChEMBL.
 
-The remaining 188 property keys are absent because no pinned source states them,
+The remaining 18 property keys are absent because no pinned source states them,
 not because they were dropped. The disease concept and SNOMED ids (6) and the
 phenotype obsolete terms, concept/SNOMED ids (10) are not in Open Targets or the
-HPO release; `type` (disease and phenotype) is reserved by the file target for the
-node label and cannot also carry a property; the drug `accession_numbers`,
+HPO release; `type` (drug and phenotype) is reserved by the file target for the
+node label and cannot also carry a property there (the Parquet target labels the
+record separately and does carry the drug `type`); the drug `accession_numbers`,
 `unique_ingredient_identifier` and `source_ids` (3) are not columns of the
 DrugCentral structures table (the UNII and DrugBank ids sit in the identifier
-table and are not joined to the descriptors); and the 30 CTD exposure-event fields
-are absent on each of the five PrimeKG-backed exposure families, whose rows are
-interactions with no exposure-event evidence.
+table and are not joined to the descriptors); and the CTD exposure-event fields
+are no longer absent: the five exposure families read the CTD events, so each
+carries the full 33 keys, leaving the DrugCentral class-level
+`interaction_description` as the one edge key no pinned source states for the
+pair the edge connects.

@@ -1,0 +1,19 @@
+{
+ "based_revision": "0e9c13c5",
+ "change": null,
+ "code": "P-31",
+ "created_time": "2026-12-03T14:48:25.972410Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "addb6b23",
+ "rationale": "Read exposure_gene, exposure_biological_process, exposure_cellular_component, exposure_molecular_function and exposure_exposure from the CTD exposure-event export, whose rows carry the 31 exposure-profile fields, and declare each join that turns an event into a family: ctd_exposure_gene joins the CTD marker symbol to the Open Targets approved symbol (inner, so only resolved genes); ctd_go_terms joins the stated phenotype to the Gene Ontology class and carries its namespace, with the process/component/function edges selecting their namespace; ctd_stressors is the distinct stressor set and ctd_exposure_exposure keeps the markers that are themselves named stressors. Drop the PrimeKG-backed exposure relations and their node bindings. Extend the CTD decoder to expose exposuremarker/exposuremarkerid. Carry the 31 profile fields (with the age_bucket operation) on all five edges through the relation collapse.",
+ "references": [],
+ "subject": "Source the five exposure families from the CTD exposure events",
+ "title": "Read exposure_gene, exposure_biological_process, exposure_cellular_component, exposure_molecular_function and exposure_exposure from the CTD exposure-event export, whose rows carry the 31 exposure-profile fields, and declare each join that turns an event into a family: ctd_exposure_gene joins the CTD marker symbol to the Open Targets approved symbol (inner, so only resolved genes); ctd_go_terms joins the stated phenotype to the Gene Ontology class and carries its namespace, with the process/component/function edges selecting their namespace; ctd_stressors is the distinct stressor set and ctd_exposure_exposure keeps the markers that are themselves named stressors. Drop the PrimeKG-backed exposure relations and their node bindings. Extend the CTD decoder to expose exposuremarker/exposuremarkerid. Carry the 31 profile fields (with the age_bucket operation) on all five edges through the relation collapse."
+}

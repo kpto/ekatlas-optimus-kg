@@ -1,0 +1,19 @@
+{
+ "code": "F-33",
+ "created_time": "2026-12-03T14:48:23.797080Z",
+ "event_type": "finding.created",
+ "evidence": "property_coverage before: exposure_gene/biological_process/cellular_component/molecular_function/exposure all 3/33, exposure_disease 33/33, overall 291/459. After: all six exposure families 33/33, overall 441/459 (96%). verify_evidence RESULT: PASS (27 families, 0 unresolved, 0 rows beyond one-per-pair); exposure_gene 3,466 / exposure_biological_process 2,495 / exposure_cellular_component 16 / exposure_molecular_function 50 / exposure_exposure 2,689 / exposure_disease 2,866 edges.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "b2a58ca5",
+ "metric": null,
+ "observation": "The five exposure families were read from PrimeKG interaction rows, which carry none of the 31 exposure-event fields, so only exposure_disease (from CTD) reached 33/33 and the other five sat at 3/33. The pinned CTD exposure-event export states the same families directly: the exposuremarker is a gene symbol for a subset of rows (BDNF, AHRR, ALCAM, SAA1, ...) joined to the Open Targets approvedSymbol; the phenotypeid is a GO id (GO:..., 4,759 rows, 571 distinct) bucketed by the class namespace; and exposuremarkerid values that are themselves exposurestressorid values form the exposure-to-exposure pairs (109,063 rows, 2,689 ordered pairs). Reading that one file lifts every exposure family to 33/33 and the whole graph from 291/459 (63%) to 441/459 (96%).",
+ "references": [],
+ "subject": "F-33",
+ "title": "The five exposure families were read from PrimeKG interaction rows, which carry none of the 31 exposure-event fields, so only exposure_disease (from CTD) reached 33/33 and the other five sat at 3/33. The pinned CTD exposure-event export states the same families directly: the exposuremarker is a gene symbol for a subset of rows (BDNF, AHRR, ALCAM, SAA1, ...) joined to the Open Targets approvedSymbol; the phenotypeid is a GO id (GO:..., 4,759 rows, 571 distinct) bucketed by the class namespace; and exposuremarkerid values that are themselves exposurestressorid values form the exposure-to-exposure pairs (109,063 rows, 2,689 ordered pairs). Reading that one file lifts every exposure family to 33/33 and the whole graph from 291/459 (63%) to 441/459 (96%)."
+}

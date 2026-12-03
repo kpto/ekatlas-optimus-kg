@@ -58,6 +58,8 @@ _COLUMNS = (
     ("detection_limit_uom", "detectionlimituom"),
     ("detection_frequency", "detectionfrequency"),
     ("mediums", "medium"),
+    ("exposure_marker", "exposuremarker"),
+    ("exposure_marker_id", "exposuremarkerid"),
     ("assay_notes", "assaynotes"),
     ("study_countries", "studycountries"),
     ("states_or_provinces", "stateorprovince"),

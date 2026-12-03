@@ -73,6 +73,20 @@ class CtdExposureEvents(SourceRelation[Ctd]):
         definition=FieldDefinition("The anatomy term the study states."),
         meaning=Omitted,
     )
+    exposure_marker: Field[str] = field(
+        definition=FieldDefinition(
+            "The marker the study measures: a gene symbol where the marker is a "
+            "gene, or the stressor name where the study measures the stressor."
+        ),
+        meaning=Omitted,
+    )
+    exposure_marker_id: Field[str] = field(
+        definition=FieldDefinition(
+            "The marker identifier the study states: an NCBI gene number, a MeSH "
+            "identifier, or a stressor identifier."
+        ),
+        meaning=Omitted,
+    )
     evidence_count: Field[str] = field(
         definition=FieldDefinition("The number of stressor samples the event states."),
         meaning=Omitted,
