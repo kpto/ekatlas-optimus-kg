@@ -1,0 +1,19 @@
+{
+ "based_revision": "7b166af1",
+ "change": null,
+ "code": "P-36",
+ "created_time": "2026-12-03T17:13:56.027084Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "75e203f6",
+ "rationale": "The five exposure families now read CTD, so no exposure edge binds PrimeKG and the three PrimeKG GO node bindings exist only to resolve removed edges. Remove them and the go_curie value operation and emitter they were the sole users of. Keep the PrimeKG gene-gene path, which is the declared substitution for the private PPI file.",
+ "references": [],
+ "subject": "binding:biological_process/cellular_component/molecular_function:prime_kg + expression:go_curie + modules:go_curie_emitter",
+ "title": "Drop the PrimeKG exposure GO node leftovers and the unused go_curie operation"
+}

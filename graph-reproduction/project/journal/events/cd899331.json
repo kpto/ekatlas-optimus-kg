@@ -1,0 +1,19 @@
+{
+ "code": "F-43",
+ "created_time": "2026-12-03T17:13:42.286806Z",
+ "event_type": "finding.created",
+ "evidence": "asset/opentargets.py version field.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "cd899331",
+ "metric": null,
+ "observation": "asset/opentargets.py stated version 24.09; the pinned Open Targets release is 25.06.",
+ "references": [],
+ "subject": "F-43",
+ "title": "Open Targets asset label named the wrong release"
+}

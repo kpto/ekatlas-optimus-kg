@@ -18,7 +18,22 @@ from project.relation.derived.disease_identity.relation import DiseaseIdentity
 from project.relation.derived.disgenet_canonical._rows import GeneResolvedAssociations
 
 resolved = GeneResolvedAssociations.row_source()
-diseases = DiseaseIdentity.row_source()
+# The disease crosswalk is the disease partition; the platform states phenotype,
+# process and anatomy concepts in the same register under their own namespaces, so
+# those are excluded here and a source disease that would meet one keeps its native
+# identifier instead.
+diseases = DiseaseIdentity.row_source().where(
+    lambda d: d.disease_id.alter_rows().drop_null()
+    .before_separator("_").equals("HP").not_()
+    .and_(
+        d.disease_id.alter_rows().drop_null()
+        .before_separator("_").equals("GO").not_()
+    )
+    .and_(
+        d.disease_id.alter_rows().drop_null()
+        .before_separator("_").equals("UBERON").not_()
+    )
+)
 
 rows = resolved.join(
     diseases,

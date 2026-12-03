@@ -4,9 +4,9 @@ The JSON Lines target serves a reader who diffs records; a Parquet target serves
 consumer that loads the graph into a columnar store and queries it (an analytics
 or notebook consumer that scans node and edge tables). This step consumes the
 published graph records for every node and edge kind, adds the record's `kind` and
-`type`, and writes one flat `graph_nodes.parquet` and one `graph_edges.parquet`
-with nullable columns unioned by name, so a consumer reads two tables rather than
-one heterogeneous file.
+`type`, and writes one flat table per record kind
+(`graph_node_<label>.parquet`, `graph_edge_<family>.parquet`), so a consumer reads
+one table per label rather than one heterogeneous file.
 """
 
 from __future__ import annotations

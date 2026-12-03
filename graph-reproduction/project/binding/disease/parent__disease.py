@@ -12,14 +12,14 @@ from ekatlas import (
 )
 
 from project.graph.disease.parent__disease import DiseaseDiseaseEdge
-from project.relation.derived.ot_disease_parent_edges.relation import (
-    OpenTargetsDiseaseParentEdges,
+from project.relation.derived.ot_disease_disease_parent_edges.relation import (
+    OpenTargetsDiseaseDiseaseParentEdges,
 )
 
 
 disease_disease_binding = edge_binding(
     target=DiseaseDiseaseEdge,
-    rows=OpenTargetsDiseaseParentEdges.row_source(),
+    rows=OpenTargetsDiseaseDiseaseParentEdges.row_source(),
     bind=lambda row: EdgeValues(
         build_key=row.parent_id.append("::DIS-DIS::").append(
             row.disease_id.alter_rows().drop_null()
@@ -38,11 +38,12 @@ disease_disease_binding = edge_binding(
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The ot_disease_parent_edges relation fulfils the DIS-DIS use as "
-                "the classification a consumer follows from a disease to its "
-                "parent: each ot_disease_parent_edges row supplies one "
-                "disease-to-disease edge keyed by the parent and child identifiers, "
-                "covering every parent the platform states.",
+                "The ot_disease_disease_parent_edges relation fulfils the DIS-DIS "
+                "use as the classification a consumer follows from a disease to "
+                "its parent: each ot_disease_disease_parent_edges row supplies one "
+                "disease-to-disease edge keyed by the parent and child "
+                "identifiers, covering every parent the platform states for a "
+                "disease concept.",
                 limitations=(
                     Limitation(
                         "The edge is a classification within the disease ontology, "

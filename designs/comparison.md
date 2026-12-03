@@ -58,6 +58,25 @@ phenotype from 9/19 to 12/19 and the graph from 441 to 444. All 1,858 HP ids and
 483 GO ids already existed under the HPO and GO keys, so the legs add properties
 and no records.
 
+A second source-alignment pass corrected three legs the first pass left reading a
+different file than the pipeline, without changing the coverage count: the
+exposure-disease outcome now resolves through the **disease ontology's** stated
+MeSH cross-references (not the Open Targets register's), so `exposure_disease`
+carries `sources = [ctd, mondo]` and the disease record has a disease-ontology
+label/definition/xrefs leg; the platform's **HP associations** (793,279 rows)
+moved from `disease_gene` under `HP_` disease keys to `phenotype_gene`, lifting
+that family from 13,778 to 805,736 rows with `sources = [open_targets]` alongside
+`[disgenet]`; and the platform's **HP→HP parents** joined the HPO hierarchy on
+`phenotype_phenotype` (`sources = [hp, open_targets]` on the shared pairs), while
+`disease_disease` dropped its `HP`/`GO` child rows and the DisGeNET disease
+crosswalk dropped the same namespaces (a curated disease whose UMLS reference
+meets a phenotype, process or anatomy concept now keeps its native identifier).
+The disease space grew from 44,134 to 44,753 records — the disease classes the
+exposure resolution reaches that the register does not list, and the curated
+diseases that no longer merge onto a phenotype key — and the graph's edges fell
+from 21,471,448 to 21,433,395, almost entirely the `disease_gene` phenotype
+associations moving to `phenotype_gene`. Coverage stayed at 456/459 (99%).
+
 ## 3. The gap, classified (each with its reason, not hidden)
 
 | class | examples | reason |
@@ -99,7 +118,7 @@ comparison turns up real semantic issues and assumptions:
   DisGeNET's and Open Targets' scores in one flat `properties` blob under the same
   edge, inviting comparison. Here they are **separate named properties**
   (`disgenet_score` vs `evidence_score`), so their incomparability is explicit.
-- **The "canonical relation" is arbitrary and now judgeable.** 39,493 pairs are
+- **The "canonical relation" is arbitrary and now judgeable.** 33,168 pairs are
   multi-source; the representative is chosen by a priority table with **no stated
   justification**; genuine conflicts are flagged, not adjudicated. The reproduction
   makes the rule a claim with a limitation.
@@ -132,7 +151,21 @@ comparison turns up real semantic issues and assumptions:
   branch is a declared `DerivedRelation` (`ot_disease_phenotype_branch`,
   `ot_disease_process_branch`) the phenotype and biological-process bindings read,
   so the three property keys the reproduction had recorded as source-absent turned
-  out to be stated by the register all along.
+  out to be stated by the register all along. The same partition applies to the
+  platform's **associations** and **parents**: `ot_disease_gene_associations` /
+  `ot_phenotype_gene_associations` and `ot_disease_disease_parent_edges` /
+  `ot_phenotype_parent_edges` split them by namespace, so the platform's `HP`
+  associations become phenotype-gene edges and its `HP→HP` parents join the HPO
+  hierarchy instead of trailing an `HP_` disease key through `disease_gene` and
+  `disease_disease`.
+- **A crosswalk source is a decision, and the first one was wrong.** The
+  exposure-disease outcome was resolved through the Open Targets register's MeSH
+  cross-references; the pipeline resolves it through the **disease ontology's**.
+  The two mappings differ by thousands of MeSH ids, so the reproduction declares
+  the ontology's crosswalk (`disease_mesh_identity`) and adds the ontology's
+  record leg (`disease_mondo_terms`), with the `mondo` source tag. The lesson is
+  the same as the exposure-family one: which file states an equivalence is a
+  premise, not an implementation detail.
 - **"Licence-absent" was a wrong reason.** The disease and phenotype concept and
   SNOMED keys had been recorded as absent because they live in UMLS and SNOMED.
   Following the source showed they are stated by DrugCentral's `omop_relationship`
@@ -161,6 +194,12 @@ and GO branches lifted the phenotype payload from 9/19 to 12/19, and reading
 DrugCentral's concept leg lifted disease to 18/18 and phenotype to 18/19.
 What remains is the drug and phenotype `type` the JSON Lines transport reserves
 (both carried in Parquet) and one DrugCentral class-level description.
+A second source-alignment pass put three more families on the file the pipeline
+reads — the disease-ontology crosswalk for `exposure_disease`, the platform's HP
+associations for `phenotype_gene`, the platform's HP→HP parents for
+`phenotype_phenotype` — without moving the coverage count: the two files state
+different equivalences and different rows, and the graph now says which one each
+family reads.
 It is *not* a byte-equivalent drop-in; what it *is*: the same canonicalization
 OptimusKG applies, in both identity and relation space, carrying the reachable
 payload — and, unlike OptimusKG, every equivalence, every parsed bucket and every

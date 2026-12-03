@@ -1,0 +1,23 @@
+{
+ "based_proposals": [
+  "4caa7a29",
+  "634354d5"
+ ],
+ "code": "B-15",
+ "created_time": "2026-12-03T17:34:50.543965Z",
+ "description": {
+  "message": "disgenet_canonical now reads disease_identity through the HP/GO/UBERON namespace filter, matching the pipeline's disease-only UMLS map, so no curated disease association takes a phenotype key; the CTD disease binding carries sources ['ctd','mondo'] because its key is the ontology class the MeSH crosswalk denotes. Rebuilt and verified: 279,654 nodes, 21,433,395 edges; pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS; property_coverage 456/459; exposure_disease sources ['ctd','mondo'], phenotype_gene and phenotype_phenotype include open_targets."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "0a741074",
+ "references": [],
+ "subject": "Drop the phenotype/process namespaces from the DisGeNET disease crosswalk and tag the ontology on the exposure disease leg",
+ "title": "disgenet_canonical now reads disease_identity through the HP/GO/UBERON namespace filter, matching the pipeline's disease-only UMLS map, so no curated disease association takes a phenotype key; the CTD disease binding carries sources ['ctd','mondo'] because its key is the ontology class the MeSH crosswalk denotes. Rebuilt and verified: 279,654 nodes, 21,433,395 edges; pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS; property_coverage 456/459; exposure_disease sources ['ctd','mondo'], phenotype_gene and phenotype_phenotype include open_targets."
+}

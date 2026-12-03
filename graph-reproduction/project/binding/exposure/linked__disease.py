@@ -56,8 +56,8 @@ exposure_disease_binding = edge_binding(
             enrollment_end_years=row.enrollment_end_years,
             study_factors=row.study_factors,
             relation=value_expression("LINKED_TO"),
-            sources=value_expression(["ctd"]),
-            relation_assertions=value_expression(["ctd"]),
+            sources=value_expression(["ctd", "mondo"]),
+            relation_assertions=value_expression(["ctd", "mondo"]),
             relation_conflict=value_expression(False),
             undirected=value_expression(False),
         ),
@@ -69,9 +69,10 @@ exposure_disease_binding = edge_binding(
                 "The ctd_age_buckets relation fulfils the EXP-DIS use as the "
                 "cross-domain link a consumer follows from an exposure to a "
                 "disease: each ctd_age_buckets row supplies one exposure-to-disease "
-                "edge keyed by the MeSH stressor and canonical disease identifiers, "
-                "covering every event the file links to a crosswalked disease and "
-                "stating the age bucket its qualifier names.",
+                "edge keyed by the MeSH stressor and the disease class the "
+                "ontology's MeSH cross-reference denotes, covering every event the "
+                "file links to a crosswalked disease and stating the age bucket its "
+                "qualifier names.",
                 limitations=(
                     Limitation(
                         "An event links a stressor category to a disease outcome in "

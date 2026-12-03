@@ -7,7 +7,16 @@ from project.relation.source.drugcentral_omop_relationships import (
     DrugcentralOmopRelationships,
 )
 
-relationships = DrugcentralOmopRelationships.row_source()
+relationships = DrugcentralOmopRelationships.row_source().where(
+    lambda row: row.relationship_name.alter_rows().drop_null().equals("indication")
+    .or_(
+        row.relationship_name.alter_rows().drop_null()
+        .equals("contraindication")
+    )
+    .or_(
+        row.relationship_name.alter_rows().drop_null().equals("off-label use")
+    )
+)
 diseases = DiseaseIdentity.row_source()
 
 rows = relationships.join(

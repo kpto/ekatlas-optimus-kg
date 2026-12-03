@@ -1,4 +1,4 @@
-"""One row per disease whose cross-references state a MeSH identifier."""
+"""One row per disease class whose cross-references state a MeSH identifier."""
 
 from ekatlas import (
     Claim,
@@ -23,7 +23,7 @@ xrefs = DiseaseMeshCrossReferences.row_source()
 rows = xrefs.where(
     lambda row: row.xref.before_separator(":").equals("MESH").or_(
         row.xref.before_separator(":").equals("MeSH")
-    )
+    ).and_(row.deprecated.default_to(False).not_())
 )
 
 
@@ -32,26 +32,28 @@ class DiseaseMeshIdentity(DerivedRelation(rows)):
         name="disease_mesh_identity",
         contract=Contract(
             definition=Definition(
-                grain="one row per disease and its MeSH cross-reference",
+                grain="one row per disease class and its MeSH cross-reference",
                 identity=("mesh_id", "disease_id"),
             ),
             meaning=Meaning(
                 purpose=Purpose(
                     "Read the disease equivalences that join a MeSH-keyed source to "
-                    "an Open Targets-keyed one, for a consumer that must connect an "
-                    "exposure outcome to the disease record.",
+                    "the disease class it denotes, for a consumer that must connect "
+                    "an exposure outcome to the disease record.",
                     limitations=(
                         Limitation(
-                            "It is only as complete and as correct as the release's "
-                            "cross-references; a disease the release does not "
-                            "cross-reference keeps its native identifier."
+                            "It is only as complete and as correct as the "
+                            "ontology's stated cross-references; a disease the "
+                            "ontology does not cross-reference keeps its native "
+                            "identifier."
                         ),
                     ),
                 ),
                 claims=(
                     Claim(
-                        "A MeSH cross-reference the release states for a disease is "
-                        "an identity statement: that descriptor denotes that disease."
+                        "A MeSH cross-reference the ontology states for a disease "
+                        "class is an identity statement: that descriptor denotes "
+                        "that class."
                     ),
                 ),
             ),
@@ -65,6 +67,6 @@ class DiseaseMeshIdentity(DerivedRelation(rows)):
     )
     disease_id = computed_field(
         rows.shape.disease_id,
-        definition=FieldDefinition("The Open Targets disease identifier."),
+        definition=FieldDefinition("The disease class identifier."),
         meaning=Omitted,
     )

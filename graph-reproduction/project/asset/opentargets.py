@@ -19,7 +19,7 @@ class OpenTargets(Asset):
 
     options = AssetOptions(
         name="open_targets",
-        version="24.09",
+        version="25.06",
         profile=AssetProfile(
             subject="target-disease evidence",
             coverage="targets, diseases and their aggregate associations",

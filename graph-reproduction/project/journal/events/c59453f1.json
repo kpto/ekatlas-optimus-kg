@@ -1,0 +1,19 @@
+{
+ "code": "F-38",
+ "created_time": "2026-12-03T17:13:31.607033Z",
+ "event_type": "finding.created",
+ "evidence": "sources/mondo/mondo.json present but unused; no MONDO asset declared. OptimusKG nodes/disease.py:39-51 joins mondo_terms on id for name/definition/xrefs, :96-100 sets Source.MONDO.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "c59453f1",
+ "metric": null,
+ "observation": "The disease node carried only the Open Targets, DisGeNET, CTD and DrugCentral legs; there was no use of sources/mondo/mondo.json. The pipeline joins the disease ontology for name, definition and xrefs and tags the node MONDO (nodes/disease.py:39-51, :96-100).",
+ "references": [],
+ "subject": "F-38",
+ "title": "The disease record had no disease-ontology leg"
+}

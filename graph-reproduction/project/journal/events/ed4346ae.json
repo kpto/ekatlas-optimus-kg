@@ -1,0 +1,25 @@
+{
+ "based_proposals": [
+  "634354d5",
+  "14f25879",
+  "75e203f6",
+  "e649f877"
+ ],
+ "code": "B-14",
+ "created_time": "2026-12-03T17:17:59.132200Z",
+ "description": {
+  "message": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "ed4346ae",
+ "references": [],
+ "subject": "Align three source legs, drop PrimeKG GO leftovers, scope DrugCentral attributes",
+ "title": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459."
+}

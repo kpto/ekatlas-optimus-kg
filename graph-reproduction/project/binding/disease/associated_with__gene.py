@@ -14,12 +14,14 @@ from ekatlas import (
 from ekatlas.kernel import NullableType, STR
 
 from project.graph.disease.gene_association__gene import DiseaseGeneEdge
-from project.relation.source.ot_associations import OpenTargetsAssociations
+from project.relation.derived.ot_disease_gene_associations.relation import (
+    OpenTargetsDiseaseGeneAssociations,
+)
 
 
 opentargets_disease_gene_binding = edge_binding(
     target=DiseaseGeneEdge,
-    rows=OpenTargetsAssociations.row_source(),
+    rows=OpenTargetsDiseaseGeneAssociations.row_source(),
     bind=lambda row: EdgeValues(
         build_key=row.disease_id.alter_rows().drop_null().append("::DIS-GEN::").append(
             row.target_id.alter_rows().drop_null()
@@ -48,11 +50,12 @@ opentargets_disease_gene_binding = edge_binding(
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The ot_associations relation fulfils the DIS-GEN use as a second, "
-                "independent cross-domain link from a disease to a gene: each "
-                "ot_associations row supplies one disease-to-gene edge keyed by the "
-                "disease and Ensembl target identifiers, covering every aggregate "
-                "association the platform states.",
+                "The ot_disease_gene_associations relation fulfils the DIS-GEN use "
+                "as a second, independent cross-domain link from a disease to a "
+                "gene: each ot_disease_gene_associations row supplies one "
+                "disease-to-gene edge keyed by the disease and Ensembl target "
+                "identifiers, covering every aggregate association whose disease is "
+                "a disease concept.",
                 limitations=(
                     Limitation(
                         "The Open Targets score is not written to the edge; its "

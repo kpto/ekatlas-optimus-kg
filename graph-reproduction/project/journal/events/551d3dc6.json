@@ -1,0 +1,19 @@
+{
+ "code": "F-42",
+ "created_time": "2026-12-03T17:13:41.939120Z",
+ "event_type": "finding.created",
+ "evidence": "landing/drugcentral/psql_dump.yaml SELECT ... WHERE relationship_name IN ('indication','contraindication','off-label use'). journal event a5d88352: distinct relationship_name indication 5333, contraindication 13524, off-label 1143, reduce 1.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "551d3dc6",
+ "metric": null,
+ "observation": "The disease/phenotype concept attributes aggregated all omop_relationship rows. The pipeline's landing query scopes the whole table to relationship_name IN ('indication','contraindication','off-label use') (conf/base/catalog/landing/drugcentral/psql_dump.yaml). The pinned archive spells the third value 'off-label' (1,143 rows) and also states 'reduce' (1 row), so the scoped set the pipeline admits is the indication and contraindication rows.",
+ "references": [],
+ "subject": "F-42",
+ "title": "DrugCentral concept attributes aggregated every relationship"
+}

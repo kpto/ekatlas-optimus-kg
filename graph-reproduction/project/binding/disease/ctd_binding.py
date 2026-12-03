@@ -39,7 +39,7 @@ ctd_disease_binding = node_binding(
             snomed_concept_ids=value_expression(None, logical_type=NullableType(ArrayType(STR))),
             snomed_full_names=value_expression(None, logical_type=NullableType(ArrayType(STR))),
             cui_semantic_type=value_expression(None, logical_type=NullableType(STR)),
-            sources=value_expression(["ctd"]),
+            sources=value_expression(["ctd", "mondo"]),
 name=row.disease_name),
     ),
     name="ctd_disease",
@@ -48,8 +48,9 @@ name=row.disease_name),
             purpose=Purpose(
                 "The ctd_canonical relation fulfils the disease record use as the "
                 "clinical outcome a consumer traverses to: each ctd_canonical row "
-                "supplies one disease node keyed by the canonical identifier the "
-                "MeSH crosswalk resolves its outcome to, covering every outcome the "
+                "supplies one disease node keyed by the disease class the ontology's "
+                "MeSH crosswalk resolves its outcome to, carrying the ontology's "
+                "source alongside the exposure source, covering every outcome the "
                 "file links, and a row whose outcome the crosswalk does not resolve "
                 "supplies no node.",
                 limitations=(

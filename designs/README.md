@@ -85,11 +85,11 @@ $ uv run --directory graph-triage python ../designs/verify_evidence.py .
 # Design C — the reproduction (canonical identity + relation space)
 $ (cd graph-reproduction && uv run pytest -q && uv run pyright)   # 10 passed; 0 errors
 $ (cd graph-reproduction && uv run ekatlas check --project project)
-Project: optimus_kg — Nodes (10), Edges (27), Source relations (25), Derived relations (44), Bindings (64)
-$ (cd graph-reproduction && uv run ekatlas run --project project)  # 279,036 nodes, 21,471,448 edges, 0 failures
+Project: optimus_kg — Nodes (10), Edges (27), Source relations (26), Derived relations (56), Bindings (68)
+$ (cd graph-reproduction && uv run ekatlas run --project project)  # 279,654 nodes, 21,433,395 edges, 0 failures
 $ uv run --directory graph-reproduction python ../designs/verify_evidence.py .
   families declared: 27 | total unresolved endpoints: 0 | rows beyond one-per-pair: 0   RESULT: PASS
-  # identity: 39,493 (disease,gene) pairs asserted by BOTH disgenet and open_targets under one key
+  # identity: 33,168 (disease,gene) pairs asserted by BOTH disgenet and open_targets under one key
   # relation: disease_gene rows == distinct pairs; merged edges carry union sources + relation_assertions; conflict flag demonstrated
   # range: 456/459 property keys (99%); the five exposure families read the CTD exposure events and carry 33/33 — see comparison.md
 ```

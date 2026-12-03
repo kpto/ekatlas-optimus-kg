@@ -1,0 +1,19 @@
+{
+ "code": "F-44",
+ "created_time": "2026-12-03T17:20:33.679603Z",
+ "event_type": "finding.created",
+ "evidence": "Built graph_edge_disease_gene.parquet had 9,479 source keys with the HP_ prefix, all sources=['disgenet']. OptimusKG disease_gene.py:19-35 builds diesase_id_umls_map from disease.select(...).filter(~starts_with GO_/HP_/UBERON_) before the inner join.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "0f2c3e10",
+ "metric": null,
+ "observation": "disgenet_canonical joined DisGeNET diseases to the full Open Targets UMLS crosswalk, including the register's HP_/GO_/UBERON_ concepts, so 9,479 curated disease associations resolved onto a phenotype key and appeared as disease_gene edges. The pipeline's DisGeNET leg builds a disease-only map (disease_gene.py:19-35 filters ~starts_with GO_/HP_/UBERON_ before the join), so those associations never take a phenotype key.",
+ "references": [],
+ "subject": "F-44",
+ "title": "The DisGeNET disease crosswalk kept the phenotype/process namespaces"
+}

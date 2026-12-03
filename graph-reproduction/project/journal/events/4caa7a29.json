@@ -1,0 +1,19 @@
+{
+ "based_revision": "ed4346ae",
+ "change": null,
+ "code": "P-38",
+ "created_time": "2026-12-03T17:20:34.026064Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "4caa7a29",
+ "rationale": "Filter the disease_identity row source read by disgenet_canonical to exclude the HP/GO/UBERON namespaces, matching the pipeline's disease-only UMLS map. A curated disease whose UMLS reference meets one of those concepts keeps its native identifier instead of becoming a disease_gene edge under a phenotype key.",
+ "references": [],
+ "subject": "relation:derived:disgenet_canonical",
+ "title": "Exclude the phenotype/process/anatomy namespaces from the DisGeNET disease crosswalk"
+}

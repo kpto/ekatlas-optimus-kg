@@ -1,0 +1,19 @@
+{
+ "code": "F-40",
+ "created_time": "2026-12-03T17:13:41.242945Z",
+ "event_type": "finding.created",
+ "evidence": "OptimusKG phenotype_phenotype.py:34-52 reads opentargets.disease parents filtered id and parents starts_with('HP_'); disease_disease.py:11-21 filters ~contains('HP'), ~starts_with('GO_').",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "bf26a7a3",
+ "metric": null,
+ "observation": "The phenotype-phenotype edge read hp_relations only. The pipeline concatenates the HPO is_a relations with the platform's HP->HP parent links (phenotype_phenotype.py:34-52), and drops the HP/GO child rows from disease_disease (disease_disease.py:11-21). The reproduction's disease_disease read the platform parents whole, so the platform's HP->HP parents appeared there under HP_ disease keys.",
+ "references": [],
+ "subject": "F-40",
+ "title": "phenotype_phenotype read only the HPO hierarchy"
+}

@@ -107,23 +107,23 @@ an external artifact. The gap and what it exposes are in `comparison.md`.
 ## Status — built and verified (identity **and** relation space)
 
 - **gates:** `pytest` 10 passed; `pyright` 0 errors; `ekatlas check` → Nodes (10),
-  Edges (27), Source relations (25), **Derived relations (44)**, Bindings (64), no
+  Edges (27), Source relations (26), **Derived relations (56)**, Bindings (68), no
   review notes.
-- **build:** `ekatlas run` → **279,036 nodes, 21,471,448 edges**, 0 failures.
+- **build:** `ekatlas run` → **279,654 nodes, 21,433,395 edges**, 0 failures.
 - **argument check:** `designs/verify_evidence.py graph-reproduction` →
   **RESULT: PASS** — 27 families, **0 unresolved endpoints**, all node types
   `records == distinct`, and **0 rows beyond one-per-pair** (every family
   `rows == distinct (from,to) pairs`).
-- **identity canonicalization:** **39,493** (disease, gene) pairs are asserted by
+- **identity canonicalization:** **33,168** (disease, gene) pairs are asserted by
   **both** DisGeNET and Open Targets under one shared key (e.g.
-  `EFO_0000681::DIS-GEN::ENSG00000198910`). As the spaces merged, gene records fell
-  **122,695 → 83,454** and disease records **50,636 → 44,134**.
+  `MONDO_0001056::DIS-GEN::ENSG00000066468`). As the spaces merged, gene records fell
+  **122,695 → 83,454** and disease records **50,636 → 44,753**.
 - **relation canonicalization (the invariant):** a declared step
   (`project/modules/relation_collapse.py`, visible in `ekatlas workflow`) groups
   each family by `(from,to)`, keeps the representative relation by the recovered
   priority table (**30 entries**), unions the `sources`, retains every
   `relation_assertions` statement, and sets `relation_conflict` for the **7**
-  mutually-exclusive groups. `disease_gene` went **10,654,231 → 10,614,738** rows
+  mutually-exclusive groups. `disease_gene` went **10,654,231 → 9,786,964** rows
   (== pairs); a merged edge reads
   `sources=['disgenet','open_targets']`, `relation_assertions=['disgenet|ASSOCIATED_WITH','open_targets|ASSOCIATED_WITH']`;
   and `relation_conflict` is demonstrated (`relation='AGONIST'`, assertions

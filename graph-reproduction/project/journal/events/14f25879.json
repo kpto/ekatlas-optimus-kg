@@ -1,0 +1,19 @@
+{
+ "based_revision": "7b166af1",
+ "change": null,
+ "code": "P-35",
+ "created_time": "2026-12-03T17:13:55.651431Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "14f25879",
+ "rationale": "Declare two partitions of the platform's aggregate associations and two partitions of its parent links by identifier namespace. disease_gene reads the association partition outside the HP/GO/UBERON namespaces; phenotype_gene adds the HP partition (colon restored). disease_disease reads the parent partition whose child is not HP/GO and whose parent is not GO; phenotype_phenotype adds the HP->HP parent partition. This matches how the pipeline routes the same table by prefix.",
+ "references": [],
+ "subject": "relation:derived:ot_disease_gene_associations + relation:derived:ot_phenotype_gene_associations + relation:derived:ot_disease_disease_parent_edges + relation:derived:ot_phenotype_parent_edges + bindings",
+ "title": "Partition the platform's phenotype associations and parents"
+}

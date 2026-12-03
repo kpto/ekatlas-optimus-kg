@@ -19,8 +19,9 @@ applies are declared and judgeable.
 - Every node is a controlled identifier from a Biolink-namespaced vocabulary, or
   it is absent from the graph.
 - Entities are keyed in one identity space: a gene by its Ensembl identifier
-  where a declared crosswalk places it there, a disease by its Open Targets
-  disease identifier where one does.
+  where a declared crosswalk places it there, a disease by the Open Targets
+  disease identifier where its UMLS reference resolves one and by the disease
+  ontology class where its MeSH reference does.
 - Every edge is one per ordered endpoint pair and label: where several sources
   assert the same pair the edge carries the lowest-priority representative
   relation, the union of the contributing sources, every retained
@@ -79,9 +80,27 @@ cross-reference is an identity statement: that identifier denotes that disease.
 **Limitation:** it is only as complete and as correct as the release's
 cross-references. Measured: 16,214 rows covering 15,561 of 38,959 Open Targets
 diseases and 15,406 distinct UMLS ids; 791 UMLS ids map to more than one Open
-Targets disease id. A second declared crosswalk, `disease_mesh_identity`, does the
-same for the MeSH references (7,731 rows over 6,428 diseases) so a CTD outcome
-can join the canonical disease space.
+Targets disease id. A second declared crosswalk, `disease_mesh_identity`, reads
+the **disease ontology's** stated MeSH cross-references
+(`disease_ontology_terms` → its exploded `xrefs`) instead, yielding
+`(mesh_id, disease_id)`; the ontology's namespace is the disease identity here,
+not the platform register. Measured: 8,251 rows over 8,126 non-deprecated
+disease classes. The two are not interchangeable — the platform reaches 6,132
+MeSH ids the ontology does not, and the ontology reaches 2,449 the platform does
+not — so the crosswalk a MeSH-keyed source reads is a stated premise.
+
+### The disease-ontology leg — `disease_ontology_terms` and `disease_mondo_terms`
+
+The disease ontology's release also states, for each class it itself defines, a
+label, a definition and cross-references. `disease_ontology_terms` publishes
+those classes (the namespace filter that separates them from classes imported
+from other ontologies), and `disease_mondo_terms` reads the label, definition
+and cross-references for each class the exposure resolution reaches, so the
+disease record carries the ontology's own vocabulary where the platform register
+does not list the class. **Claim:** a class in the ontology's own namespace is a
+disease class and its stated definition describes it. **Limitation:** the leg is
+scoped to the classes the exposure outcome reaches; a class the register lists
+carries the register's vocabulary.
 
 ### Phenotype identity — `phenotype_identity`
 
@@ -108,8 +127,14 @@ joins or translates and no binding hides a match:
 - **`disgenet_phenotype_canonical`** resolves each gene-phenotype row's phenotype
   through the HPO crosswalk; the DisGeNET phenotype node and the PHE-GEN edge read
   it, so a source phenotype merges with the HPO term it denotes.
-- **`ctd_canonical`** resolves each CTD exposure event's outcome through the MeSH
-  crosswalk; the CTD disease node and the EXP-DIS edge read it.
+- **`ctd_canonical`** resolves each CTD exposure event's outcome through the
+  disease ontology's MeSH crosswalk; the CTD disease node and the EXP-DIS edge
+  read it. Because the outcome is placed in the ontology's identifier space, the
+  disease it denotes is the ontology class, not the platform register's row.
+- **`disease_mondo_terms`** reads the ontology's label, definition and
+  cross-references for each class the exposure resolution reaches; the disease
+  record reads it, so a disease the platform register does not list still carries
+  the ontology's own description.
 - **`ctd_age_buckets`** reads each canonical exposure event's stated age as the
   one bucket its qualifier and value shape name: a mean, average or geometric
   mean; a median; a bounded range; an open comparison bound; or a bare
@@ -130,9 +155,13 @@ joins or translates and no binding hides a match:
   phenotype crosswalk and collapse the archive's per-relationship vocabulary to
   one row per canonical node: the UMLS concept numbers and names and the SNOMED
   identifiers and names as sorted distinct lists, and the UMLS concept identifier
-  and semantic type as the smallest stated value. The disease and phenotype node
-  bindings read them, so those records carry the concept vocabulary the archive
-  states for the disease or phenotype.
+  and semantic type as the smallest stated value. The aggregation is scoped to
+  the archive's `indication`, `contraindication` and `off-label use` clinical
+  relationships — the scope the pipeline ingests — so a `reduce` relationship
+  supplies no attribute; the pinned archive spells the third value `off-label`,
+  so the scoped set is the indication and contraindication rows. The disease and
+  phenotype node bindings read them, so those records carry the concept
+  vocabulary the archive states for the disease or phenotype.
 - **`ctd_exposure_gene`** reads each exposure event whose measured marker symbol
   equals an Open Targets approved symbol, with the gene keyed by its Ensembl
   identifier; **`ctd_go_terms`** reads each exposure event whose stated phenotype
@@ -142,9 +171,24 @@ joins or translates and no binding hides a match:
   itself a stressor the file names. The exposure-gene, exposure-GO and
   exposure-exposure edges read them, so the five exposure families read the
   exposure-event source rather than a gene-interaction source.
+- **`ot_disease_gene_associations`** and **`ot_phenotype_gene_associations`**
+  partition the platform's aggregate disease-target associations by the disease
+  identifier's namespace: the first reads the associations outside the phenotype,
+  process and anatomy namespaces, the second the associations the platform states
+  under an HPO identifier with the canonical colon restored. The DIS-GEN and
+  PHE-GEN bindings read them, so the platform's phenotype associations are
+  phenotype-gene edges rather than disease-gene edges under a phenotype key.
+- **`ot_disease_disease_parent_edges`** and **`ot_phenotype_parent_edges`**
+  partition the platform's stated parents the same way: the first reads the
+  parent of a disease concept (dropping a phenotype child and a process child or
+  parent), the second the parent where both the child and the parent are HPO
+  identifiers. The DIS-DIS and PHE-PHE bindings read them, so the platform's
+  HP→HP parents meet the HPO hierarchy on the phenotype record.
 - **`prime_kg_protein_pairs`** resolves the PrimeKG protein-interaction endpoints
   through the gene crosswalk; the two PrimeKG gene node bindings and the GEN-GEN
-  edge read it.
+  edge read it. No PrimeKG node or edge is read for any other family: the
+  exposure families read CTD, and PrimeKG supplies no disease, phenotype or GO
+  record here.
 - **`ot_disease_phenotype_branch`** and **`ot_disease_process_branch`** read the
   Open Targets disease register's HP and GO branches, restoring the canonical
   colon, so the phenotype and biological-process records carry the platform's
@@ -189,7 +233,9 @@ stated limitation, not a hidden deduplication.
   the gene register does not state supplies no exposure-gene edge rather than a
   fabricated identifier.
 - A CTD outcome the MeSH crosswalk does not cover supplies no canonical node
-  (7,954 of the 8,141 disease-bearing CTD rows resolve).
+  (4,682 of the 8,137 disease-bearing CTD rows resolve through the disease
+  ontology's stated MeSH cross-references; 313 of the file's 496 distinct
+  disease identifiers).
 - A DisGeNET phenotype the HPO crosswalk does not cover keeps its UMLS
   identifier; of the file's phenotype rows, the ones whose UMLS id an HPO term
   states resolve to that HPO term, and the rest stay UMLS-keyed.
@@ -281,9 +327,9 @@ The purpose names who reads the graph, and each reader gets one output:
 - a researcher or agent who diffs connections reads the **JSON Lines file**
   (`graph.jsonl`);
 - a columnar consumer — an analytics query or a notebook that scans node and edge
-  tables — reads two flat **Parquet** tables (`graph_nodes.parquet`,
-  `graph_edges.parquet`), written by a project-local planner/executor over the
-  same records;
+  tables — reads one flat Parquet table per record kind (`graph_node_<label>.parquet`,
+  `graph_edge_<family>.parquet`), written by a project-local planner/executor over
+  the same records;
 - a consumer that walks a path reads the **largest connected component**
   (`lcc_nodes.parquet`, `lcc_edges.parquet`), written by a project-local pass that
   treats every edge as undirected and keeps the component with the most nodes.
@@ -295,7 +341,7 @@ The purpose names who reads the graph, and each reader gets one output:
 Every declared node type produces one record per build key, every edge family is
 one row per ordered endpoint pair, and every edge endpoint resolves to a node of
 its declared type. The build writes the canonical space to `graph.jsonl`
-(279,036 nodes, 21,471,448 edges), carrying 456 of 459 OptimusKG property keys
+(279,654 nodes, 21,433,395 edges), carrying 456 of 459 OptimusKG property keys
 (99%, up from 74/459): `property_coverage.py` reports it per label, the five
 exposure families read from the CTD exposure events each carry the full 33/33,
 the phenotype record carries the Open Targets HP branch's `code` and obsolete
@@ -312,7 +358,7 @@ label.
 $ uv run pytest -q                          # 10 passed
 $ uv run pyright                            # 0 errors, 0 warnings
 $ uv run ekatlas check --project project    # Nodes (10), Edges (27), no review notes
-$ uv run ekatlas run --project project      # 279,036 nodes, 21,471,448 edges
+$ uv run ekatlas run --project project      # 279,654 nodes, 21,433,395 edges
 $ uv run --directory graph-reproduction python ../designs/verify_evidence.py .
 RESULT: PASS (0 unresolved endpoints; 10/10 node types records == distinct;
              0 rows beyond one-per-pair on all 27 families)
@@ -321,25 +367,29 @@ RESULT: PASS (0 unresolved endpoints; 10/10 node types records == distinct;
 The identity canonicalization is visible in the artifact: the gene space collapses
 to Ensembl (gene records fell from 122,695 to 83,454 when the NCBI- and
 Entrez-keyed rows merged onto the Ensembl nodes their symbols denote), the disease
-space to the Open Targets disease id (50,636 → 44,134), and the phenotype space to
-HPO (40,698 → 40,271 when UMLS-keyed source phenotypes merged onto the HPO terms
-their xrefs state). The relation-space invariant is visible too: `disease_gene`
-has **10,614,738 rows for 10,614,738 distinct pairs** (down from 10,654,231 rows
-for 10,614,738 pairs), and the 39,493 pairs both sources assert each collapse to
-one edge, for example `HP_0001250::DIS-GEN::ENSG00000136531` with
+space to the disease identifier the MeSH crosswalk denotes (50,636 → 44,753), and
+the phenotype space to HPO (40,698 → 40,271 when UMLS-keyed source phenotypes
+merged onto the HPO terms their xrefs state). The relation-space invariant is
+visible too: `disease_gene` has **9,786,964 rows for 9,786,964 distinct pairs**,
+and the 33,168 pairs both sources assert each collapse to one edge, for example
+`MONDO_0001056::DIS-GEN::ENSG00000066468` with
 `relation = ASSOCIATED_WITH`, `sources = [disgenet, open_targets]` and
 `relation_assertions = [disgenet|ASSOCIATED_WITH, open_targets|ASSOCIATED_WITH]`.
-The conflict flag works where a source contradicts itself: two `drug_gene` pairs
-keep `AGONIST` as the representative and set `relation_conflict = true` for the
-`AGONIST`/`ANTAGONIST` group.
+The platform's phenotype associations are read where they belong: `phenotype_gene`
+has **805,736 rows**, of which 791,958 are the platform's HP associations and
+13,778 are the DisGeNET leg. The conflict flag works where a source contradicts
+itself: two `drug_gene` pairs keep `AGONIST` as the representative and set
+`relation_conflict = true` for the `AGONIST`/`ANTAGONIST` group.
 
-Five project-local decoders read the formats the bundled reader cannot (OBO-graph
-JSON, the PrimeKG quoted edge list, the headerless Reactome text, the commented
-CTD CSV and the DrugCentral PostgreSQL dump); two project-local value operations
-normalise a source identifier (`trim_text`) and recover a GO CURIE from an
-unpadded term number (`go_curie`); one project-local relation operation
-aggregates the archive's concept attributes per canonical node; and one
-project-local planner/executor pair applies the relation-space collapse. No
+Six project-local decoders read the formats the bundled reader cannot (OBO-graph
+JSON, the disease-ontology OBO-graph JSON, the PrimeKG quoted edge list, the
+headerless Reactome text, the commented CTD CSV and the DrugCentral PostgreSQL
+dump); project-local value operations normalise a source identifier (`trim_text`),
+flatten a nested reference list (`flatten_items`), classify a stated age
+(`age_bucket`) and resolve a clinical relationship name (`clinical_relationship`);
+one project-local relation operation aggregates the archive's concept attributes
+per canonical node; and project-local planner/executor pairs apply the
+relation-space collapse, write the Parquet tables and the largest component. No
 adapter joins, filters for a domain reason, or translates an identifier.
 
 ### What is not done
@@ -368,15 +418,15 @@ connects.
 
 Two earlier absences are withdrawn. The disease and phenotype concept and SNOMED
 keys are no longer licence-absent: the archive's `omop_relationship` leg states
-them per clinical relationship, so `drugcentral_disease_attributes` and
-`drugcentral_phenotype_attributes` aggregate them per canonical node through the
-declared crosswalks and the disease and phenotype bindings carry them — disease
-18/18 and phenotype 18/19. The reach is the crosswalks': of the archive's 2,612
-distinct stated UMLS concepts (42,307 relationships), 1,402 resolve through either
-crosswalk (1,274 through the disease crosswalk, 744 through the phenotype one), so
-1,428 disease and 753 phenotype records carry the keys, and 1,210 concepts (46%)
-are in neither crosswalk and supply no record — the same unresolved-id shortfall
-the crosswalks already state. And the CTD exposure-event fields are no longer
+them per clinical relationship (scoped to the archive's indication,
+contraindication and off-label-use relationships, the scope the pipeline
+ingests), so `drugcentral_disease_attributes` and `drugcentral_phenotype_attributes`
+aggregate them per canonical node through the declared crosswalks and the disease
+and phenotype bindings carry them — disease 18/18 and phenotype 18/19. The reach
+is the crosswalks': 1,428 disease and 753 phenotype records carry the keys, and a
+concept the declared crosswalks do not place in the canonical space supplies no
+record — the same unresolved-id shortfall the crosswalks already state. And the
+CTD exposure-event fields are no longer
 absent: the five exposure families read the CTD events, so each carries the full
 33 keys. The Open Targets HP branch supplied the phenotype `code` and obsolete
 keys that the HPO release does not state, so the previous "source states no value"

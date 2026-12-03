@@ -1,4 +1,4 @@
-"""Expand each disease's cross-references to one row per reference."""
+"""Expand each disease class's cross-references to one row per reference."""
 
 from ekatlas import (
     Definition,
@@ -8,21 +8,24 @@ from ekatlas import (
     computed_field,
 )
 
-from project.relation.source.ot_diseases import OpenTargetsDiseases
+from project.relation.derived.disease_ontology_terms.relation import (
+    DiseaseOntologyTerms,
+)
 
-diseases = OpenTargetsDiseases.row_source()
+terms = DiseaseOntologyTerms.row_source()
 
 
-class DiseaseMeshCrossReferences(Stage(diseases)):
+class DiseaseMeshCrossReferences(Stage(terms)):
     options = StageOptions(
         name="disease_mesh_cross_references",
         definition=Definition(
-            grain="one row per disease and cross-reference",
+            grain="one row per disease class and cross-reference",
             identity=("disease_id", "xref"),
         ),
     )
 
-    disease_id = computed_field(diseases.shape.id, meaning=Omitted)
+    disease_id = computed_field(terms.shape.id, meaning=Omitted)
     xref = computed_field(
-        diseases.shape.db_xrefs.alter_rows().expand(), meaning=Omitted
+        terms.shape.xrefs.alter_rows().expand(), meaning=Omitted
     )
+    deprecated = computed_field(terms.shape.deprecated, meaning=Omitted)

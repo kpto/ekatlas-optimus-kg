@@ -1,0 +1,19 @@
+{
+ "code": "F-37",
+ "created_time": "2026-12-03T17:13:31.257649Z",
+ "event_type": "finding.created",
+ "evidence": "OptimusKG exposure_disease.py:15 .join(mondo_xrefs, left_on='disease_id', right_on='xref_id', how='inner'); :267 inputs mondo_xrefs. On the pinned releases the platform reaches 6,132 MeSH ids the ontology does not, and the ontology reaches 2,449 the platform does not; mon do.json xrefs are MESH:D..., matching the bare CTD diseaseid after the prefix is split.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "580b1d6d",
+ "metric": null,
+ "observation": "The exposure-disease connection resolved a CTD MeSH outcome through the Open Targets disease register's MeSH cross-references (relation/derived/disease_mesh_identity, from ot_diseases dbXRefs). The pipeline resolves it through the disease ontology's stated MeSH cross-references (exposure_disease.py:15 joins ctd_exposure_events to bronze.ontology.mondo_xrefs, built at bronze/nodes/ontology/mondo.py:129-147). The two mappings are not interchangeable.",
+ "references": [],
+ "subject": "F-37",
+ "title": "exposure_disease crosswalk read the platform, not the disease ontology"
+}

@@ -1,0 +1,19 @@
+{
+ "code": "F-39",
+ "created_time": "2026-12-03T17:13:40.895171Z",
+ "event_type": "finding.created",
+ "evidence": "association parquet diseaseId prefixes: HP 793,279, GO 35,848, UBERON 4. OptimusKG phenotype_gene.py:17-39 filters disease_id.str.contains('HP'); disease_gene.py:40-45 filters ~contains('HP'), ~starts_with('GO_'), ~starts_with('UBERON_').",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "5183cf5a",
+ "metric": null,
+ "observation": "The only phenotype-gene binding read DisGeNET joined to the HPO crosswalk. The platform's aggregate associations whose disease id is HP (793,279 rows) were instead bound into disease_gene under HP_ disease keys. The pipeline merges the platform HP associations with the DisGeNET+HPO leg (phenotype_gene.py:17-39) and drops them from disease_gene (disease_gene.py:40-45).",
+ "references": [],
+ "subject": "F-39",
+ "title": "phenotype_gene omitted the platform's HP associations"
+}

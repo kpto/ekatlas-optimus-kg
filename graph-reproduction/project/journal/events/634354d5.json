@@ -1,0 +1,19 @@
+{
+ "based_revision": "7b166af1",
+ "change": null,
+ "code": "P-34",
+ "created_time": "2026-12-03T17:13:55.305694Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "634354d5",
+ "rationale": "Declare a MONDO asset for sources/mondo/mondo.json and a disease-ontology decoder that preserves the release's own MONDO_ identifier spelling. Derive the MeSH->disease crosswalk (disease_mesh_identity) from the ontology's stated cross-references instead of the platform register, and read the disease record's label, definition and xrefs from disease_mondo_terms for the classes the exposure resolution reaches, tagged mondo. The EXP-DIS edge then reads ctd + mondo, and the CTD disease node keeps the ontology's vocabulary where the register lists no such class.",
+ "references": [],
+ "subject": "asset:mondo + relation:derived:disease_mesh_identity + relation:derived:disease_ontology_terms + relation:derived:disease_mondo_terms + bindings",
+ "title": "Resolve exposure outcomes through the disease ontology and add its record leg"
+}

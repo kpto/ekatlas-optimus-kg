@@ -1,0 +1,19 @@
+{
+ "based_revision": "7b166af1",
+ "change": null,
+ "code": "P-37",
+ "created_time": "2026-12-03T17:13:56.389799Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e649f877",
+ "rationale": "Filter the archive's clinical relationships to the landing scope (indication, contraindication, off-label use) before aggregating the six disease/phenotype concept keys, so the aggregation reads the same row set the pipeline ingests; the pinned archive spells the third value 'off-label', so the scoped set is the indication and contraindication rows. Correct the Open Targets asset label from 24.09 to the pinned 25.06.",
+ "references": [],
+ "subject": "relation:derived:drugcentral_disease_attributes + relation:derived:drugcentral_phenotype_attributes + asset:open_targets",
+ "title": "Scope the DrugCentral concept attributes and correct the release label"
+}
