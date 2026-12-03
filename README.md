@@ -15,10 +15,10 @@ OptimusKG's semantics, plus the downloadable sources they are built from.
 | project | `graph/` | `graph-triage/` | `graph-reproduction/` |
 | root purpose | cross-domain connection for hypothesis generation | drug–disease evidence triage | cross-source addressability (the canonicalization) |
 | record kinds | **10** node types, **27** edge families | **4** node types, **5** edge families | **10** node types, **27** edge families |
-| declarations | 22 source + 12 derived relations, 60 bindings | 8 source + 7 derived relations, 13 bindings | 25 source + **44** derived relations, 64 bindings |
+| declarations | 22 source + 12 derived relations, 60 bindings | 8 source + 7 derived relations, 13 bindings | 26 source + **58** derived relations, 68 bindings |
 | identity | fragmented per source | partial | **canonical — crosswalks declared** |
-| produced evidence | **323,787 nodes, 21,408,242 edges** | **122,824 nodes, 157,652 edges** | **279,036 nodes, 21,471,448 edges** |
-| range (property payload) | — | — | **441/459 keys (96%)** vs the schema |
+| produced evidence | **323,787 nodes, 21,408,242 edges** | **122,824 nodes, 157,652 edges** | **277,312 nodes, 21,406,897 edges** |
+| range (property payload) | — | — | **456/459 keys (99%)** vs the schema |
 | argument check | `verify_evidence.py graph` → **PASS** | `verify_evidence.py graph-triage` → **PASS** | `verify_evidence.py graph-reproduction` → **PASS** (identity + relation space) |
 
 All three are real, gated ekatlas projects: every declared node type and edge

@@ -58,7 +58,7 @@ Source citations for the legs this revision changed:
 | result | families |
 | --- | --- |
 | **same source (24)** | `disease_gene`, `anatomy_gene`, `phenotype_gene`, `disease_disease`, `disease_phenotype`, `drug_disease`, `drug_phenotype`, `drug_biological_process`, GO-gene ×3, GO-GO ×3, `phenotype_phenotype`, `anatomy_anatomy`, `pathway_gene`, `pathway_pathway`, `exposure_gene`, `exposure_disease`, `exposure_exposure`, exposure-GO ×3 |
-| **declared substitution / gap (3)** | `gene_gene` (the private PPI file → PrimeKG, per `MANIFEST.md`); `drug_gene`, `drug_drug` (their DrugBank legs are HTTP-403 blocked, so only the Open Targets leg is read) |
+| **declared substitution / gap (3)** | `gene_gene` (the private PPI file → PrimeKG, per `MANIFEST.md`; see `primekg-unfolding.md` for whether the primaries could replace it); `drug_gene`, `drug_drug` (their DrugBank legs are HTTP-403 blocked, so only the Open Targets leg is read) |
 
 The three families that differed only in the `WHERE` the pipeline applies to the
 same table are now partitioned the same way. The platform's disease,

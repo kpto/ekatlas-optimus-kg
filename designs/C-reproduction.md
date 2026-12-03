@@ -107,9 +107,9 @@ an external artifact. The gap and what it exposes are in `comparison.md`.
 ## Status — built and verified (identity **and** relation space)
 
 - **gates:** `pytest` 10 passed; `pyright` 0 errors; `ekatlas check` → Nodes (10),
-  Edges (27), Source relations (26), **Derived relations (56)**, Bindings (68), no
+  Edges (27), Source relations (26), **Derived relations (58)**, Bindings (68), no
   review notes.
-- **build:** `ekatlas run` → **279,654 nodes, 21,433,395 edges**, 0 failures.
+- **build:** `ekatlas run` → **277,312 nodes, 21,406,897 edges**, 0 failures.
 - **argument check:** `designs/verify_evidence.py graph-reproduction` →
   **RESULT: PASS** — 27 families, **0 unresolved endpoints**, all node types
   `records == distinct`, and **0 rows beyond one-per-pair** (every family

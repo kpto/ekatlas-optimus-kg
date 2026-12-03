@@ -54,6 +54,8 @@ is an argument, not a pipeline.
 | `RECOVERED-SEMANTICS.md` | the shared recovery: the cross-cutting meaning units, per-record claim ledger, policy/absence/divergence ledgers |
 | `C-reproduction.md` | Design C: what OptimusKG is (a canonicalization) and what a reproduction of it must be |
 | `comparison.md` | the reproduction vs OptimusKG: what matches, the range gap by class, and the semantics issues / hidden assumptions it exposes |
+| `source-parity.md` | per-family source parity: the same sources vs the declared substitutions/gaps |
+| `primekg-unfolding.md` | whether the PrimeKG `gene_gene` dependency can be unfolded to its primary databases (research) |
 | `optimus_property_keys.json` | OptimusKG's per-label property keys (the range target) |
 | `property_coverage.py` / `parity.py` | range metrics: present-vs-missing per label; reproduction vs prior build vs schema |
 | `../graph/DESIGN.md` | Design A: the full-scope argument |
@@ -85,8 +87,8 @@ $ uv run --directory graph-triage python ../designs/verify_evidence.py .
 # Design C — the reproduction (canonical identity + relation space)
 $ (cd graph-reproduction && uv run pytest -q && uv run pyright)   # 10 passed; 0 errors
 $ (cd graph-reproduction && uv run ekatlas check --project project)
-Project: optimus_kg — Nodes (10), Edges (27), Source relations (26), Derived relations (56), Bindings (68)
-$ (cd graph-reproduction && uv run ekatlas run --project project)  # 279,654 nodes, 21,433,395 edges, 0 failures
+Project: optimus_kg — Nodes (10), Edges (27), Source relations (26), Derived relations (58), Bindings (68)
+$ (cd graph-reproduction && uv run ekatlas run --project project)  # 277,312 nodes, 21,406,897 edges, 0 failures
 $ uv run --directory graph-reproduction python ../designs/verify_evidence.py .
   families declared: 27 | total unresolved endpoints: 0 | rows beyond one-per-pair: 0   RESULT: PASS
   # identity: 33,168 (disease,gene) pairs asserted by BOTH disgenet and open_targets under one key
