@@ -903,12 +903,6 @@
         "to": "71b57aa8"
       },
       {
-        "from": "ext:b6ec3f1c:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "b6ec3f1c"
-      },
-      {
         "from": "ext:71b57aa8:0",
         "kind": "external",
         "label": "cli",
@@ -919,24 +913,15 @@
         "kind": "external",
         "label": "cli",
         "to": "37a5bde2"
+      },
+      {
+        "from": "ext:b6ec3f1c:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "b6ec3f1c"
       }
     ],
     "nodes": [
-      {
-        "code": "B-1",
-        "group": "revision",
-        "h": 64,
-        "id": "b6ec3f1c",
-        "title": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired.",
-        "title_lines": [
-          "Root purpose authored; graph/,",
-          "START-HERE.md and the record",
-          "inventory declared; first slice",
-          "(HGNC gene identity) wired."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 19:34"
-      },
       {
         "code": "P-3",
         "group": "proposal",
@@ -967,16 +952,19 @@
         "when": "2026-11-29 19:44"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:b6ec3f1c:0",
-        "title": "ekatlas revision record",
+        "code": "B-1",
+        "group": "revision",
+        "h": 64,
+        "id": "b6ec3f1c",
+        "title": "Root purpose authored; graph/, START-HERE.md and the record inventory declared; first slice (HGNC gene identity) wired.",
         "title_lines": [
-          "ekatlas revision record"
+          "Root purpose authored; graph/,",
+          "START-HERE.md and the record",
+          "inventory declared; first slice",
+          "(HGNC gene identity) wired."
         ],
-        "type": "external",
-        "when": ""
+        "type": "revision.created",
+        "when": "2026-11-29 19:34"
       },
       {
         "code": "cli",
@@ -995,6 +983,18 @@
         "group": "external",
         "h": 34,
         "id": "ext:37a5bde2:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:b6ec3f1c:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"

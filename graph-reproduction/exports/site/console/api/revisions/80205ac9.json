@@ -1,5 +1,5 @@
 {
-  "collapsed": 26,
+  "collapsed": 35,
   "details": {
     "0840e229": {
       "code": "F-10",
@@ -31,6 +31,52 @@
       "type": "finding.created",
       "when": "2026-11-29 20:31"
     },
+    "08504d79": {
+      "code": "B-11",
+      "id": "08504d79",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-31"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "The five exposure families now read the CTD exposure-event export instead of PrimeKG interaction rows: ctd_exposure_gene (inner join of the CTD marker symbol to the Open Targets approved symbol), ctd_go_terms (CTD phenotypeid to the Gene Ontology class, carrying the namespace), ctd_stressors (distinct stressors) and ctd_exposure_exposure (markers that are themselves stressors); the five edges carry the 31 exposure-profile fields (age_bucket applied) through the collapse, and the PrimeKG exposure relations and node bindings are removed. The CTD decoder exposes exposuremarker/exposuremarkerid. Evidence: property_coverage 291/459 (63%) -> 441/459 (96%), all six exposure families 33/33; verify_evidence.py RESULT: PASS (27 families, 0 unresolved, 0 rows beyond one-per-pair); 279,036 nodes / 21,471,448 edges; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 44 derived relations / 64 bindings / no review notes.",
+      "type": "revision.created",
+      "when": "2026-12-03 14:48"
+    },
+    "0a741074": {
+      "code": "B-15",
+      "id": "0a741074",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-38, P-34"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "disgenet_canonical now reads disease_identity through the HP/GO/UBERON namespace filter, matching the pipeline's disease-only UMLS map, so no curated disease association takes a phenotype key; the CTD disease binding carries sources ['ctd','mondo'] because its key is the ontology class the MeSH crosswalk denotes. Rebuilt and verified: 279,654 nodes, 21,433,395 edges; pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS; property_coverage 456/459; exposure_disease sources ['ctd','mondo'], phenotype_gene and phenotype_phenotype include open_targets.",
+      "type": "revision.created",
+      "when": "2026-12-03 17:34"
+    },
     "0e9c13c5": {
       "code": "B-10",
       "id": "0e9c13c5",
@@ -53,6 +99,36 @@
       "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green.",
       "type": "revision.created",
       "when": "2026-11-30 18:17"
+    },
+    "0f2c3e10": {
+      "code": "F-44",
+      "id": "0f2c3e10",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "disgenet_canonical joined DisGeNET diseases to the full Open Targets UMLS crosswalk, including the register's HP_/GO_/UBERON_ concepts, so 9,479 curated disease associations resolved onto a phenotype key and appeared as disease_gene edges. The pipeline's DisGeNET leg builds a disease-only map (disease_gene.py:19-35 filters ~starts_with GO_/HP_/UBERON_ before the join), so those associations never take a phenotype key."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "Built graph_edge_disease_gene.parquet had 9,479 source keys with the HP_ prefix, all sources=['disgenet']. OptimusKG disease_gene.py:19-35 builds diesase_id_umls_map from disease.select(...).filter(~starts_with GO_/HP_/UBERON_) before the inner join."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The DisGeNET disease crosswalk kept the phenotype/process namespaces",
+      "type": "finding.created",
+      "when": "2026-12-03 17:20"
     },
     "0fe551f5": {
       "code": "P-12",
@@ -83,6 +159,43 @@
       "title": "Disease identity crosswalks (UMLS and MeSH)",
       "type": "proposal.created",
       "when": "2026-11-29 23:05"
+    },
+    "123eb506": {
+      "code": "F-46",
+      "id": "123eb506",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The DrugCentral clinical leg resolved phenotype concepts into the disease space through disease_identity, so its drug-disease rows and disease-node attributes were keyed by HP ids."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "Before the change: 22,514 of the 25,888 drug_disease HP targets came from the DrugCentral leg through disease_identity (22,149 drugcentral-only), and 329 HP disease nodes carried drugcentral concept attributes. Filtering disease_identity to the disease namespace removes them from drug_disease and the disease record; 22,456 of the 22,514 pairs are covered by the existing drug-phenotype leg and 58 name a UMLS concept the HPO release does not cross-reference."
+          }
+        ],
+        [
+          "metric",
+          {
+            "kind": "scalar",
+            "text": "22,514 DrugCentral HP drug_disease pairs; 22,456 covered by drug_phenotype; 58 crosswalk gap"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The DrugCentral disease leg carried phenotype concepts",
+      "type": "finding.created",
+      "when": "2026-12-03 17:53"
     },
     "124b20a9": {
       "code": "P-21",
@@ -136,6 +249,36 @@
       "title": "Added the declared relation collapse (modules/relation_collapse.py: Planner + StepExecutor) that turns each edge family into one edge per ordered endpoint pair, with the representative relation by the recovered priority (lowest wins, ties alphabetical), the union of sources, the retained source|relation assertions and the mutually-exclusive conflict flag; the priority table and groups are the operation's declared definition and appear in ekatlas workflow. Declared relation_assertions/relation_conflict on all 27 edges and supplied them in every edge binding; removed drug_gene from MergingPlanner. Added the phenotype crosswalk via HPO (phenotype_identity + disgenet_phenotype_canonical; exposed HPO xrefs in the OBO-JSON decoder) and rebound the DisGeNET phenotype node and PHE-GEN edge. Recorded the drug crosswalk as a staged limitation (RxNorm->ChEMBL derivable from DrugCentral identifier but the dump decoder is not built). Evidence: 277,648 nodes / 21,377,516 edges; disease_gene 10,614,738 rows == 10,614,738 distinct pairs (was 10,654,231 rows for 10,614,738 pairs); 39,493 edges carry two sources; 2 drug_gene edges flag a conflict; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
       "type": "revision.created",
       "when": "2026-11-29 23:45"
+    },
+    "14f25879": {
+      "code": "P-35",
+      "id": "14f25879",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-13"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare two partitions of the platform's aggregate associations and two partitions of its parent links by identifier namespace. disease_gene reads the association partition outside the HP/GO/UBERON namespaces; phenotype_gene adds the HP partition (colon restored). disease_disease reads the parent partition whose child is not HP/GO and whose parent is not GO; phenotype_phenotype adds the HP->HP parent partition. This matches how the pipeline routes the same table by prefix."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Partition the platform's phenotype associations and parents",
+      "type": "proposal.created",
+      "when": "2026-12-03 17:13"
     },
     "1cca1f18": {
       "code": "P-5",
@@ -226,6 +369,29 @@
       "title": "OnSIDES high-confidence maps an RxNorm ingredient id to a MedDRA effect id, a drug key space distinct from the ChEMBL key the Open Targets drug connections use.",
       "type": "finding.created",
       "when": "2026-11-29 20:13"
+    },
+    "238d0ac7": {
+      "code": "B-12",
+      "id": "238d0ac7",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-32"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Added the Open Targets disease register's prefix partition as two declared relations: ot_disease_phenotype_branch (the HP_* rows, 1,858, canonicalised HP_->HP:) bound to the phenotype record and ot_disease_process_branch (the GO_* rows, 483) bound to the biological-process record, each carrying code, obsolete_terms and obsolete_xrefs; added those slots to the phenotype and biological-process node schemas; assigned phenotype.type from the OnSIDES MedDRA term type so the Parquet target carries a source-stated phenotype type. All HP/GO ids already existed under the HPO/GO keys, so records and edges are unchanged (279,036 nodes / 21,471,448 edges). Evidence: property_coverage 441/459 (96%) -> 444/459, phenotype 9/19 -> 12/19; Parquet phenotype now has code (1,858), obsolete_terms/obsolete_xrefs (1,858) and type (7,177: PT 3,949 / LLT 3,228), biological-process has code/obsolete (483), drug type (18,081); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 46 derived relations / 66 bindings / no review notes. Remaining 15 keys: 12 licence-absent UMLS/SNOMED node keys, drug and phenotype type (transport collision, carried in Parquet), and drug_drug.interaction_description.",
+      "type": "revision.created",
+      "when": "2026-12-03 15:44"
     },
     "27838a7e": {
       "code": "F-6",
@@ -346,6 +512,43 @@
       "title": "Working state: range + release-format parity",
       "type": "finding.created",
       "when": "2026-11-30 15:11"
+    },
+    "36d3b3dc": {
+      "code": "F-45",
+      "id": "36d3b3dc",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The reproduction's disease_phenotype, drug_disease and disease record read the platform tables whole, so the disease families carried the HP_/GO_/UBERON_ concepts the pipeline partitions out."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "Pinned releases, before the change: disease_phenotype 467 HP-keyed disease rows of 157,611; drug_disease 25,826 HP + 62 GO targets of 111,056; disease record 1,858 HP + 483 GO + 1 UBERON keys of 44,753; 143 disease_disease rows have an HP parent. The pipeline drops each set (silver/edges/disease_phenotype.py:25; silver/edges/drug_disease.py:42-43; silver/nodes/nodes/disease.py:31-33) and bronze/nodes/drugcentral.py:80-83 routes its HP_ targets to drug-phenotype."
+          }
+        ],
+        [
+          "metric",
+          {
+            "kind": "scalar",
+            "text": "25,888 drug_disease HP/GO targets; 2,342 non-disease disease-node keys; 467 disease_phenotype HP rows"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Disease families read the platform tables whole",
+      "type": "finding.created",
+      "when": "2026-12-03 17:53"
     },
     "37077031": {
       "code": "P-20",
@@ -665,6 +868,66 @@
       "type": "proposal.created",
       "when": "2026-11-29 19:34"
     },
+    "4caa7a29": {
+      "code": "P-38",
+      "id": "4caa7a29",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-14"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Filter the disease_identity row source read by disgenet_canonical to exclude the HP/GO/UBERON namespaces, matching the pipeline's disease-only UMLS map. A curated disease whose UMLS reference meets one of those concepts keeps its native identifier instead of becoming a disease_gene edge under a phenotype key."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Exclude the phenotype/process/anatomy namespaces from the DisGeNET disease crosswalk",
+      "type": "proposal.created",
+      "when": "2026-12-03 17:20"
+    },
+    "5183cf5a": {
+      "code": "F-39",
+      "id": "5183cf5a",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The only phenotype-gene binding read DisGeNET joined to the HPO crosswalk. The platform's aggregate associations whose disease id is HP (793,279 rows) were instead bound into disease_gene under HP_ disease keys. The pipeline merges the platform HP associations with the DisGeNET+HPO leg (phenotype_gene.py:17-39) and drops them from disease_gene (disease_gene.py:40-45)."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "association parquet diseaseId prefixes: HP 793,279, GO 35,848, UBERON 4. OptimusKG phenotype_gene.py:17-39 filters disease_id.str.contains('HP'); disease_gene.py:40-45 filters ~contains('HP'), ~starts_with('GO_'), ~starts_with('UBERON_')."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "phenotype_gene omitted the platform's HP associations",
+      "type": "finding.created",
+      "when": "2026-12-03 17:13"
+    },
     "52a03a5a": {
       "code": "F-24",
       "id": "52a03a5a",
@@ -694,6 +957,66 @@
       "title": "Open Targets target rows carry the nested structures the gene record needs (synonyms, subcellular locations, target class, chemical probes, homologues, tractability, safety liabilities, constraints, genomic location, canonical transcript, target-enabling package, protein ids, hallmarks, obsolete symbols/names, xrefs). Transforming a nullable array of structs with .alter_rows().drop_null() applies a row-dropping effect, so the binding dropped every gene whose array was null (gene nodes fell 83,454 -> 64,564) and 10,139 edge endpoints stopped resolving. Casting the nullable array to a non-null array before transform_items keeps the SQL null-safe (list_transform of NULL is NULL) and drops no rows.",
       "type": "finding.created",
       "when": "2026-11-30 01:01"
+    },
+    "551d3dc6": {
+      "code": "F-42",
+      "id": "551d3dc6",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The disease/phenotype concept attributes aggregated all omop_relationship rows. The pipeline's landing query scopes the whole table to relationship_name IN ('indication','contraindication','off-label use') (conf/base/catalog/landing/drugcentral/psql_dump.yaml). The pinned archive spells the third value 'off-label' (1,143 rows) and also states 'reduce' (1 row), so the scoped set the pipeline admits is the indication and contraindication rows."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "landing/drugcentral/psql_dump.yaml SELECT ... WHERE relationship_name IN ('indication','contraindication','off-label use'). journal event a5d88352: distinct relationship_name indication 5333, contraindication 13524, off-label 1143, reduce 1."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "DrugCentral concept attributes aggregated every relationship",
+      "type": "finding.created",
+      "when": "2026-12-03 17:13"
+    },
+    "580b1d6d": {
+      "code": "F-37",
+      "id": "580b1d6d",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The exposure-disease connection resolved a CTD MeSH outcome through the Open Targets disease register's MeSH cross-references (relation/derived/disease_mesh_identity, from ot_diseases dbXRefs). The pipeline resolves it through the disease ontology's stated MeSH cross-references (exposure_disease.py:15 joins ctd_exposure_events to bronze.ontology.mondo_xrefs, built at bronze/nodes/ontology/mondo.py:129-147). The two mappings are not interchangeable."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "OptimusKG exposure_disease.py:15 .join(mondo_xrefs, left_on='disease_id', right_on='xref_id', how='inner'); :267 inputs mondo_xrefs. On the pinned releases the platform reaches 6,132 MeSH ids the ontology does not, and the ontology reaches 2,449 the platform does not; mon do.json xrefs are MESH:D..., matching the bare CTD diseaseid after the prefix is split."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "exposure_disease crosswalk read the platform, not the disease ontology",
+      "type": "finding.created",
+      "when": "2026-12-03 17:13"
     },
     "587802f2": {
       "code": "F-17",
@@ -845,6 +1168,36 @@
       "type": "finding.created",
       "when": "2026-11-30 17:57"
     },
+    "634354d5": {
+      "code": "P-34",
+      "id": "634354d5",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-13"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Declare a MONDO asset for sources/mondo/mondo.json and a disease-ontology decoder that preserves the release's own MONDO_ identifier spelling. Derive the MeSH->disease crosswalk (disease_mesh_identity) from the ontology's stated cross-references instead of the platform register, and read the disease record's label, definition and xrefs from disease_mondo_terms for the classes the exposure resolution reaches, tagged mondo. The EXP-DIS edge then reads ctd + mondo, and the CTD disease node keeps the ontology's vocabulary where the register lists no such class."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Resolve exposure outcomes through the disease ontology and add its record leg",
+      "type": "proposal.created",
+      "when": "2026-12-03 17:13"
+    },
     "64eaca9b": {
       "code": "P-23",
       "id": "64eaca9b",
@@ -874,6 +1227,66 @@
       "title": "Gene nested target properties",
       "type": "proposal.created",
       "when": "2026-11-30 01:01"
+    },
+    "6b7afd56": {
+      "code": "P-39",
+      "id": "6b7afd56",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-15"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Apply the identifier-namespace partition to the disease families, matching the pipeline. Add ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) with inline Meanings; read disease_identity through the namespace filter in drugcentral_drug_diseases and drugcentral_disease_attributes; drop a phenotype/process disease key in ot_disease_phenotype_pairs; and drop HP/UBERON parents in ot_disease_disease_parent_edges so every DIS-DIS endpoint resolves. Rebind disease_phenotype, drug_disease and the disease record. Measured on the rebuilt graph: disease 42,411 nodes; disease_phenotype 157,144, drug_disease 85,168, disease_disease 47,753; zero HP/GO/UBERON disease endpoints; the Open Targets HP/GO rows appear in drug_phenotype/drug_biological_process."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Partition the disease families by identifier namespace",
+      "type": "proposal.created",
+      "when": "2026-12-03 17:53"
+    },
+    "6c3661fb": {
+      "code": "P-33",
+      "id": "6c3661fb",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-12"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "The archive's omop_relationship leg states the concept vocabulary the node builders read. A new project relation operation (modules/aggregate_concept_attributes.py) collapses the per-relationship rows to one row per canonical node through the existing disease and phenotype crosswalks: the concept numbers, names and SNOMED identifiers and names become sorted distinct lists, and the UMLS concept identifier and semantic type become the smallest stated value (matching the schema's str[] vs str types). Two derived relations (drugcentral_disease_attributes, drugcentral_phenotype_attributes) apply it and one node binding each carries the keys; the existing bindings supply them as absent. This closes the six disease and six phenotype keys without downloading UMLS or SNOMED, and follows the source rather than a licence-absent assumption."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Declare and bind the DrugCentral disease/phenotype concept attributes",
+      "type": "proposal.created",
+      "when": "2026-12-03 15:59"
     },
     "71b57aa8": {
       "code": "P-3",
@@ -935,6 +1348,36 @@
       "type": "proposal.created",
       "when": "2026-11-29 23:05"
     },
+    "75e203f6": {
+      "code": "P-36",
+      "id": "75e203f6",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-13"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "The five exposure families now read CTD, so no exposure edge binds PrimeKG and the three PrimeKG GO node bindings exist only to resolve removed edges. Remove them and the go_curie value operation and emitter they were the sole users of. Keep the PrimeKG gene-gene path, which is the declared substitution for the private PPI file."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Drop the PrimeKG exposure GO node leftovers and the unused go_curie operation",
+      "type": "proposal.created",
+      "when": "2026-12-03 17:13"
+    },
     "77fdd714": {
       "code": "P-2",
       "id": "77fdd714",
@@ -964,6 +1407,82 @@
       "title": "Declare the full 10/27 record inventory",
       "type": "proposal.created",
       "when": "2026-11-29 19:34"
+    },
+    "78c4d4ee": {
+      "code": "B-16",
+      "id": "78c4d4ee",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-39"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Applied the identifier-namespace partition to the three remaining places so the disease family boundaries match the pipeline. New derived relations: ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) bound to drug_disease, and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) bound to the disease record; ot_disease_phenotype_pairs now drops a phenotype/process disease key; ot_disease_disease_parent_edges drops an HP/UBERON parent so every DIS-DIS endpoint resolves; drugcentral_drug_diseases and drugcentral_disease_attributes read disease_identity through the same namespace filter, routing the DrugCentral HP concepts to the existing drug-phenotype leg. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; ekatlas run 277,312 nodes / 21,406,897 edges; verify_evidence RESULT PASS (0 unresolved endpoints, one edge per pair, 27 families); property_coverage 456/459 (99%). Counts: disease 42,411 (from 44,753); disease_phenotype 157,144 (from 157,611); drug_disease 85,168 (from 111,056); disease_disease 47,753 (from 47,896); zero HP_/GO_/UBERON_ disease node keys or endpoints; the Open Targets HP (3,677) and GO (62) rows are covered by drug_phenotype/drug_biological_process.",
+      "type": "revision.created",
+      "when": "2026-12-03 17:53"
+    },
+    "7b166af1": {
+      "code": "B-13",
+      "id": "7b166af1",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-33"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Added the project relation operation aggregate_concept_attributes (modules/aggregate_concept_attributes.py: RelationOperationSpec + RelationOperation + ConceptAttributes shape + DuckDB RowSourceEmitter) and two derived relations, drugcentral_disease_attributes and drugcentral_phenotype_attributes, that join drugcentral_omop_relationships.umls_cui through the declared disease_identity / phenotype_identity crosswalks in a private Stage and collapse the archive's per-relationship vocabulary to one row per canonical node: concept_id/concept_name/snomed_full_name/snomed_conceptid become sorted distinct lists and umls_cui/cui_semantic_type the smallest stated value. Declared umls_cui, concept_ids, concept_names, snomed_concept_ids, snomed_full_names and cui_semantic_type on the disease and phenotype records with inline Meanings, bound them from the new relations (drugcentral_disease / drugcentral_phenotype bindings) and supplied them as absent in the eight existing node bindings; composed the emitter in manifest.py. Withdrew the 'licence-absent' reason for the twelve disease/phenotype concept keys (they are stated by DrugCentral's omop_relationship leg, not only by a UMLS/SNOMED download). Evidence: property_coverage 444/459 (96%) -> 456/459 (99%), disease 12/18 -> 18/18, phenotype 12/19 -> 18/19; 279,036 nodes / 21,471,448 edges unchanged; verify_evidence.py RESULT: PASS (27 families, 0 unresolved endpoints, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The 1,428 disease and 753 phenotype records carrying the keys are the concepts the crosswalks resolve; the rest are nodes no DrugCentral clinical relationship reaches. Remaining 3 keys: drug and phenotype type (transport collision, carried in Parquet) and drug_drug.interaction_description.",
+      "type": "revision.created",
+      "when": "2026-12-03 16:10"
+    },
+    "7b4348eb": {
+      "code": "P-32",
+      "id": "7b4348eb",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-11"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "OptimusKG partitions the Open Targets disease register by id prefix (HP -> phenotype, GO -> process), so the HP/GO rows are why those records carry code and the obsolete keys; the pinned releases do state them, contrary to the previous 'source states no value' note. The JSONL target reserves 'type' for the component label, so the value can only be represented in the Parquet target, which labels the component separately; binding the phenotype type from the MedDRA vocabulary is the only source-stated phenotype type in the pinned set. The additions merge onto existing keys, so the crosswalks, collapse and Parquet/LCC targets stay intact."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Open Targets prefix partition and the type payload",
+      "type": "proposal.created",
+      "when": "2026-12-03 15:38"
     },
     "7c94e5a5": {
       "code": "F-27",
@@ -1341,6 +1860,36 @@
       "type": "finding.created",
       "when": "2026-11-29 20:31"
     },
+    "95d69758": {
+      "code": "F-41",
+      "id": "95d69758",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "Three bindings (biological_process/cellular_component/molecular_function prime_kg_binding) created GO nodes from PrimeKG exposure rows, and the now-unused go_curie value operation existed only to recover their keys. The exposure families now read CTD, so no exposure edge binds PrimeKG; the pipeline has no PrimeKG GO nodes. Keep the PrimeKG gene-gene path (that is the declared PPI substitution)."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "binding/{biological_process,cellular_component,molecular_function}/prime_kg_binding.py; go_curie used only there."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "PrimeKG exposure GO node bindings were leftovers",
+      "type": "finding.created",
+      "when": "2026-12-03 17:13"
+    },
     "996e2804": {
       "code": "F-20",
       "id": "996e2804",
@@ -1604,6 +2153,96 @@
       "type": "finding.created",
       "when": "2026-11-30 17:57"
     },
+    "addb6b23": {
+      "code": "P-31",
+      "id": "addb6b23",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-10"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Read exposure_gene, exposure_biological_process, exposure_cellular_component, exposure_molecular_function and exposure_exposure from the CTD exposure-event export, whose rows carry the 31 exposure-profile fields, and declare each join that turns an event into a family: ctd_exposure_gene joins the CTD marker symbol to the Open Targets approved symbol (inner, so only resolved genes); ctd_go_terms joins the stated phenotype to the Gene Ontology class and carries its namespace, with the process/component/function edges selecting their namespace; ctd_stressors is the distinct stressor set and ctd_exposure_exposure keeps the markers that are themselves named stressors. Drop the PrimeKG-backed exposure relations and their node bindings. Extend the CTD decoder to expose exposuremarker/exposuremarkerid. Carry the 31 profile fields (with the age_bucket operation) on all five edges through the relation collapse."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Read exposure_gene, exposure_biological_process, exposure_cellular_component, exposure_molecular_function and exposure_exposure from the CTD exposure-event export, whose rows carry the 31 exposure-profile fields, and declare each join that turns an event into a family: ctd_exposure_gene joins the CTD marker symbol to the Open Targets approved symbol (inner, so only resolved genes); ctd_go_terms joins the stated phenotype to the Gene Ontology class and carries its namespace, with the process/component/function edges selecting their namespace; ctd_stressors is the distinct stressor set and ctd_exposure_exposure keeps the markers that are themselves named stressors. Drop the PrimeKG-backed exposure relations and their node bindings. Extend the CTD decoder to expose exposuremarker/exposuremarkerid. Carry the 31 profile fields (with the age_bucket operation) on all five edges through the relation collapse.",
+      "type": "proposal.created",
+      "when": "2026-12-03 14:48"
+    },
+    "af999733": {
+      "code": "F-34",
+      "id": "af999733",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The pinned Open Targets disease.parquet holds 1,858 rows whose id starts HP and 483 whose id starts GO, alongside the disease rows. Every HP id (normalised HP_ -> HP:) already exists as an HPO-keyed phenotype record and every GO id as a GO-keyed biological-process record, so unioning these branches adds properties and no new keys. The HP rows state code (a purl IRI) for all 1,858, non-empty obsoleteTerms for 33 and obsoleteXRefs for 24; the GO rows state code for all 483 and non-empty obsoleteTerms for 36. Neither branch states a 'type' column."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "duckdb over sources/open_targets/disease/disease.parquet; join against build/graph_node_phenotype.parquet and build/graph_node_biological_process.parquet"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets disease register partitions into phenotype and process branches",
+      "type": "finding.created",
+      "when": "2026-12-03 15:38"
+    },
+    "b2a58ca5": {
+      "code": "F-33",
+      "id": "b2a58ca5",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The five exposure families were read from PrimeKG interaction rows, which carry none of the 31 exposure-event fields, so only exposure_disease (from CTD) reached 33/33 and the other five sat at 3/33. The pinned CTD exposure-event export states the same families directly: the exposuremarker is a gene symbol for a subset of rows (BDNF, AHRR, ALCAM, SAA1, ...) joined to the Open Targets approvedSymbol; the phenotypeid is a GO id (GO:..., 4,759 rows, 571 distinct) bucketed by the class namespace; and exposuremarkerid values that are themselves exposurestressorid values form the exposure-to-exposure pairs (109,063 rows, 2,689 ordered pairs). Reading that one file lifts every exposure family to 33/33 and the whole graph from 291/459 (63%) to 441/459 (96%)."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "property_coverage before: exposure_gene/biological_process/cellular_component/molecular_function/exposure all 3/33, exposure_disease 33/33, overall 291/459. After: all six exposure families 33/33, overall 441/459 (96%). verify_evidence RESULT: PASS (27 families, 0 unresolved, 0 rows beyond one-per-pair); exposure_gene 3,466 / exposure_biological_process 2,495 / exposure_cellular_component 16 / exposure_molecular_function 50 / exposure_exposure 2,689 / exposure_disease 2,866 edges."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The five exposure families were read from PrimeKG interaction rows, which carry none of the 31 exposure-event fields, so only exposure_disease (from CTD) reached 33/33 and the other five sat at 3/33. The pinned CTD exposure-event export states the same families directly: the exposuremarker is a gene symbol for a subset of rows (BDNF, AHRR, ALCAM, SAA1, ...) joined to the Open Targets approvedSymbol; the phenotypeid is a GO id (GO:..., 4,759 rows, 571 distinct) bucketed by the class namespace; and exposuremarkerid values that are themselves exposurestressorid values form the exposure-to-exposure pairs (109,063 rows, 2,689 ordered pairs). Reading that one file lifts every exposure family to 33/33 and the whole graph from 291/459 (63%) to 441/459 (96%).",
+      "type": "finding.created",
+      "when": "2026-12-03 14:48"
+    },
     "b6ec3f1c": {
       "code": "B-1",
       "id": "b6ec3f1c",
@@ -1656,6 +2295,36 @@
       "title": "Decode DrugCentral clinical relationships",
       "type": "proposal.created",
       "when": "2026-11-30 17:57"
+    },
+    "bf26a7a3": {
+      "code": "F-40",
+      "id": "bf26a7a3",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The phenotype-phenotype edge read hp_relations only. The pipeline concatenates the HPO is_a relations with the platform's HP->HP parent links (phenotype_phenotype.py:34-52), and drops the HP/GO child rows from disease_disease (disease_disease.py:11-21). The reproduction's disease_disease read the platform parents whole, so the platform's HP->HP parents appeared there under HP_ disease keys."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "OptimusKG phenotype_phenotype.py:34-52 reads opentargets.disease parents filtered id and parents starts_with('HP_'); disease_disease.py:11-21 filters ~contains('HP'), ~starts_with('GO_')."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "phenotype_phenotype read only the HPO hierarchy",
+      "type": "finding.created",
+      "when": "2026-12-03 17:13"
     },
     "bf3b891c": {
       "code": "P-7",
@@ -1716,6 +2385,36 @@
       "title": "Normalise identifiers with a declared trim operation",
       "type": "proposal.created",
       "when": "2026-11-29 23:16"
+    },
+    "c59453f1": {
+      "code": "F-38",
+      "id": "c59453f1",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The disease node carried only the Open Targets, DisGeNET, CTD and DrugCentral legs; there was no use of sources/mondo/mondo.json. The pipeline joins the disease ontology for name, definition and xrefs and tags the node MONDO (nodes/disease.py:39-51, :96-100)."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "sources/mondo/mondo.json present but unused; no MONDO asset declared. OptimusKG nodes/disease.py:39-51 joins mondo_terms on id for name/definition/xrefs, :96-100 sets Source.MONDO."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The disease record had no disease-ontology leg",
+      "type": "finding.created",
+      "when": "2026-12-03 17:13"
     },
     "c6b5a3c7": {
       "code": "F-15",
@@ -1837,6 +2536,36 @@
       "type": "proposal.created",
       "when": "2026-11-29 23:05"
     },
+    "cd899331": {
+      "code": "F-43",
+      "id": "cd899331",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "asset/opentargets.py stated version 24.09; the pinned Open Targets release is 25.06."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "asset/opentargets.py version field."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "Open Targets asset label named the wrong release",
+      "type": "finding.created",
+      "when": "2026-12-03 17:13"
+    },
     "cf1e2006": {
       "code": "P-22",
       "id": "cf1e2006",
@@ -1897,6 +2626,43 @@
       "type": "finding.created",
       "when": "2026-11-29 19:33"
     },
+    "d886a8fc": {
+      "code": "F-36",
+      "id": "d886a8fc",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The six disease and six phenotype UMLS/SNOMED concept keys are not licence-blocked: DrugCentral's omop_relationship table states concept_id, concept_name, umls_cui, snomed_full_name, cui_semantic_type and snomed_conceptid per clinical relationship, and the disease and phenotype node builders read them from that leg, aggregated per canonical node id."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "optimuskg/pipelines/bronze/nodes/drugcentral.py disease_and_phenotype groups by id and aggregates concept_id/name + snomed_full_name + snomed_conceptid into distinct lists and umls_cui + cui_semantic_type as first; disease.py/phenotype.py join drugcentral_disease/drugcentral_phenotype and select concept_ids, concept_names, umls_cui, snomed_full_names, cui_semantic_type, snomed_concept_ids. The reproduction already decodes that table as drugcentral_omop_relationships (project/modules/drugcentral.py) and uses it for the drug_disease and drug_phenotype families."
+          }
+        ],
+        [
+          "metric",
+          {
+            "kind": "scalar",
+            "text": "disease 12/18 -> 18/18; phenotype 12/19 -> 18/19; overall 444/459 -> ~456/459"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "The disease/phenotype concept keys are stated by DrugCentral",
+      "type": "finding.created",
+      "when": "2026-12-03 15:59"
+    },
     "daaf721c": {
       "code": "F-25",
       "id": "daaf721c",
@@ -1926,6 +2692,36 @@
       "title": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors.",
       "type": "finding.created",
       "when": "2026-11-30 01:01"
+    },
+    "dee76295": {
+      "code": "F-35",
+      "id": "dee76295",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The JSON Lines target overwrites each record's 'type' property with the node component (FileExecutor record.update(type=component)), so property_coverage.py strips 'type' and can report it only as absent. The Parquet target labels the component under 'label' and leaves 'type' free, so it carries the record's type property. The drug record already carries the Open Targets molecule type there (14,848 Small molecule, 963 Antibody, ...). The phenotype record has a declared type slot but no binding assigned it, so Parquet carried no phenotype type."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "ekatlas/distribution/modules/file/service/_private/executor.py:156; duckdb DESCRIBE build/graph_node_phenotype.parquet shows no type column; build/graph_node_drug.parquet type distinct values"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "type is a transport collision, not a missing value",
+      "type": "finding.created",
+      "when": "2026-12-03 15:38"
     },
     "df83a5bc": {
       "code": "F-1",
@@ -1987,6 +2783,36 @@
       "type": "proposal.created",
       "when": "2026-11-29 23:45"
     },
+    "e649f877": {
+      "code": "P-37",
+      "id": "e649f877",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-13"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Filter the archive's clinical relationships to the landing scope (indication, contraindication, off-label use) before aggregating the six disease/phenotype concept keys, so the aggregation reads the same row set the pipeline ingests; the pinned archive spells the third value 'off-label', so the scoped set is the indication and contraindication rows. Correct the Open Targets asset label from 24.09 to the pinned 25.06."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Scope the DrugCentral concept attributes and correct the release label",
+      "type": "proposal.created",
+      "when": "2026-12-03 17:13"
+    },
     "e651b84e": {
       "code": "F-19",
       "id": "e651b84e",
@@ -2016,6 +2842,29 @@
       "title": "After canonicalizing identity, 39,493 ordered disease-gene pairs are asserted by both DisGeNET and Open Targets, so 39,493 edge keys had two rows; the relation-space collapse (lowest-priority representative, union of sources, retained assertions, conflict flag) reduces disease_gene from 10,654,231 rows for 10,614,738 pairs to 10,614,738 rows, one per pair.",
       "type": "finding.created",
       "when": "2026-11-29 23:45"
+    },
+    "ed4346ae": {
+      "code": "B-14",
+      "id": "ed4346ae",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-34, P-35, P-36, P-37"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459.",
+      "type": "revision.created",
+      "when": "2026-12-03 17:17"
     },
     "ef29a37a": {
       "code": "F-16",
@@ -2408,6 +3257,62 @@
       "kind": "typed",
       "label": "1 proposal",
       "to": "0e9c13c5"
+    },
+    {
+      "count": 1,
+      "detail": "P-31  proposal.created\n    Read exposure_gene, exposure_biological_process, exposure_cellula\u2026",
+      "from": "0e9c13c5",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "08504d79"
+    },
+    {
+      "count": 1,
+      "detail": "P-32  proposal.created\n    Open Targets prefix partition and the type payload",
+      "from": "08504d79",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "238d0ac7"
+    },
+    {
+      "count": 1,
+      "detail": "P-33  proposal.created\n    Declare and bind the DrugCentral disease/phenotype concept attrib\u2026",
+      "from": "238d0ac7",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "7b166af1"
+    },
+    {
+      "count": 4,
+      "detail": "P-34  proposal.created\n    Resolve exposure outcomes through the disease ontology and add it\u2026\nP-35  proposal.created\n    Partition the platform's phenotype associations and parents\nP-36  proposal.created\n    Drop the PrimeKG exposure GO node leftovers and the unused go_cur\u2026\nP-37  proposal.created\n    Scope the DrugCentral concept attributes and correct the release\u2026",
+      "from": "7b166af1",
+      "kind": "typed",
+      "label": "4 proposals",
+      "to": "ed4346ae"
+    },
+    {
+      "count": 1,
+      "detail": "P-38  proposal.created\n    Exclude the phenotype/process/anatomy namespaces from the DisGeNE\u2026",
+      "from": "ed4346ae",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "0a741074"
+    },
+    {
+      "count": 1,
+      "detail": "P-34  proposal.created\n    Resolve exposure outcomes through the disease ontology and add it\u2026",
+      "from": "7b166af1",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "0a741074"
+    },
+    {
+      "count": 1,
+      "detail": "P-39  proposal.created\n    Partition the disease families by identifier namespace",
+      "from": "0a741074",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "78c4d4ee"
     }
   ],
   "focus": {
@@ -2449,24 +3354,6 @@
         "to": "80205ac9"
       },
       {
-        "from": "ext:9c22bdb9:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "9c22bdb9"
-      },
-      {
-        "from": "ext:8e7f23d3:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "8e7f23d3"
-      },
-      {
-        "from": "ext:37a5bde2:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "37a5bde2"
-      },
-      {
         "from": "ext:1cca1f18:0",
         "kind": "external",
         "label": "cli",
@@ -2477,9 +3364,84 @@
         "kind": "external",
         "label": "cli",
         "to": "80205ac9"
+      },
+      {
+        "from": "ext:37a5bde2:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "37a5bde2"
+      },
+      {
+        "from": "ext:9c22bdb9:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "9c22bdb9"
+      },
+      {
+        "from": "ext:8e7f23d3:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "8e7f23d3"
       }
     ],
     "nodes": [
+      {
+        "code": "P-5",
+        "group": "proposal",
+        "h": 94,
+        "id": "1cca1f18",
+        "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
+        "title_lines": [
+          "Add one value operation that",
+          "recovers a GO CURIE from an",
+          "unpadded term number, so every",
+          "source that spells a GO term",
+          "numerically is translated in one",
+          "declared place rather than per",
+          "relation."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "B-3",
+        "group": "revision",
+        "h": 144,
+        "id": "80205ac9",
+        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+        "title_lines": [
+          "Every declared node type and edge",
+          "family now produced: 10 nodes, 27",
+          "families, 327,402 nodes and",
+          "21,411,147 edges. Four",
+          "project-local decoders (OBO JSON,",
+          "PrimeKG, Reactome, CTD), one",
+          "go_curie value operation, 22",
+          "source relations, 11 derived",
+          "relations and 42 bindings; pytest",
+          "10 passed, pyright 0 errors,",
+          "ekatlas check (10 nodes, 27 edges,",
+          "no review notes)."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 20:18"
+      },
+      {
+        "code": "B-2",
+        "group": "revision",
+        "h": 74,
+        "id": "37a5bde2",
+        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+        "title_lines": [
+          "DIS-GEN family built (gene +",
+          "disease + edges from HGNC and",
+          "DisGeNET); de-duplication guard",
+          "added; PrimeKG gene-gene recorded",
+          "as a typed-adapter finding."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 19:44"
+      },
       {
         "code": "P-4",
         "group": "proposal",
@@ -2534,61 +3496,40 @@
         "when": "2026-11-29 20:13"
       },
       {
-        "code": "B-2",
-        "group": "revision",
-        "h": 74,
-        "id": "37a5bde2",
-        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:1cca1f18:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "DIS-GEN family built (gene +",
-          "disease + edges from HGNC and",
-          "DisGeNET); de-duplication guard",
-          "added; PrimeKG gene-gene recorded",
-          "as a typed-adapter finding."
+          "ekatlas proposal create"
         ],
-        "type": "revision.created",
-        "when": "2026-11-29 19:44"
+        "type": "external",
+        "when": ""
       },
       {
-        "code": "P-5",
-        "group": "proposal",
-        "h": 94,
-        "id": "1cca1f18",
-        "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:80205ac9:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "Add one value operation that",
-          "recovers a GO CURIE from an",
-          "unpadded term number, so every",
-          "source that spells a GO term",
-          "numerically is translated in one",
-          "declared place rather than per",
-          "relation."
+          "ekatlas revision record"
         ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:13"
+        "type": "external",
+        "when": ""
       },
       {
-        "code": "B-3",
-        "group": "revision",
-        "h": 144,
-        "id": "80205ac9",
-        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:37a5bde2:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "Every declared node type and edge",
-          "family now produced: 10 nodes, 27",
-          "families, 327,402 nodes and",
-          "21,411,147 edges. Four",
-          "project-local decoders (OBO JSON,",
-          "PrimeKG, Reactome, CTD), one",
-          "go_curie value operation, 22",
-          "source relations, 11 derived",
-          "relations and 42 bindings; pytest",
-          "10 passed, pyright 0 errors,",
-          "ekatlas check (10 nodes, 27 edges,",
-          "no review notes)."
+          "ekatlas revision record"
         ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:18"
+        "type": "external",
+        "when": ""
       },
       {
         "code": "cli",
@@ -2610,42 +3551,6 @@
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:37a5bde2:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:1cca1f18:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:80205ac9:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""
@@ -3055,11 +3960,11 @@
           "text": "1 proposal"
         }
       ],
-      "detail": "B-10  revision.created\n    Declared the reachable property payload: ctd_age_buckets with the\u2026\n    2026-11-30 18:17\n    source: cli ekatlas revision record\n\nLatest revision.",
+      "detail": "B-10  revision.created\n    Declared the reachable property payload: ctd_age_buckets with the\u2026\n    2026-11-30 18:17\n    source: cli ekatlas revision record",
       "evaluations": [],
       "h": 224,
       "id": "0e9c13c5",
-      "kind": "latest",
+      "kind": "revision",
       "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green.",
       "title_lines": [
         "Declared the reachable property",
@@ -3084,8 +3989,340 @@
       ],
       "type": "revision.created",
       "when": "2026-11-30 18:17"
+    },
+    {
+      "code": "B-11",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-11  revision.created\n    The five exposure families now read the CTD exposure-event export\u2026\n    2026-12-03 14:48\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 334,
+      "id": "08504d79",
+      "kind": "revision",
+      "title": "The five exposure families now read the CTD exposure-event export instead of PrimeKG interaction rows: ctd_exposure_gene (inner join of the CTD marker symbol to the Open Targets approved symbol), ctd_go_terms (CTD phenotypeid to the Gene Ontology class, carrying the namespace), ctd_stressors (distinct stressors) and ctd_exposure_exposure (markers that are themselves stressors); the five edges carry the 31 exposure-profile fields (age_bucket applied) through the collapse, and the PrimeKG exposure relations and node bindings are removed. The CTD decoder exposes exposuremarker/exposuremarkerid. Evidence: property_coverage 291/459 (63%) -> 441/459 (96%), all six exposure families 33/33; verify_evidence.py RESULT: PASS (27 families, 0 unresolved, 0 rows beyond one-per-pair); 279,036 nodes / 21,471,448 edges; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 44 derived relations / 64 bindings / no review notes.",
+      "title_lines": [
+        "The five exposure families now",
+        "read the CTD exposure-event export",
+        "instead of PrimeKG interaction",
+        "rows: ctd_exposure_gene (inner",
+        "join of the CTD marker symbol to",
+        "the Open Targets approved symbol),",
+        "ctd_go_terms (CTD phenotypeid to",
+        "the Gene Ontology class, carrying",
+        "the namespace), ctd_stressors",
+        "(distinct stressors) and",
+        "ctd_exposure_exposure (markers",
+        "that are themselves stressors);",
+        "the five edges carry the 31",
+        "exposure-profile fields",
+        "(age_bucket applied) through the",
+        "collapse, and the PrimeKG exposure",
+        "relations and node bindings are",
+        "removed. The CTD decoder exposes",
+        "exposuremarker/exposuremarkerid.",
+        "Evidence: property_coverage",
+        "291/459 (63%) -> 441/459 (96%),",
+        "all six exposure families 33/33;",
+        "verify_evidence.py RESULT: PASS",
+        "(27 families, 0 unresolved, 0 rows",
+        "beyond one-per-pair); 279,036",
+        "nodes / 21,471,448 edges; pytest",
+        "10 passed; pyright 0 errors;",
+        "ekatlas check 10 nodes / 27 edges",
+        "/ 44 derived relations / 64",
+        "bindings / no review notes."
+      ],
+      "type": "revision.created",
+      "when": "2026-12-03 14:48"
+    },
+    {
+      "code": "B-12",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-12  revision.created\n    Added the Open Targets disease register's prefix partition as two\u2026\n    2026-12-03 15:44\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 474,
+      "id": "238d0ac7",
+      "kind": "revision",
+      "title": "Added the Open Targets disease register's prefix partition as two declared relations: ot_disease_phenotype_branch (the HP_* rows, 1,858, canonicalised HP_->HP:) bound to the phenotype record and ot_disease_process_branch (the GO_* rows, 483) bound to the biological-process record, each carrying code, obsolete_terms and obsolete_xrefs; added those slots to the phenotype and biological-process node schemas; assigned phenotype.type from the OnSIDES MedDRA term type so the Parquet target carries a source-stated phenotype type. All HP/GO ids already existed under the HPO/GO keys, so records and edges are unchanged (279,036 nodes / 21,471,448 edges). Evidence: property_coverage 441/459 (96%) -> 444/459, phenotype 9/19 -> 12/19; Parquet phenotype now has code (1,858), obsolete_terms/obsolete_xrefs (1,858) and type (7,177: PT 3,949 / LLT 3,228), biological-process has code/obsolete (483), drug type (18,081); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 46 derived relations / 66 bindings / no review notes. Remaining 15 keys: 12 licence-absent UMLS/SNOMED node keys, drug and phenotype type (transport collision, carried in Parquet), and drug_drug.interaction_description.",
+      "title_lines": [
+        "Added the Open Targets disease",
+        "register's prefix partition as two",
+        "declared relations:",
+        "ot_disease_phenotype_branch (the",
+        "HP_* rows, 1,858, canonicalised",
+        "HP_->HP:) bound to the phenotype",
+        "record and",
+        "ot_disease_process_branch (the",
+        "GO_* rows, 483) bound to the",
+        "biological-process record, each",
+        "carrying code, obsolete_terms and",
+        "obsolete_xrefs; added those slots",
+        "to the phenotype and",
+        "biological-process node schemas;",
+        "assigned phenotype.type from the",
+        "OnSIDES MedDRA term type so the",
+        "Parquet target carries a",
+        "source-stated phenotype type. All",
+        "HP/GO ids already existed under",
+        "the HPO/GO keys, so records and",
+        "edges are unchanged (279,036 nodes",
+        "/ 21,471,448 edges). Evidence:",
+        "property_coverage 441/459 (96%) ->",
+        "444/459, phenotype 9/19 -> 12/19;",
+        "Parquet phenotype now has code",
+        "(1,858),",
+        "obsolete_terms/obsolete_xrefs",
+        "(1,858) and type (7,177: PT 3,949",
+        "/ LLT 3,228), biological-process",
+        "has code/obsolete (483), drug type",
+        "(18,081); verify_evidence.py",
+        "RESULT: PASS (0 unresolved, 10/10",
+        "records==distinct, 0 rows beyond",
+        "one-per-pair on all 27 families);",
+        "pytest 10 passed; pyright 0",
+        "errors; ekatlas check 10 nodes /",
+        "27 edges / 46 derived relations /",
+        "66 bindings / no review notes.",
+        "Remaining 15 keys: 12",
+        "licence-absent UMLS/SNOMED node",
+        "keys, drug and phenotype type",
+        "(transport collision, carried in",
+        "Parquet), and",
+        "drug_drug.interaction_description."
+      ],
+      "type": "revision.created",
+      "when": "2026-12-03 15:44"
+    },
+    {
+      "code": "B-13",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-13  revision.created\n    Added the project relation operation aggregate_concept_attributes\u2026\n    2026-12-03 16:10\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 654,
+      "id": "7b166af1",
+      "kind": "revision",
+      "title": "Added the project relation operation aggregate_concept_attributes (modules/aggregate_concept_attributes.py: RelationOperationSpec + RelationOperation + ConceptAttributes shape + DuckDB RowSourceEmitter) and two derived relations, drugcentral_disease_attributes and drugcentral_phenotype_attributes, that join drugcentral_omop_relationships.umls_cui through the declared disease_identity / phenotype_identity crosswalks in a private Stage and collapse the archive's per-relationship vocabulary to one row per canonical node: concept_id/concept_name/snomed_full_name/snomed_conceptid become sorted distinct lists and umls_cui/cui_semantic_type the smallest stated value. Declared umls_cui, concept_ids, concept_names, snomed_concept_ids, snomed_full_names and cui_semantic_type on the disease and phenotype records with inline Meanings, bound them from the new relations (drugcentral_disease / drugcentral_phenotype bindings) and supplied them as absent in the eight existing node bindings; composed the emitter in manifest.py. Withdrew the 'licence-absent' reason for the twelve disease/phenotype concept keys (they are stated by DrugCentral's omop_relationship leg, not only by a UMLS/SNOMED download). Evidence: property_coverage 444/459 (96%) -> 456/459 (99%), disease 12/18 -> 18/18, phenotype 12/19 -> 18/19; 279,036 nodes / 21,471,448 edges unchanged; verify_evidence.py RESULT: PASS (27 families, 0 unresolved endpoints, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The 1,428 disease and 753 phenotype records carrying the keys are the concepts the crosswalks resolve; the rest are nodes no DrugCentral clinical relationship reaches. Remaining 3 keys: drug and phenotype type (transport collision, carried in Parquet) and drug_drug.interaction_description.",
+      "title_lines": [
+        "Added the project relation",
+        "operation",
+        "aggregate_concept_attributes",
+        "(modules/aggregate_concept_attributes.py:",
+        "RelationOperationSpec +",
+        "RelationOperation +",
+        "ConceptAttributes shape + DuckDB",
+        "RowSourceEmitter) and two derived",
+        "relations,",
+        "drugcentral_disease_attributes and",
+        "drugcentral_phenotype_attributes,",
+        "that join",
+        "drugcentral_omop_relationships.umls_cui",
+        "through the declared",
+        "disease_identity /",
+        "phenotype_identity crosswalks in a",
+        "private Stage and collapse the",
+        "archive's per-relationship",
+        "vocabulary to one row per",
+        "canonical node:",
+        "concept_id/concept_name/snomed_full_name/snomed_conceptid",
+        "become sorted distinct lists and",
+        "umls_cui/cui_semantic_type the",
+        "smallest stated value. Declared",
+        "umls_cui, concept_ids,",
+        "concept_names, snomed_concept_ids,",
+        "snomed_full_names and",
+        "cui_semantic_type on the disease",
+        "and phenotype records with inline",
+        "Meanings, bound them from the new",
+        "relations (drugcentral_disease /",
+        "drugcentral_phenotype bindings)",
+        "and supplied them as absent in the",
+        "eight existing node bindings;",
+        "composed the emitter in",
+        "manifest.py. Withdrew the",
+        "'licence-absent' reason for the",
+        "twelve disease/phenotype concept",
+        "keys (they are stated by",
+        "DrugCentral's omop_relationship",
+        "leg, not only by a UMLS/SNOMED",
+        "download). Evidence:",
+        "property_coverage 444/459 (96%) ->",
+        "456/459 (99%), disease 12/18 ->",
+        "18/18, phenotype 12/19 -> 18/19;",
+        "279,036 nodes / 21,471,448 edges",
+        "unchanged; verify_evidence.py",
+        "RESULT: PASS (27 families, 0",
+        "unresolved endpoints, 0 rows",
+        "beyond one-per-pair); pytest 10",
+        "passed; pyright 0 errors; ekatlas",
+        "check 10 nodes / 27 edges / no",
+        "review notes. The 1,428 disease",
+        "and 753 phenotype records carrying",
+        "the keys are the concepts the",
+        "crosswalks resolve; the rest are",
+        "nodes no DrugCentral clinical",
+        "relationship reaches. Remaining 3",
+        "keys: drug and phenotype type",
+        "(transport collision, carried in",
+        "Parquet) and",
+        "drug_drug.interaction_description."
+      ],
+      "type": "revision.created",
+      "when": "2026-12-03 16:10"
+    },
+    {
+      "code": "B-14",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "4 proposals"
+        }
+      ],
+      "detail": "B-14  revision.created\n    Align exposure_disease to the disease ontology MeSH crosswalk and\u2026\n    2026-12-03 17:17\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 224,
+      "id": "ed4346ae",
+      "kind": "revision",
+      "title": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459.",
+      "title_lines": [
+        "Align exposure_disease to the",
+        "disease ontology MeSH crosswalk",
+        "and add the disease-ontology",
+        "record leg; partition the platform",
+        "phenotype associations and parents",
+        "into",
+        "phenotype_gene/phenotype_phenotype;",
+        "drop the PrimeKG GO node leftovers",
+        "and the unused go_curie operation;",
+        "scope the DrugCentral concept",
+        "attributes to the landing clinical",
+        "scope and correct the Open Targets",
+        "release label. Gates: pytest 10",
+        "passed; pyright 0 errors; ekatlas",
+        "check no review notes;",
+        "verify_evidence PASS (0",
+        "unresolved, one edge per pair, 27",
+        "families); property_coverage",
+        "456/459."
+      ],
+      "type": "revision.created",
+      "when": "2026-12-03 17:17"
+    },
+    {
+      "code": "B-15",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "2 proposals"
+        }
+      ],
+      "detail": "B-15  revision.created\n    disgenet_canonical now reads disease_identity through the HP/GO/U\u2026\n    2026-12-03 17:34\n    source: cli ekatlas revision record",
+      "evaluations": [],
+      "h": 244,
+      "id": "0a741074",
+      "kind": "revision",
+      "title": "disgenet_canonical now reads disease_identity through the HP/GO/UBERON namespace filter, matching the pipeline's disease-only UMLS map, so no curated disease association takes a phenotype key; the CTD disease binding carries sources ['ctd','mondo'] because its key is the ontology class the MeSH crosswalk denotes. Rebuilt and verified: 279,654 nodes, 21,433,395 edges; pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS; property_coverage 456/459; exposure_disease sources ['ctd','mondo'], phenotype_gene and phenotype_phenotype include open_targets.",
+      "title_lines": [
+        "disgenet_canonical now reads",
+        "disease_identity through the",
+        "HP/GO/UBERON namespace filter,",
+        "matching the pipeline's",
+        "disease-only UMLS map, so no",
+        "curated disease association takes",
+        "a phenotype key; the CTD disease",
+        "binding carries sources",
+        "['ctd','mondo'] because its key is",
+        "the ontology class the MeSH",
+        "crosswalk denotes. Rebuilt and",
+        "verified: 279,654 nodes,",
+        "21,433,395 edges; pytest 10",
+        "passed; pyright 0 errors; ekatlas",
+        "check no review notes;",
+        "verify_evidence PASS;",
+        "property_coverage 456/459;",
+        "exposure_disease sources",
+        "['ctd','mondo'], phenotype_gene",
+        "and phenotype_phenotype include",
+        "open_targets."
+      ],
+      "type": "revision.created",
+      "when": "2026-12-03 17:34"
+    },
+    {
+      "code": "B-16",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-16  revision.created\n    Applied the identifier-namespace partition to the three remaining\u2026\n    2026-12-03 17:53\n    source: cli ekatlas revision record\n\nLatest revision.",
+      "evaluations": [],
+      "h": 454,
+      "id": "78c4d4ee",
+      "kind": "latest",
+      "title": "Applied the identifier-namespace partition to the three remaining places so the disease family boundaries match the pipeline. New derived relations: ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) bound to drug_disease, and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) bound to the disease record; ot_disease_phenotype_pairs now drops a phenotype/process disease key; ot_disease_disease_parent_edges drops an HP/UBERON parent so every DIS-DIS endpoint resolves; drugcentral_drug_diseases and drugcentral_disease_attributes read disease_identity through the same namespace filter, routing the DrugCentral HP concepts to the existing drug-phenotype leg. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; ekatlas run 277,312 nodes / 21,406,897 edges; verify_evidence RESULT PASS (0 unresolved endpoints, one edge per pair, 27 families); property_coverage 456/459 (99%). Counts: disease 42,411 (from 44,753); disease_phenotype 157,144 (from 157,611); drug_disease 85,168 (from 111,056); disease_disease 47,753 (from 47,896); zero HP_/GO_/UBERON_ disease node keys or endpoints; the Open Targets HP (3,677) and GO (62) rows are covered by drug_phenotype/drug_biological_process.",
+      "title_lines": [
+        "Applied the identifier-namespace",
+        "partition to the three remaining",
+        "places so the disease family",
+        "boundaries match the pipeline. New",
+        "derived relations:",
+        "ot_drug_disease_indications (the",
+        "Open Targets indications whose",
+        "target is a disease concept) bound",
+        "to drug_disease, and",
+        "ot_disease_disease_branch (the",
+        "register's non-HP/GO/UBERON rows)",
+        "bound to the disease record;",
+        "ot_disease_phenotype_pairs now",
+        "drops a phenotype/process disease",
+        "key;",
+        "ot_disease_disease_parent_edges",
+        "drops an HP/UBERON parent so every",
+        "DIS-DIS endpoint resolves;",
+        "drugcentral_drug_diseases and",
+        "drugcentral_disease_attributes",
+        "read disease_identity through the",
+        "same namespace filter, routing the",
+        "DrugCentral HP concepts to the",
+        "existing drug-phenotype leg.",
+        "Gates: pytest 10 passed; pyright 0",
+        "errors; ekatlas check no review",
+        "notes; ekatlas run 277,312 nodes /",
+        "21,406,897 edges; verify_evidence",
+        "RESULT PASS (0 unresolved",
+        "endpoints, one edge per pair, 27",
+        "families); property_coverage",
+        "456/459 (99%). Counts: disease",
+        "42,411 (from 44,753);",
+        "disease_phenotype 157,144 (from",
+        "157,611); drug_disease 85,168",
+        "(from 111,056); disease_disease",
+        "47,753 (from 47,896); zero",
+        "HP_/GO_/UBERON_ disease node keys",
+        "or endpoints; the Open Targets HP",
+        "(3,677) and GO (62) rows are",
+        "covered by",
+        "drug_phenotype/drug_biological_process."
+      ],
+      "type": "revision.created",
+      "when": "2026-12-03 17:53"
     }
   ],
   "project": "project",
-  "summary": "10 revisions \u00b7 10 links \u00b7 0 dangling \u00b7 26 events collapsed"
+  "summary": "16 revisions \u00b7 17 links \u00b7 0 dangling \u00b7 35 events collapsed"
 }

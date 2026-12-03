@@ -609,16 +609,16 @@
         "to": "cc72aa11"
       },
       {
-        "from": "ext:48dadc59:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "48dadc59"
-      },
-      {
         "from": "ext:6cfc7a14:0",
         "kind": "external",
         "label": "cli",
         "to": "6cfc7a14"
+      },
+      {
+        "from": "ext:48dadc59:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "48dadc59"
       }
     ],
     "nodes": [
@@ -633,18 +633,6 @@
           "triage"
         ],
         "type": "proposal.created",
-        "when": "2026-11-29 19:34"
-      },
-      {
-        "code": "BEGIN-1",
-        "group": "beginning",
-        "h": 34,
-        "id": "48dadc59",
-        "title": "Beginning",
-        "title_lines": [
-          "Beginning"
-        ],
-        "type": "beginning",
         "when": "2026-11-29 19:34"
       },
       {
@@ -664,6 +652,18 @@
         "when": "2026-11-29 19:34"
       },
       {
+        "code": "BEGIN-1",
+        "group": "beginning",
+        "h": 34,
+        "id": "48dadc59",
+        "title": "Beginning",
+        "title_lines": [
+          "Beginning"
+        ],
+        "type": "beginning",
+        "when": "2026-11-29 19:34"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
@@ -679,10 +679,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:48dadc59:0",
-        "title": "ekatlas init",
+        "id": "ext:6cfc7a14:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas init"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""
@@ -691,10 +691,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:6cfc7a14:0",
-        "title": "ekatlas revision record",
+        "id": "ext:48dadc59:0",
+        "title": "ekatlas init",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas init"
         ],
         "type": "external",
         "when": ""
