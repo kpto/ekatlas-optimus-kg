@@ -1003,16 +1003,16 @@
         "to": "80205ac9"
       },
       {
-        "from": "ext:37a5bde2:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "37a5bde2"
-      },
-      {
         "from": "ext:1cca1f18:0",
         "kind": "external",
         "label": "cli",
         "to": "1cca1f18"
+      },
+      {
+        "from": "ext:8e7f23d3:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "8e7f23d3"
       },
       {
         "from": "ext:9c22bdb9:0",
@@ -1027,29 +1027,13 @@
         "to": "80205ac9"
       },
       {
-        "from": "ext:8e7f23d3:0",
+        "from": "ext:37a5bde2:0",
         "kind": "external",
         "label": "cli",
-        "to": "8e7f23d3"
+        "to": "37a5bde2"
       }
     ],
     "nodes": [
-      {
-        "code": "B-2",
-        "group": "revision",
-        "h": 74,
-        "id": "37a5bde2",
-        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
-        "title_lines": [
-          "DIS-GEN family built (gene +",
-          "disease + edges from HGNC and",
-          "DisGeNET); de-duplication guard",
-          "added; PrimeKG gene-gene recorded",
-          "as a typed-adapter finding."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 19:44"
-      },
       {
         "code": "P-5",
         "group": "proposal",
@@ -1064,6 +1048,33 @@
           "numerically is translated in one",
           "declared place rather than per",
           "relation."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "P-6",
+        "group": "proposal",
+        "h": 184,
+        "id": "8e7f23d3",
+        "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
+        "title_lines": [
+          "Back every one of the ten node",
+          "types and twenty-seven edge",
+          "families with real rows: source",
+          "relations over OT",
+          "target/disease/molecule/indication/mechanism/disease-phenotype,",
+          "Bgee, DisGeNET, PrimeKG, Reactome,",
+          "CTD, OnSIDES, GO/HP/Uberon;",
+          "derived relations for each array",
+          "expansion, namespace split and",
+          "hierarchy join; one binding per",
+          "record grouped by the edge's",
+          "source node. Mixed key spaces",
+          "(ChEMBL vs RxNorm drugs, HPO vs",
+          "MedDRA phenotypes, Ensembl vs",
+          "Entrez genes) are carried as",
+          "declared limitations."
         ],
         "type": "proposal.created",
         "when": "2026-11-29 20:13"
@@ -1118,40 +1129,29 @@
         "when": "2026-11-29 20:18"
       },
       {
-        "code": "P-6",
-        "group": "proposal",
-        "h": 184,
-        "id": "8e7f23d3",
-        "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
+        "code": "B-2",
+        "group": "revision",
+        "h": 74,
+        "id": "37a5bde2",
+        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
         "title_lines": [
-          "Back every one of the ten node",
-          "types and twenty-seven edge",
-          "families with real rows: source",
-          "relations over OT",
-          "target/disease/molecule/indication/mechanism/disease-phenotype,",
-          "Bgee, DisGeNET, PrimeKG, Reactome,",
-          "CTD, OnSIDES, GO/HP/Uberon;",
-          "derived relations for each array",
-          "expansion, namespace split and",
-          "hierarchy join; one binding per",
-          "record grouped by the edge's",
-          "source node. Mixed key spaces",
-          "(ChEMBL vs RxNorm drugs, HPO vs",
-          "MedDRA phenotypes, Ensembl vs",
-          "Entrez genes) are carried as",
-          "declared limitations."
+          "DIS-GEN family built (gene +",
+          "disease + edges from HGNC and",
+          "DisGeNET); de-duplication guard",
+          "added; PrimeKG gene-gene recorded",
+          "as a typed-adapter finding."
         ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:13"
+        "type": "revision.created",
+        "when": "2026-11-29 19:44"
       },
       {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:37a5bde2:0",
-        "title": "ekatlas revision record",
+        "id": "ext:1cca1f18:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
@@ -1160,7 +1160,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:1cca1f18:0",
+        "id": "ext:8e7f23d3:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -1196,10 +1196,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:8e7f23d3:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:37a5bde2:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

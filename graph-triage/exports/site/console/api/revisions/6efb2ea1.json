@@ -603,12 +603,6 @@
         "to": "2e9dc64c"
       },
       {
-        "from": "ext:d1c655d4:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "d1c655d4"
-      },
-      {
         "from": "ext:2e9dc64c:0",
         "kind": "external",
         "label": "cli",
@@ -619,29 +613,15 @@
         "kind": "external",
         "label": "cli",
         "to": "6efb2ea1"
+      },
+      {
+        "from": "ext:d1c655d4:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "d1c655d4"
       }
     ],
     "nodes": [
-      {
-        "code": "B-3",
-        "group": "revision",
-        "h": 114,
-        "id": "d1c655d4",
-        "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
-        "title_lines": [
-          "Added the collapse_mechanisms",
-          "relation operation so each",
-          "drug-gene pair has one",
-          "representative action type with",
-          "its relation_assertions and",
-          "relation_conflict; removed the",
-          "unused max-phase column from",
-          "drug_indications and deduplicated",
-          "it."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:13"
-      },
       {
         "code": "P-4",
         "group": "proposal",
@@ -669,16 +649,24 @@
         "when": "2026-11-29 20:17"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:d1c655d4:0",
-        "title": "ekatlas revision record",
+        "code": "B-3",
+        "group": "revision",
+        "h": 114,
+        "id": "d1c655d4",
+        "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
         "title_lines": [
-          "ekatlas revision record"
+          "Added the collapse_mechanisms",
+          "relation operation so each",
+          "drug-gene pair has one",
+          "representative action type with",
+          "its relation_assertions and",
+          "relation_conflict; removed the",
+          "unused max-phase column from",
+          "drug_indications and deduplicated",
+          "it."
         ],
-        "type": "external",
-        "when": ""
+        "type": "revision.created",
+        "when": "2026-11-29 20:13"
       },
       {
         "code": "cli",
@@ -697,6 +685,18 @@
         "group": "external",
         "h": 34,
         "id": "ext:6efb2ea1:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:d1c655d4:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"

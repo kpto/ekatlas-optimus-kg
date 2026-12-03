@@ -3254,12 +3254,6 @@
         "to": "238d0ac7"
       },
       {
-        "from": "ext:238d0ac7:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "238d0ac7"
-      },
-      {
         "from": "ext:08504d79:0",
         "kind": "external",
         "label": "cli",
@@ -3270,9 +3264,69 @@
         "kind": "external",
         "label": "cli",
         "to": "7b4348eb"
+      },
+      {
+        "from": "ext:238d0ac7:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "238d0ac7"
       }
     ],
     "nodes": [
+      {
+        "code": "B-11",
+        "group": "revision",
+        "h": 324,
+        "id": "08504d79",
+        "title": "The five exposure families now read the CTD exposure-event export instead of PrimeKG interaction rows: ctd_exposure_gene (inner join of the CTD marker symbol to the Open Targets approved symbol), ctd_go_terms (CTD phenotypeid to the Gene Ontology class, carrying the namespace), ctd_stressors (distinct stressors) and ctd_exposure_exposure (markers that are themselves stressors); the five edges carry the 31 exposure-profile fields (age_bucket applied) through the collapse, and the PrimeKG exposure relations and node bindings are removed. The CTD decoder exposes exposuremarker/exposuremarkerid. Evidence: property_coverage 291/459 (63%) -> 441/459 (96%), all six exposure families 33/33; verify_evidence.py RESULT: PASS (27 families, 0 unresolved, 0 rows beyond one-per-pair); 279,036 nodes / 21,471,448 edges; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 44 derived relations / 64 bindings / no review notes.",
+        "title_lines": [
+          "The five exposure families now",
+          "read the CTD exposure-event export",
+          "instead of PrimeKG interaction",
+          "rows: ctd_exposure_gene (inner",
+          "join of the CTD marker symbol to",
+          "the Open Targets approved symbol),",
+          "ctd_go_terms (CTD phenotypeid to",
+          "the Gene Ontology class, carrying",
+          "the namespace), ctd_stressors",
+          "(distinct stressors) and",
+          "ctd_exposure_exposure (markers",
+          "that are themselves stressors);",
+          "the five edges carry the 31",
+          "exposure-profile fields",
+          "(age_bucket applied) through the",
+          "collapse, and the PrimeKG exposure",
+          "relations and node bindings are",
+          "removed. The CTD decoder exposes",
+          "exposuremarker/exposuremarkerid.",
+          "Evidence: property_coverage",
+          "291/459 (63%) -> 441/459 (96%),",
+          "all six exposure families 33/33;",
+          "verify_evidence.py RESULT: PASS",
+          "(27 families, 0 unresolved, 0 rows",
+          "beyond one-per-pair); 279,036",
+          "nodes / 21,471,448 edges; pytest",
+          "10 passed; pyright 0 errors;",
+          "ekatlas check 10 nodes / 27 edges",
+          "/ 44 derived relations / 64",
+          "bindings / no review notes."
+        ],
+        "type": "revision.created",
+        "when": "2026-12-03 14:48"
+      },
+      {
+        "code": "P-32",
+        "group": "proposal",
+        "h": 44,
+        "id": "7b4348eb",
+        "title": "Open Targets prefix partition and the type payload",
+        "title_lines": [
+          "Open Targets prefix partition and",
+          "the type payload"
+        ],
+        "type": "proposal.created",
+        "when": "2026-12-03 15:38"
+      },
       {
         "code": "B-12",
         "group": "revision",
@@ -3329,72 +3383,6 @@
         "when": "2026-12-03 15:44"
       },
       {
-        "code": "B-11",
-        "group": "revision",
-        "h": 324,
-        "id": "08504d79",
-        "title": "The five exposure families now read the CTD exposure-event export instead of PrimeKG interaction rows: ctd_exposure_gene (inner join of the CTD marker symbol to the Open Targets approved symbol), ctd_go_terms (CTD phenotypeid to the Gene Ontology class, carrying the namespace), ctd_stressors (distinct stressors) and ctd_exposure_exposure (markers that are themselves stressors); the five edges carry the 31 exposure-profile fields (age_bucket applied) through the collapse, and the PrimeKG exposure relations and node bindings are removed. The CTD decoder exposes exposuremarker/exposuremarkerid. Evidence: property_coverage 291/459 (63%) -> 441/459 (96%), all six exposure families 33/33; verify_evidence.py RESULT: PASS (27 families, 0 unresolved, 0 rows beyond one-per-pair); 279,036 nodes / 21,471,448 edges; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 44 derived relations / 64 bindings / no review notes.",
-        "title_lines": [
-          "The five exposure families now",
-          "read the CTD exposure-event export",
-          "instead of PrimeKG interaction",
-          "rows: ctd_exposure_gene (inner",
-          "join of the CTD marker symbol to",
-          "the Open Targets approved symbol),",
-          "ctd_go_terms (CTD phenotypeid to",
-          "the Gene Ontology class, carrying",
-          "the namespace), ctd_stressors",
-          "(distinct stressors) and",
-          "ctd_exposure_exposure (markers",
-          "that are themselves stressors);",
-          "the five edges carry the 31",
-          "exposure-profile fields",
-          "(age_bucket applied) through the",
-          "collapse, and the PrimeKG exposure",
-          "relations and node bindings are",
-          "removed. The CTD decoder exposes",
-          "exposuremarker/exposuremarkerid.",
-          "Evidence: property_coverage",
-          "291/459 (63%) -> 441/459 (96%),",
-          "all six exposure families 33/33;",
-          "verify_evidence.py RESULT: PASS",
-          "(27 families, 0 unresolved, 0 rows",
-          "beyond one-per-pair); 279,036",
-          "nodes / 21,471,448 edges; pytest",
-          "10 passed; pyright 0 errors;",
-          "ekatlas check 10 nodes / 27 edges",
-          "/ 44 derived relations / 64",
-          "bindings / no review notes."
-        ],
-        "type": "revision.created",
-        "when": "2026-12-03 14:48"
-      },
-      {
-        "code": "P-32",
-        "group": "proposal",
-        "h": 44,
-        "id": "7b4348eb",
-        "title": "Open Targets prefix partition and the type payload",
-        "title_lines": [
-          "Open Targets prefix partition and",
-          "the type payload"
-        ],
-        "type": "proposal.created",
-        "when": "2026-12-03 15:38"
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:238d0ac7:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
         "code": "cli",
         "group": "external",
         "h": 34,
@@ -3414,6 +3402,18 @@
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:238d0ac7:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

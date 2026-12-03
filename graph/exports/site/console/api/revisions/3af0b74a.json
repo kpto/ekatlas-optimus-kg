@@ -1003,18 +1003,6 @@
         "to": "3af0b74a"
       },
       {
-        "from": "ext:440758a3:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "440758a3"
-      },
-      {
-        "from": "ext:80205ac9:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "80205ac9"
-      },
-      {
         "from": "ext:bf3b891c:0",
         "kind": "external",
         "label": "cli",
@@ -1027,6 +1015,18 @@
         "to": "3af0b74a"
       },
       {
+        "from": "ext:440758a3:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "440758a3"
+      },
+      {
+        "from": "ext:80205ac9:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "80205ac9"
+      },
+      {
         "from": "ext:1da491ef:0",
         "kind": "external",
         "label": "cli",
@@ -1034,45 +1034,6 @@
       }
     ],
     "nodes": [
-      {
-        "code": "P-9",
-        "group": "proposal",
-        "h": 74,
-        "id": "440758a3",
-        "title": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves.",
-        "title_lines": [
-          "Join each is_a edge to the subject",
-          "term's namespace so a hierarchy",
-          "family is selected by its child's",
-          "namespace and every child endpoint",
-          "resolves."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:31"
-      },
-      {
-        "code": "B-3",
-        "group": "revision",
-        "h": 144,
-        "id": "80205ac9",
-        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
-        "title_lines": [
-          "Every declared node type and edge",
-          "family now produced: 10 nodes, 27",
-          "families, 327,402 nodes and",
-          "21,411,147 edges. Four",
-          "project-local decoders (OBO JSON,",
-          "PrimeKG, Reactome, CTD), one",
-          "go_curie value operation, 22",
-          "source relations, 11 derived",
-          "relations and 42 bindings; pytest",
-          "10 passed, pyright 0 errors,",
-          "ekatlas check (10 nodes, 27 edges,",
-          "no review notes)."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:18"
-      },
       {
         "code": "P-7",
         "group": "proposal",
@@ -1127,6 +1088,45 @@
         "when": "2026-11-29 20:34"
       },
       {
+        "code": "P-9",
+        "group": "proposal",
+        "h": 74,
+        "id": "440758a3",
+        "title": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves.",
+        "title_lines": [
+          "Join each is_a edge to the subject",
+          "term's namespace so a hierarchy",
+          "family is selected by its child's",
+          "namespace and every child endpoint",
+          "resolves."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:31"
+      },
+      {
+        "code": "B-3",
+        "group": "revision",
+        "h": 144,
+        "id": "80205ac9",
+        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+        "title_lines": [
+          "Every declared node type and edge",
+          "family now produced: 10 nodes, 27",
+          "families, 327,402 nodes and",
+          "21,411,147 edges. Four",
+          "project-local decoders (OBO JSON,",
+          "PrimeKG, Reactome, CTD), one",
+          "go_curie value operation, 22",
+          "source relations, 11 derived",
+          "relations and 42 bindings; pytest",
+          "10 passed, pyright 0 errors,",
+          "ekatlas check (10 nodes, 27 edges,",
+          "no review notes)."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 20:18"
+      },
+      {
         "code": "P-8",
         "group": "proposal",
         "h": 214,
@@ -1160,30 +1160,6 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:440758a3:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:80205ac9:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
         "id": "ext:bf3b891c:0",
         "title": "ekatlas proposal create",
         "title_lines": [
@@ -1197,6 +1173,30 @@
         "group": "external",
         "h": 34,
         "id": "ext:3af0b74a:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:440758a3:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:80205ac9:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"

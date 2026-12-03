@@ -3254,16 +3254,16 @@
         "to": "08504d79"
       },
       {
-        "from": "ext:0e9c13c5:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "0e9c13c5"
-      },
-      {
         "from": "ext:08504d79:0",
         "kind": "external",
         "label": "cli",
         "to": "08504d79"
+      },
+      {
+        "from": "ext:0e9c13c5:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "0e9c13c5"
       },
       {
         "from": "ext:addb6b23:0",
@@ -3273,36 +3273,6 @@
       }
     ],
     "nodes": [
-      {
-        "code": "B-10",
-        "group": "revision",
-        "h": 214,
-        "id": "0e9c13c5",
-        "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green.",
-        "title_lines": [
-          "Declared the reachable property",
-          "payload: ctd_age_buckets with the",
-          "age_bucket operation; Open Targets",
-          "nested references flattened into",
-          "source_ids/source_urls/reference_ids",
-          "and highest_clinical_trial_phase;",
-          "DrugCentral omop_relationship",
-          "decoded into",
-          "drugcentral_drug_diseases,",
-          "drugcentral_drug_phenotypes and",
-          "drugcentral_unii_identifiers; UNII",
-          "carried as",
-          "drug.unique_ingredient_identifier.",
-          "Left drug.type and",
-          "drug_drug.interaction_description",
-          "absent with recorded reasons.",
-          "property_coverage 291/459 (63%);",
-          "verify_evidence PASS; pytest,",
-          "pyright and ekatlas check green."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-30 18:17"
-      },
       {
         "code": "B-11",
         "group": "revision",
@@ -3343,6 +3313,36 @@
         ],
         "type": "revision.created",
         "when": "2026-12-03 14:48"
+      },
+      {
+        "code": "B-10",
+        "group": "revision",
+        "h": 214,
+        "id": "0e9c13c5",
+        "title": "Declared the reachable property payload: ctd_age_buckets with the age_bucket operation; Open Targets nested references flattened into source_ids/source_urls/reference_ids and highest_clinical_trial_phase; DrugCentral omop_relationship decoded into drugcentral_drug_diseases, drugcentral_drug_phenotypes and drugcentral_unii_identifiers; UNII carried as drug.unique_ingredient_identifier. Left drug.type and drug_drug.interaction_description absent with recorded reasons. property_coverage 291/459 (63%); verify_evidence PASS; pytest, pyright and ekatlas check green.",
+        "title_lines": [
+          "Declared the reachable property",
+          "payload: ctd_age_buckets with the",
+          "age_bucket operation; Open Targets",
+          "nested references flattened into",
+          "source_ids/source_urls/reference_ids",
+          "and highest_clinical_trial_phase;",
+          "DrugCentral omop_relationship",
+          "decoded into",
+          "drugcentral_drug_diseases,",
+          "drugcentral_drug_phenotypes and",
+          "drugcentral_unii_identifiers; UNII",
+          "carried as",
+          "drug.unique_ingredient_identifier.",
+          "Left drug.type and",
+          "drug_drug.interaction_description",
+          "absent with recorded reasons.",
+          "property_coverage 291/459 (63%);",
+          "verify_evidence PASS; pytest,",
+          "pyright and ekatlas check green."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-30 18:17"
       },
       {
         "code": "P-31",
@@ -3390,7 +3390,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:0e9c13c5:0",
+        "id": "ext:08504d79:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
@@ -3402,7 +3402,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:08504d79:0",
+        "id": "ext:0e9c13c5:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"

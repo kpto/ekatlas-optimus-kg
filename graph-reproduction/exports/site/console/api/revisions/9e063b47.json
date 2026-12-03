@@ -3360,28 +3360,28 @@
         "to": "9e063b47"
       },
       {
-        "from": "ext:8d0225d3:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "8d0225d3"
-      },
-      {
-        "from": "ext:fca3b9b0:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "fca3b9b0"
-      },
-      {
         "from": "ext:41984ab5:0",
         "kind": "external",
         "label": "cli",
         "to": "41984ab5"
       },
       {
+        "from": "ext:8d0225d3:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "8d0225d3"
+      },
+      {
         "from": "ext:64eaca9b:0",
         "kind": "external",
         "label": "cli",
         "to": "64eaca9b"
+      },
+      {
+        "from": "ext:fca3b9b0:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "fca3b9b0"
       }
     ],
     "nodes": [
@@ -3442,31 +3442,6 @@
         "when": "2026-11-30 01:09"
       },
       {
-        "code": "P-25",
-        "group": "proposal",
-        "h": 44,
-        "id": "8d0225d3",
-        "title": "Remaining accessible property payload",
-        "title_lines": [
-          "Remaining accessible property",
-          "payload"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-30 01:02"
-      },
-      {
-        "code": "P-24",
-        "group": "proposal",
-        "h": 34,
-        "id": "fca3b9b0",
-        "title": "DrugCentral structure descriptors",
-        "title_lines": [
-          "DrugCentral structure descriptors"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-30 01:01"
-      },
-      {
         "code": "B-7",
         "group": "revision",
         "h": 414,
@@ -3517,6 +3492,19 @@
         "when": "2026-11-30 00:28"
       },
       {
+        "code": "P-25",
+        "group": "proposal",
+        "h": 44,
+        "id": "8d0225d3",
+        "title": "Remaining accessible property payload",
+        "title_lines": [
+          "Remaining accessible property",
+          "payload"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-30 01:02"
+      },
+      {
         "code": "P-23",
         "group": "proposal",
         "h": 34,
@@ -3529,10 +3517,34 @@
         "when": "2026-11-30 01:01"
       },
       {
+        "code": "P-24",
+        "group": "proposal",
+        "h": 34,
+        "id": "fca3b9b0",
+        "title": "DrugCentral structure descriptors",
+        "title_lines": [
+          "DrugCentral structure descriptors"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-30 01:01"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
         "id": "ext:9e063b47:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:41984ab5:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
@@ -3556,7 +3568,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:fca3b9b0:0",
+        "id": "ext:64eaca9b:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -3568,19 +3580,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:41984ab5:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:64eaca9b:0",
+        "id": "ext:fca3b9b0:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"

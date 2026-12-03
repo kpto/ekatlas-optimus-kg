@@ -3342,16 +3342,16 @@
         "to": "4caa7a29"
       },
       {
-        "from": "ext:ed4346ae:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "ed4346ae"
-      },
-      {
         "from": "ext:0a741074:0",
         "kind": "external",
         "label": "cli",
         "to": "0a741074"
+      },
+      {
+        "from": "ext:4caa7a29:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "4caa7a29"
       },
       {
         "from": "ext:7b166af1:0",
@@ -3366,43 +3366,13 @@
         "to": "634354d5"
       },
       {
-        "from": "ext:4caa7a29:0",
+        "from": "ext:ed4346ae:0",
         "kind": "external",
         "label": "cli",
-        "to": "4caa7a29"
+        "to": "ed4346ae"
       }
     ],
     "nodes": [
-      {
-        "code": "B-14",
-        "group": "revision",
-        "h": 214,
-        "id": "ed4346ae",
-        "title": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459.",
-        "title_lines": [
-          "Align exposure_disease to the",
-          "disease ontology MeSH crosswalk",
-          "and add the disease-ontology",
-          "record leg; partition the platform",
-          "phenotype associations and parents",
-          "into",
-          "phenotype_gene/phenotype_phenotype;",
-          "drop the PrimeKG GO node leftovers",
-          "and the unused go_curie operation;",
-          "scope the DrugCentral concept",
-          "attributes to the landing clinical",
-          "scope and correct the Open Targets",
-          "release label. Gates: pytest 10",
-          "passed; pyright 0 errors; ekatlas",
-          "check no review notes;",
-          "verify_evidence PASS (0",
-          "unresolved, one edge per pair, 27",
-          "families); property_coverage",
-          "456/459."
-        ],
-        "type": "revision.created",
-        "when": "2026-12-03 17:17"
-      },
       {
         "code": "B-15",
         "group": "revision",
@@ -3434,6 +3404,21 @@
         ],
         "type": "revision.created",
         "when": "2026-12-03 17:34"
+      },
+      {
+        "code": "P-38",
+        "group": "proposal",
+        "h": 64,
+        "id": "4caa7a29",
+        "title": "Exclude the phenotype/process/anatomy namespaces from the DisGeNET disease crosswalk",
+        "title_lines": [
+          "Exclude the",
+          "phenotype/process/anatomy",
+          "namespaces from the DisGeNET",
+          "disease crosswalk"
+        ],
+        "type": "proposal.created",
+        "when": "2026-12-03 17:20"
       },
       {
         "code": "B-13",
@@ -3523,25 +3508,40 @@
         "when": "2026-12-03 17:13"
       },
       {
-        "code": "P-38",
-        "group": "proposal",
-        "h": 64,
-        "id": "4caa7a29",
-        "title": "Exclude the phenotype/process/anatomy namespaces from the DisGeNET disease crosswalk",
+        "code": "B-14",
+        "group": "revision",
+        "h": 214,
+        "id": "ed4346ae",
+        "title": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459.",
         "title_lines": [
-          "Exclude the",
-          "phenotype/process/anatomy",
-          "namespaces from the DisGeNET",
-          "disease crosswalk"
+          "Align exposure_disease to the",
+          "disease ontology MeSH crosswalk",
+          "and add the disease-ontology",
+          "record leg; partition the platform",
+          "phenotype associations and parents",
+          "into",
+          "phenotype_gene/phenotype_phenotype;",
+          "drop the PrimeKG GO node leftovers",
+          "and the unused go_curie operation;",
+          "scope the DrugCentral concept",
+          "attributes to the landing clinical",
+          "scope and correct the Open Targets",
+          "release label. Gates: pytest 10",
+          "passed; pyright 0 errors; ekatlas",
+          "check no review notes;",
+          "verify_evidence PASS (0",
+          "unresolved, one edge per pair, 27",
+          "families); property_coverage",
+          "456/459."
         ],
-        "type": "proposal.created",
-        "when": "2026-12-03 17:20"
+        "type": "revision.created",
+        "when": "2026-12-03 17:17"
       },
       {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:ed4346ae:0",
+        "id": "ext:0a741074:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
@@ -3553,10 +3553,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:0a741074:0",
-        "title": "ekatlas revision record",
+        "id": "ext:4caa7a29:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
@@ -3589,10 +3589,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:4caa7a29:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:ed4346ae:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

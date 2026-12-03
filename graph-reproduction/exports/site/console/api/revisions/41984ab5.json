@@ -3260,16 +3260,16 @@
         "to": "41984ab5"
       },
       {
-        "from": "ext:cf1e2006:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "cf1e2006"
-      },
-      {
         "from": "ext:12e6a7d7:0",
         "kind": "external",
         "label": "cli",
         "to": "12e6a7d7"
+      },
+      {
+        "from": "ext:cf1e2006:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "cf1e2006"
       }
     ],
     "nodes": [
@@ -3322,18 +3322,6 @@
         ],
         "type": "revision.created",
         "when": "2026-11-30 00:28"
-      },
-      {
-        "code": "P-22",
-        "group": "proposal",
-        "h": 34,
-        "id": "cf1e2006",
-        "title": "Type-specific property payload",
-        "title_lines": [
-          "Type-specific property payload"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-30 00:27"
       },
       {
         "code": "B-6",
@@ -3391,6 +3379,18 @@
         "when": "2026-11-29 23:45"
       },
       {
+        "code": "P-22",
+        "group": "proposal",
+        "h": 34,
+        "id": "cf1e2006",
+        "title": "Type-specific property payload",
+        "title_lines": [
+          "Type-specific property payload"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-30 00:27"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
@@ -3406,10 +3406,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:cf1e2006:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:12e6a7d7:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""
@@ -3418,10 +3418,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:12e6a7d7:0",
-        "title": "ekatlas revision record",
+        "id": "ext:cf1e2006:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

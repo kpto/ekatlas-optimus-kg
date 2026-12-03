@@ -603,12 +603,6 @@
         "to": "d1c655d4"
       },
       {
-        "from": "ext:a907b54f:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "a907b54f"
-      },
-      {
         "from": "ext:d1c655d4:0",
         "kind": "external",
         "label": "cli",
@@ -619,35 +613,15 @@
         "kind": "external",
         "label": "cli",
         "to": "6cfc7a14"
+      },
+      {
+        "from": "ext:a907b54f:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "a907b54f"
       }
     ],
     "nodes": [
-      {
-        "code": "P-3",
-        "group": "proposal",
-        "h": 174,
-        "id": "a907b54f",
-        "title": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair.",
-        "title_lines": [
-          "Several Open Targets mechanism",
-          "rows pair the same drug and gene",
-          "under different action types. A",
-          "project relation operation",
-          "collapses each pair to the",
-          "lexicographically smallest action",
-          "type and records every action type",
-          "and a conflict flag, so a",
-          "drug_gene edge has a unique key",
-          "and carries the disagreement as",
-          "evidence rather than as parallel",
-          "edges. The drug-disease indication",
-          "relation likewise drops its unused",
-          "max-phase column and deduplicates",
-          "to one row per asserted pair."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:13"
-      },
       {
         "code": "B-3",
         "group": "revision",
@@ -685,16 +659,30 @@
         "when": "2026-11-29 19:34"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:a907b54f:0",
-        "title": "ekatlas proposal create",
+        "code": "P-3",
+        "group": "proposal",
+        "h": 174,
+        "id": "a907b54f",
+        "title": "Several Open Targets mechanism rows pair the same drug and gene under different action types. A project relation operation collapses each pair to the lexicographically smallest action type and records every action type and a conflict flag, so a drug_gene edge has a unique key and carries the disagreement as evidence rather than as parallel edges. The drug-disease indication relation likewise drops its unused max-phase column and deduplicates to one row per asserted pair.",
         "title_lines": [
-          "ekatlas proposal create"
+          "Several Open Targets mechanism",
+          "rows pair the same drug and gene",
+          "under different action types. A",
+          "project relation operation",
+          "collapses each pair to the",
+          "lexicographically smallest action",
+          "type and records every action type",
+          "and a conflict flag, so a",
+          "drug_gene edge has a unique key",
+          "and carries the disagreement as",
+          "evidence rather than as parallel",
+          "edges. The drug-disease indication",
+          "relation likewise drops its unused",
+          "max-phase column and deduplicates",
+          "to one row per asserted pair."
         ],
-        "type": "external",
-        "when": ""
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
       },
       {
         "code": "cli",
@@ -716,6 +704,18 @@
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:a907b54f:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

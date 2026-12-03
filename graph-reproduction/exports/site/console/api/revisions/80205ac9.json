@@ -3354,16 +3354,10 @@
         "to": "80205ac9"
       },
       {
-        "from": "ext:1cca1f18:0",
+        "from": "ext:8e7f23d3:0",
         "kind": "external",
         "label": "cli",
-        "to": "1cca1f18"
-      },
-      {
-        "from": "ext:80205ac9:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "80205ac9"
+        "to": "8e7f23d3"
       },
       {
         "from": "ext:37a5bde2:0",
@@ -3378,53 +3372,45 @@
         "to": "9c22bdb9"
       },
       {
-        "from": "ext:8e7f23d3:0",
+        "from": "ext:1cca1f18:0",
         "kind": "external",
         "label": "cli",
-        "to": "8e7f23d3"
+        "to": "1cca1f18"
+      },
+      {
+        "from": "ext:80205ac9:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "80205ac9"
       }
     ],
     "nodes": [
       {
-        "code": "P-5",
+        "code": "P-6",
         "group": "proposal",
-        "h": 94,
-        "id": "1cca1f18",
-        "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
+        "h": 184,
+        "id": "8e7f23d3",
+        "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
         "title_lines": [
-          "Add one value operation that",
-          "recovers a GO CURIE from an",
-          "unpadded term number, so every",
-          "source that spells a GO term",
-          "numerically is translated in one",
-          "declared place rather than per",
-          "relation."
+          "Back every one of the ten node",
+          "types and twenty-seven edge",
+          "families with real rows: source",
+          "relations over OT",
+          "target/disease/molecule/indication/mechanism/disease-phenotype,",
+          "Bgee, DisGeNET, PrimeKG, Reactome,",
+          "CTD, OnSIDES, GO/HP/Uberon;",
+          "derived relations for each array",
+          "expansion, namespace split and",
+          "hierarchy join; one binding per",
+          "record grouped by the edge's",
+          "source node. Mixed key spaces",
+          "(ChEMBL vs RxNorm drugs, HPO vs",
+          "MedDRA phenotypes, Ensembl vs",
+          "Entrez genes) are carried as",
+          "declared limitations."
         ],
         "type": "proposal.created",
         "when": "2026-11-29 20:13"
-      },
-      {
-        "code": "B-3",
-        "group": "revision",
-        "h": 144,
-        "id": "80205ac9",
-        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
-        "title_lines": [
-          "Every declared node type and edge",
-          "family now produced: 10 nodes, 27",
-          "families, 327,402 nodes and",
-          "21,411,147 edges. Four",
-          "project-local decoders (OBO JSON,",
-          "PrimeKG, Reactome, CTD), one",
-          "go_curie value operation, 22",
-          "source relations, 11 derived",
-          "relations and 42 bindings; pytest",
-          "10 passed, pyright 0 errors,",
-          "ekatlas check (10 nodes, 27 edges,",
-          "no review notes)."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:18"
       },
       {
         "code": "B-2",
@@ -3469,52 +3455,54 @@
         "when": "2026-11-29 20:13"
       },
       {
-        "code": "P-6",
+        "code": "P-5",
         "group": "proposal",
-        "h": 184,
-        "id": "8e7f23d3",
-        "title": "Back every one of the ten node types and twenty-seven edge families with real rows: source relations over OT target/disease/molecule/indication/mechanism/disease-phenotype, Bgee, DisGeNET, PrimeKG, Reactome, CTD, OnSIDES, GO/HP/Uberon; derived relations for each array expansion, namespace split and hierarchy join; one binding per record grouped by the edge's source node. Mixed key spaces (ChEMBL vs RxNorm drugs, HPO vs MedDRA phenotypes, Ensembl vs Entrez genes) are carried as declared limitations.",
+        "h": 94,
+        "id": "1cca1f18",
+        "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
         "title_lines": [
-          "Back every one of the ten node",
-          "types and twenty-seven edge",
-          "families with real rows: source",
-          "relations over OT",
-          "target/disease/molecule/indication/mechanism/disease-phenotype,",
-          "Bgee, DisGeNET, PrimeKG, Reactome,",
-          "CTD, OnSIDES, GO/HP/Uberon;",
-          "derived relations for each array",
-          "expansion, namespace split and",
-          "hierarchy join; one binding per",
-          "record grouped by the edge's",
-          "source node. Mixed key spaces",
-          "(ChEMBL vs RxNorm drugs, HPO vs",
-          "MedDRA phenotypes, Ensembl vs",
-          "Entrez genes) are carried as",
-          "declared limitations."
+          "Add one value operation that",
+          "recovers a GO CURIE from an",
+          "unpadded term number, so every",
+          "source that spells a GO term",
+          "numerically is translated in one",
+          "declared place rather than per",
+          "relation."
         ],
         "type": "proposal.created",
         "when": "2026-11-29 20:13"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:1cca1f18:0",
-        "title": "ekatlas proposal create",
+        "code": "B-3",
+        "group": "revision",
+        "h": 144,
+        "id": "80205ac9",
+        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
         "title_lines": [
-          "ekatlas proposal create"
+          "Every declared node type and edge",
+          "family now produced: 10 nodes, 27",
+          "families, 327,402 nodes and",
+          "21,411,147 edges. Four",
+          "project-local decoders (OBO JSON,",
+          "PrimeKG, Reactome, CTD), one",
+          "go_curie value operation, 22",
+          "source relations, 11 derived",
+          "relations and 42 bindings; pytest",
+          "10 passed, pyright 0 errors,",
+          "ekatlas check (10 nodes, 27 edges,",
+          "no review notes)."
         ],
-        "type": "external",
-        "when": ""
+        "type": "revision.created",
+        "when": "2026-11-29 20:18"
       },
       {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:80205ac9:0",
-        "title": "ekatlas revision record",
+        "id": "ext:8e7f23d3:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
@@ -3547,10 +3535,22 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:8e7f23d3:0",
+        "id": "ext:1cca1f18:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:80205ac9:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

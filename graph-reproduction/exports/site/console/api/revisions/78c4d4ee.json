@@ -3254,10 +3254,10 @@
         "to": "78c4d4ee"
       },
       {
-        "from": "ext:0a741074:0",
+        "from": "ext:6b7afd56:0",
         "kind": "external",
         "label": "cli",
-        "to": "0a741074"
+        "to": "6b7afd56"
       },
       {
         "from": "ext:78c4d4ee:0",
@@ -3266,44 +3266,25 @@
         "to": "78c4d4ee"
       },
       {
-        "from": "ext:6b7afd56:0",
+        "from": "ext:0a741074:0",
         "kind": "external",
         "label": "cli",
-        "to": "6b7afd56"
+        "to": "0a741074"
       }
     ],
     "nodes": [
       {
-        "code": "B-15",
-        "group": "revision",
-        "h": 234,
-        "id": "0a741074",
-        "title": "disgenet_canonical now reads disease_identity through the HP/GO/UBERON namespace filter, matching the pipeline's disease-only UMLS map, so no curated disease association takes a phenotype key; the CTD disease binding carries sources ['ctd','mondo'] because its key is the ontology class the MeSH crosswalk denotes. Rebuilt and verified: 279,654 nodes, 21,433,395 edges; pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS; property_coverage 456/459; exposure_disease sources ['ctd','mondo'], phenotype_gene and phenotype_phenotype include open_targets.",
+        "code": "P-39",
+        "group": "proposal",
+        "h": 44,
+        "id": "6b7afd56",
+        "title": "Partition the disease families by identifier namespace",
         "title_lines": [
-          "disgenet_canonical now reads",
-          "disease_identity through the",
-          "HP/GO/UBERON namespace filter,",
-          "matching the pipeline's",
-          "disease-only UMLS map, so no",
-          "curated disease association takes",
-          "a phenotype key; the CTD disease",
-          "binding carries sources",
-          "['ctd','mondo'] because its key is",
-          "the ontology class the MeSH",
-          "crosswalk denotes. Rebuilt and",
-          "verified: 279,654 nodes,",
-          "21,433,395 edges; pytest 10",
-          "passed; pyright 0 errors; ekatlas",
-          "check no review notes;",
-          "verify_evidence PASS;",
-          "property_coverage 456/459;",
-          "exposure_disease sources",
-          "['ctd','mondo'], phenotype_gene",
-          "and phenotype_phenotype include",
-          "open_targets."
+          "Partition the disease families by",
+          "identifier namespace"
         ],
-        "type": "revision.created",
-        "when": "2026-12-03 17:34"
+        "type": "proposal.created",
+        "when": "2026-12-03 17:53"
       },
       {
         "code": "B-16",
@@ -3359,26 +3340,45 @@
         "when": "2026-12-03 17:53"
       },
       {
-        "code": "P-39",
-        "group": "proposal",
-        "h": 44,
-        "id": "6b7afd56",
-        "title": "Partition the disease families by identifier namespace",
+        "code": "B-15",
+        "group": "revision",
+        "h": 234,
+        "id": "0a741074",
+        "title": "disgenet_canonical now reads disease_identity through the HP/GO/UBERON namespace filter, matching the pipeline's disease-only UMLS map, so no curated disease association takes a phenotype key; the CTD disease binding carries sources ['ctd','mondo'] because its key is the ontology class the MeSH crosswalk denotes. Rebuilt and verified: 279,654 nodes, 21,433,395 edges; pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS; property_coverage 456/459; exposure_disease sources ['ctd','mondo'], phenotype_gene and phenotype_phenotype include open_targets.",
         "title_lines": [
-          "Partition the disease families by",
-          "identifier namespace"
+          "disgenet_canonical now reads",
+          "disease_identity through the",
+          "HP/GO/UBERON namespace filter,",
+          "matching the pipeline's",
+          "disease-only UMLS map, so no",
+          "curated disease association takes",
+          "a phenotype key; the CTD disease",
+          "binding carries sources",
+          "['ctd','mondo'] because its key is",
+          "the ontology class the MeSH",
+          "crosswalk denotes. Rebuilt and",
+          "verified: 279,654 nodes,",
+          "21,433,395 edges; pytest 10",
+          "passed; pyright 0 errors; ekatlas",
+          "check no review notes;",
+          "verify_evidence PASS;",
+          "property_coverage 456/459;",
+          "exposure_disease sources",
+          "['ctd','mondo'], phenotype_gene",
+          "and phenotype_phenotype include",
+          "open_targets."
         ],
-        "type": "proposal.created",
-        "when": "2026-12-03 17:53"
+        "type": "revision.created",
+        "when": "2026-12-03 17:34"
       },
       {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:0a741074:0",
-        "title": "ekatlas revision record",
+        "id": "ext:6b7afd56:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
@@ -3399,10 +3399,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:6b7afd56:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:0a741074:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

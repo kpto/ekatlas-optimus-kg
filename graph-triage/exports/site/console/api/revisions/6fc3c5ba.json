@@ -609,16 +609,16 @@
         "to": "01618e45"
       },
       {
-        "from": "ext:6fc3c5ba:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "6fc3c5ba"
-      },
-      {
         "from": "ext:6cfc7a14:0",
         "kind": "external",
         "label": "cli",
         "to": "6cfc7a14"
+      },
+      {
+        "from": "ext:6fc3c5ba:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "6fc3c5ba"
       }
     ],
     "nodes": [
@@ -651,6 +651,22 @@
         "when": "2026-11-29 20:13"
       },
       {
+        "code": "B-1",
+        "group": "revision",
+        "h": 74,
+        "id": "6cfc7a14",
+        "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
+        "title_lines": [
+          "Bounded root purpose authored; 4",
+          "nodes and 5 edge families",
+          "declared; first slice (DisGeNET",
+          "gene/disease/support edge) wired",
+          "and built."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 19:34"
+      },
+      {
         "code": "B-2",
         "group": "revision",
         "h": 184,
@@ -678,22 +694,6 @@
         "when": "2026-11-29 20:13"
       },
       {
-        "code": "B-1",
-        "group": "revision",
-        "h": 74,
-        "id": "6cfc7a14",
-        "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
-        "title_lines": [
-          "Bounded root purpose authored; 4",
-          "nodes and 5 edge families",
-          "declared; first slice (DisGeNET",
-          "gene/disease/support edge) wired",
-          "and built."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 19:34"
-      },
-      {
         "code": "cli",
         "group": "external",
         "h": 34,
@@ -709,7 +709,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:6fc3c5ba:0",
+        "id": "ext:6cfc7a14:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
@@ -721,7 +721,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:6cfc7a14:0",
+        "id": "ext:6fc3c5ba:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"

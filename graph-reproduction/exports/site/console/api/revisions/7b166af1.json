@@ -3260,16 +3260,16 @@
         "to": "238d0ac7"
       },
       {
-        "from": "ext:6c3661fb:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "6c3661fb"
-      },
-      {
         "from": "ext:7b166af1:0",
         "kind": "external",
         "label": "cli",
         "to": "7b166af1"
+      },
+      {
+        "from": "ext:6c3661fb:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "6c3661fb"
       }
     ],
     "nodes": [
@@ -3327,20 +3327,6 @@
         ],
         "type": "revision.created",
         "when": "2026-12-03 15:44"
-      },
-      {
-        "code": "P-33",
-        "group": "proposal",
-        "h": 54,
-        "id": "6c3661fb",
-        "title": "Declare and bind the DrugCentral disease/phenotype concept attributes",
-        "title_lines": [
-          "Declare and bind the DrugCentral",
-          "disease/phenotype concept",
-          "attributes"
-        ],
-        "type": "proposal.created",
-        "when": "2026-12-03 15:59"
       },
       {
         "code": "B-13",
@@ -3416,6 +3402,20 @@
         "when": "2026-12-03 16:10"
       },
       {
+        "code": "P-33",
+        "group": "proposal",
+        "h": 54,
+        "id": "6c3661fb",
+        "title": "Declare and bind the DrugCentral disease/phenotype concept attributes",
+        "title_lines": [
+          "Declare and bind the DrugCentral",
+          "disease/phenotype concept",
+          "attributes"
+        ],
+        "type": "proposal.created",
+        "when": "2026-12-03 15:59"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
@@ -3431,10 +3431,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:6c3661fb:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:7b166af1:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""
@@ -3443,10 +3443,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:7b166af1:0",
-        "title": "ekatlas revision record",
+        "id": "ext:6c3661fb:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

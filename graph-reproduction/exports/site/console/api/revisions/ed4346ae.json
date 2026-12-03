@@ -3404,16 +3404,10 @@
         "to": "ed4346ae"
       },
       {
-        "from": "ext:ed4346ae:0",
+        "from": "ext:75e203f6:0",
         "kind": "external",
         "label": "cli",
-        "to": "ed4346ae"
-      },
-      {
-        "from": "ext:e649f877:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "e649f877"
+        "to": "75e203f6"
       },
       {
         "from": "ext:14f25879:0",
@@ -3434,53 +3428,29 @@
         "to": "634354d5"
       },
       {
-        "from": "ext:75e203f6:0",
+        "from": "ext:e649f877:0",
         "kind": "external",
         "label": "cli",
-        "to": "75e203f6"
+        "to": "e649f877"
+      },
+      {
+        "from": "ext:ed4346ae:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "ed4346ae"
       }
     ],
     "nodes": [
       {
-        "code": "B-14",
-        "group": "revision",
-        "h": 214,
-        "id": "ed4346ae",
-        "title": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459.",
-        "title_lines": [
-          "Align exposure_disease to the",
-          "disease ontology MeSH crosswalk",
-          "and add the disease-ontology",
-          "record leg; partition the platform",
-          "phenotype associations and parents",
-          "into",
-          "phenotype_gene/phenotype_phenotype;",
-          "drop the PrimeKG GO node leftovers",
-          "and the unused go_curie operation;",
-          "scope the DrugCentral concept",
-          "attributes to the landing clinical",
-          "scope and correct the Open Targets",
-          "release label. Gates: pytest 10",
-          "passed; pyright 0 errors; ekatlas",
-          "check no review notes;",
-          "verify_evidence PASS (0",
-          "unresolved, one edge per pair, 27",
-          "families); property_coverage",
-          "456/459."
-        ],
-        "type": "revision.created",
-        "when": "2026-12-03 17:17"
-      },
-      {
-        "code": "P-37",
+        "code": "P-36",
         "group": "proposal",
         "h": 54,
-        "id": "e649f877",
-        "title": "Scope the DrugCentral concept attributes and correct the release label",
+        "id": "75e203f6",
+        "title": "Drop the PrimeKG exposure GO node leftovers and the unused go_curie operation",
         "title_lines": [
-          "Scope the DrugCentral concept",
-          "attributes and correct the release",
-          "label"
+          "Drop the PrimeKG exposure GO node",
+          "leftovers and the unused go_curie",
+          "operation"
         ],
         "type": "proposal.created",
         "when": "2026-12-03 17:13"
@@ -3586,36 +3556,54 @@
         "when": "2026-12-03 17:13"
       },
       {
-        "code": "P-36",
+        "code": "P-37",
         "group": "proposal",
         "h": 54,
-        "id": "75e203f6",
-        "title": "Drop the PrimeKG exposure GO node leftovers and the unused go_curie operation",
+        "id": "e649f877",
+        "title": "Scope the DrugCentral concept attributes and correct the release label",
         "title_lines": [
-          "Drop the PrimeKG exposure GO node",
-          "leftovers and the unused go_curie",
-          "operation"
+          "Scope the DrugCentral concept",
+          "attributes and correct the release",
+          "label"
         ],
         "type": "proposal.created",
         "when": "2026-12-03 17:13"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:ed4346ae:0",
-        "title": "ekatlas revision record",
+        "code": "B-14",
+        "group": "revision",
+        "h": 214,
+        "id": "ed4346ae",
+        "title": "Align exposure_disease to the disease ontology MeSH crosswalk and add the disease-ontology record leg; partition the platform phenotype associations and parents into phenotype_gene/phenotype_phenotype; drop the PrimeKG GO node leftovers and the unused go_curie operation; scope the DrugCentral concept attributes to the landing clinical scope and correct the Open Targets release label. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; verify_evidence PASS (0 unresolved, one edge per pair, 27 families); property_coverage 456/459.",
         "title_lines": [
-          "ekatlas revision record"
+          "Align exposure_disease to the",
+          "disease ontology MeSH crosswalk",
+          "and add the disease-ontology",
+          "record leg; partition the platform",
+          "phenotype associations and parents",
+          "into",
+          "phenotype_gene/phenotype_phenotype;",
+          "drop the PrimeKG GO node leftovers",
+          "and the unused go_curie operation;",
+          "scope the DrugCentral concept",
+          "attributes to the landing clinical",
+          "scope and correct the Open Targets",
+          "release label. Gates: pytest 10",
+          "passed; pyright 0 errors; ekatlas",
+          "check no review notes;",
+          "verify_evidence PASS (0",
+          "unresolved, one edge per pair, 27",
+          "families); property_coverage",
+          "456/459."
         ],
-        "type": "external",
-        "when": ""
+        "type": "revision.created",
+        "when": "2026-12-03 17:17"
       },
       {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:e649f877:0",
+        "id": "ext:75e203f6:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -3663,10 +3651,22 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:75e203f6:0",
+        "id": "ext:e649f877:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:ed4346ae:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

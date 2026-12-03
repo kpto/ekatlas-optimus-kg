@@ -3254,10 +3254,10 @@
         "to": "335f2253"
       },
       {
-        "from": "ext:8baec287:0",
+        "from": "ext:9e063b47:0",
         "kind": "external",
         "label": "cli",
-        "to": "8baec287"
+        "to": "9e063b47"
       },
       {
         "from": "ext:335f2253:0",
@@ -3266,42 +3266,13 @@
         "to": "335f2253"
       },
       {
-        "from": "ext:9e063b47:0",
+        "from": "ext:8baec287:0",
         "kind": "external",
         "label": "cli",
-        "to": "9e063b47"
+        "to": "8baec287"
       }
     ],
     "nodes": [
-      {
-        "code": "B-9",
-        "group": "revision",
-        "h": 74,
-        "id": "8baec287",
-        "title": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs.",
-        "title_lines": [
-          "Working state for presentation:",
-          "canonical identity and relation",
-          "space, 274/459 (59%) payload, one",
-          "edge per pair, Parquet + LCC",
-          "outputs."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-30 15:11"
-      },
-      {
-        "code": "P-26",
-        "group": "proposal",
-        "h": 44,
-        "id": "335f2253",
-        "title": "Release-format parity and payload increment",
-        "title_lines": [
-          "Release-format parity and payload",
-          "increment"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-30 15:11"
-      },
       {
         "code": "B-8",
         "group": "revision",
@@ -3359,10 +3330,39 @@
         "when": "2026-11-30 01:09"
       },
       {
+        "code": "P-26",
+        "group": "proposal",
+        "h": 44,
+        "id": "335f2253",
+        "title": "Release-format parity and payload increment",
+        "title_lines": [
+          "Release-format parity and payload",
+          "increment"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-30 15:11"
+      },
+      {
+        "code": "B-9",
+        "group": "revision",
+        "h": 74,
+        "id": "8baec287",
+        "title": "Working state for presentation: canonical identity and relation space, 274/459 (59%) payload, one edge per pair, Parquet + LCC outputs.",
+        "title_lines": [
+          "Working state for presentation:",
+          "canonical identity and relation",
+          "space, 274/459 (59%) payload, one",
+          "edge per pair, Parquet + LCC",
+          "outputs."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-30 15:11"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:8baec287:0",
+        "id": "ext:9e063b47:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
@@ -3386,7 +3386,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:9e063b47:0",
+        "id": "ext:8baec287:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
