@@ -2355,16 +2355,16 @@
         "to": "71b57aa8"
       },
       {
-        "from": "ext:37a5bde2:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "37a5bde2"
-      },
-      {
         "from": "ext:b6ec3f1c:0",
         "kind": "external",
         "label": "cli",
         "to": "b6ec3f1c"
+      },
+      {
+        "from": "ext:37a5bde2:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "37a5bde2"
       }
     ],
     "nodes": [
@@ -2379,22 +2379,6 @@
           "first slice"
         ],
         "type": "proposal.created",
-        "when": "2026-11-29 19:44"
-      },
-      {
-        "code": "B-2",
-        "group": "revision",
-        "h": 74,
-        "id": "37a5bde2",
-        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
-        "title_lines": [
-          "DIS-GEN family built (gene +",
-          "disease + edges from HGNC and",
-          "DisGeNET); de-duplication guard",
-          "added; PrimeKG gene-gene recorded",
-          "as a typed-adapter finding."
-        ],
-        "type": "revision.created",
         "when": "2026-11-29 19:44"
       },
       {
@@ -2413,6 +2397,22 @@
         "when": "2026-11-29 19:34"
       },
       {
+        "code": "B-2",
+        "group": "revision",
+        "h": 74,
+        "id": "37a5bde2",
+        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+        "title_lines": [
+          "DIS-GEN family built (gene +",
+          "disease + edges from HGNC and",
+          "DisGeNET); de-duplication guard",
+          "added; PrimeKG gene-gene recorded",
+          "as a typed-adapter finding."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 19:44"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
@@ -2428,7 +2428,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:37a5bde2:0",
+        "id": "ext:b6ec3f1c:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
@@ -2440,7 +2440,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:b6ec3f1c:0",
+        "id": "ext:37a5bde2:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"

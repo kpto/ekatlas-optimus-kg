@@ -2349,10 +2349,10 @@
         "to": "41984ab5"
       },
       {
-        "from": "ext:12e6a7d7:0",
+        "from": "ext:cf1e2006:0",
         "kind": "external",
         "label": "cli",
-        "to": "12e6a7d7"
+        "to": "cf1e2006"
       },
       {
         "from": "ext:41984ab5:0",
@@ -2361,13 +2361,75 @@
         "to": "41984ab5"
       },
       {
-        "from": "ext:cf1e2006:0",
+        "from": "ext:12e6a7d7:0",
         "kind": "external",
         "label": "cli",
-        "to": "cf1e2006"
+        "to": "12e6a7d7"
       }
     ],
     "nodes": [
+      {
+        "code": "P-22",
+        "group": "proposal",
+        "h": 34,
+        "id": "cf1e2006",
+        "title": "Type-specific property payload",
+        "title_lines": [
+          "Type-specific property payload"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-30 00:27"
+      },
+      {
+        "code": "B-7",
+        "group": "revision",
+        "h": 414,
+        "id": "41984ab5",
+        "title": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields.",
+        "title_lines": [
+          "Added the type-specific property",
+          "payload the sources state: Open",
+          "Targets gene/disease/drug",
+          "attributes, OBO",
+          "definition/xrefs/synonyms/namespace",
+          "on the anatomy and GO records, HPO",
+          "description/xrefs/ontology on",
+          "phenotypes, CTD evidence on the",
+          "exposure-disease edge, DisGeNET",
+          "and Open Targets evidence on",
+          "disease_gene and phenotype_gene,",
+          "GO evidence on the gene-GO edges,",
+          "Bgee call fields on anatomy_gene,",
+          "the indication phase and mechanism",
+          "text, and the recovered direction",
+          "as an undirected boolean on every",
+          "edge; also the contributing",
+          "sources on every node. Extended",
+          "the collapse to fold the carried",
+          "edge properties (min per column).",
+          "Evidence: property_coverage 74/459",
+          "(16%) -> 222/459 (48%);",
+          "verify_evidence.py RESULT: PASS (0",
+          "unresolved, 10/10",
+          "records==distinct, 0 rows beyond",
+          "one-per-pair); pytest 10 passed;",
+          "pyright 0 errors; ekatlas check 10",
+          "nodes / 27 edges / no review",
+          "notes. Keys still absent: gene",
+          "nested structures (19), drug",
+          "DrugCentral chemical descriptors",
+          "and 'type' (which the file target",
+          "reserves, 26), disease",
+          "concept/snomed ids (6), phenotype",
+          "synonym-predicate and concept ids",
+          "(14), anatomy ontology, exposure",
+          "source categories, pathway",
+          "species, and the PrimeKG-backed",
+          "exposure families' CTD fields."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-30 00:28"
+      },
       {
         "code": "B-6",
         "group": "revision",
@@ -2424,75 +2486,13 @@
         "when": "2026-11-29 23:45"
       },
       {
-        "code": "B-7",
-        "group": "revision",
-        "h": 414,
-        "id": "41984ab5",
-        "title": "Added the type-specific property payload the sources state: Open Targets gene/disease/drug attributes, OBO definition/xrefs/synonyms/namespace on the anatomy and GO records, HPO description/xrefs/ontology on phenotypes, CTD evidence on the exposure-disease edge, DisGeNET and Open Targets evidence on disease_gene and phenotype_gene, GO evidence on the gene-GO edges, Bgee call fields on anatomy_gene, the indication phase and mechanism text, and the recovered direction as an undirected boolean on every edge; also the contributing sources on every node. Extended the collapse to fold the carried edge properties (min per column). Evidence: property_coverage 74/459 (16%) -> 222/459 (48%); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. Keys still absent: gene nested structures (19), drug DrugCentral chemical descriptors and 'type' (which the file target reserves, 26), disease concept/snomed ids (6), phenotype synonym-predicate and concept ids (14), anatomy ontology, exposure source categories, pathway species, and the PrimeKG-backed exposure families' CTD fields.",
-        "title_lines": [
-          "Added the type-specific property",
-          "payload the sources state: Open",
-          "Targets gene/disease/drug",
-          "attributes, OBO",
-          "definition/xrefs/synonyms/namespace",
-          "on the anatomy and GO records, HPO",
-          "description/xrefs/ontology on",
-          "phenotypes, CTD evidence on the",
-          "exposure-disease edge, DisGeNET",
-          "and Open Targets evidence on",
-          "disease_gene and phenotype_gene,",
-          "GO evidence on the gene-GO edges,",
-          "Bgee call fields on anatomy_gene,",
-          "the indication phase and mechanism",
-          "text, and the recovered direction",
-          "as an undirected boolean on every",
-          "edge; also the contributing",
-          "sources on every node. Extended",
-          "the collapse to fold the carried",
-          "edge properties (min per column).",
-          "Evidence: property_coverage 74/459",
-          "(16%) -> 222/459 (48%);",
-          "verify_evidence.py RESULT: PASS (0",
-          "unresolved, 10/10",
-          "records==distinct, 0 rows beyond",
-          "one-per-pair); pytest 10 passed;",
-          "pyright 0 errors; ekatlas check 10",
-          "nodes / 27 edges / no review",
-          "notes. Keys still absent: gene",
-          "nested structures (19), drug",
-          "DrugCentral chemical descriptors",
-          "and 'type' (which the file target",
-          "reserves, 26), disease",
-          "concept/snomed ids (6), phenotype",
-          "synonym-predicate and concept ids",
-          "(14), anatomy ontology, exposure",
-          "source categories, pathway",
-          "species, and the PrimeKG-backed",
-          "exposure families' CTD fields."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-30 00:28"
-      },
-      {
-        "code": "P-22",
-        "group": "proposal",
-        "h": 34,
-        "id": "cf1e2006",
-        "title": "Type-specific property payload",
-        "title_lines": [
-          "Type-specific property payload"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-30 00:27"
-      },
-      {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:12e6a7d7:0",
-        "title": "ekatlas revision record",
+        "id": "ext:cf1e2006:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
@@ -2513,10 +2513,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:cf1e2006:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:12e6a7d7:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

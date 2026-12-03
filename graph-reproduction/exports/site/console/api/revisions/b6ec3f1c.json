@@ -2349,10 +2349,10 @@
         "to": "b6ec3f1c"
       },
       {
-        "from": "ext:39020ed0:0",
+        "from": "ext:b6ec3f1c:0",
         "kind": "external",
         "label": "cli",
-        "to": "39020ed0"
+        "to": "b6ec3f1c"
       },
       {
         "from": "ext:46887105:0",
@@ -2361,37 +2361,13 @@
         "to": "46887105"
       },
       {
-        "from": "ext:b6ec3f1c:0",
+        "from": "ext:39020ed0:0",
         "kind": "external",
         "label": "cli",
-        "to": "b6ec3f1c"
+        "to": "39020ed0"
       }
     ],
     "nodes": [
-      {
-        "code": "BEGIN-1",
-        "group": "beginning",
-        "h": 34,
-        "id": "39020ed0",
-        "title": "Beginning",
-        "title_lines": [
-          "Beginning"
-        ],
-        "type": "beginning",
-        "when": "2026-11-29 19:33"
-      },
-      {
-        "code": "P-1",
-        "group": "proposal",
-        "h": 34,
-        "id": "46887105",
-        "title": "Author the full-scope root purpose",
-        "title_lines": [
-          "Author the full-scope root purpose"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 19:34"
-      },
       {
         "code": "B-1",
         "group": "revision",
@@ -2408,13 +2384,37 @@
         "when": "2026-11-29 19:34"
       },
       {
+        "code": "P-1",
+        "group": "proposal",
+        "h": 34,
+        "id": "46887105",
+        "title": "Author the full-scope root purpose",
+        "title_lines": [
+          "Author the full-scope root purpose"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 19:34"
+      },
+      {
+        "code": "BEGIN-1",
+        "group": "beginning",
+        "h": 34,
+        "id": "39020ed0",
+        "title": "Beginning",
+        "title_lines": [
+          "Beginning"
+        ],
+        "type": "beginning",
+        "when": "2026-11-29 19:33"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:39020ed0:0",
-        "title": "ekatlas init",
+        "id": "ext:b6ec3f1c:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas init"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""
@@ -2435,10 +2435,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:b6ec3f1c:0",
-        "title": "ekatlas revision record",
+        "id": "ext:39020ed0:0",
+        "title": "ekatlas init",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas init"
         ],
         "type": "external",
         "when": ""

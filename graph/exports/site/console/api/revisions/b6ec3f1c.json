@@ -903,16 +903,16 @@
         "to": "b6ec3f1c"
       },
       {
-        "from": "ext:46887105:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "46887105"
-      },
-      {
         "from": "ext:39020ed0:0",
         "kind": "external",
         "label": "cli",
         "to": "39020ed0"
+      },
+      {
+        "from": "ext:46887105:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "46887105"
       },
       {
         "from": "ext:b6ec3f1c:0",
@@ -922,18 +922,6 @@
       }
     ],
     "nodes": [
-      {
-        "code": "P-1",
-        "group": "proposal",
-        "h": 34,
-        "id": "46887105",
-        "title": "Author the full-scope root purpose",
-        "title_lines": [
-          "Author the full-scope root purpose"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 19:34"
-      },
       {
         "code": "BEGIN-1",
         "group": "beginning",
@@ -945,6 +933,18 @@
         ],
         "type": "beginning",
         "when": "2026-11-29 19:33"
+      },
+      {
+        "code": "P-1",
+        "group": "proposal",
+        "h": 34,
+        "id": "46887105",
+        "title": "Author the full-scope root purpose",
+        "title_lines": [
+          "Author the full-scope root purpose"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 19:34"
       },
       {
         "code": "B-1",
@@ -965,10 +965,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:46887105:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:39020ed0:0",
+        "title": "ekatlas init",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas init"
         ],
         "type": "external",
         "when": ""
@@ -977,10 +977,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:39020ed0:0",
-        "title": "ekatlas init",
+        "id": "ext:46887105:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas init"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
