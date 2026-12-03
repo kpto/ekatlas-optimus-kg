@@ -77,6 +77,21 @@ diseases that no longer merge onto a phenotype key — and the graph's edges fel
 from 21,471,448 to 21,433,395, almost entirely the `disease_gene` phenotype
 associations moving to `phenotype_gene`. Coverage stayed at 456/459 (99%).
 
+A third partition pass then matched the pipeline's **family boundaries**, not just
+its files. The disease-phenotype, drug-indication and disease-register tables state
+phenotype, process and anatomy concepts under the same columns, and the
+reproduction now excludes those namespaces from the disease families at the points
+the pipeline does: `ot_disease_phenotype_pairs` (467 `HP`-keyed pairs),
+`ot_drug_disease_indications` and the namespace-filtered `drugcentral_drug_diseases`
+(25,888 `HP`/`GO` targets), `ot_disease_disease_branch` (2,342 `HP_`/`GO_`/`UBERON_`
+register ids) and `ot_disease_disease_parent_edges` (143 phenotype-parent rows,
+dropped so every edge endpoint resolves rather than left dangling as the pipeline's
+node filter leaves them). The disease record fell from 44,753 to 42,411 and the
+graph from 21,433,395 to 21,406,897 edges, with zero `HP_`/`GO_`/`UBERON_` disease
+endpoints; the dropped Open Targets `HP`/`GO` drug rows are covered by
+`drug_phenotype`/`drug_biological_process` (3,677 and 62) and 22,456 of the 22,514
+DrugCentral `HP` pairs by `drug_phenotype`. Coverage stayed at 456/459.
+
 ## 3. The gap, classified (each with its reason, not hidden)
 
 | class | examples | reason |
@@ -199,7 +214,10 @@ reads — the disease-ontology crosswalk for `exposure_disease`, the platform's 
 associations for `phenotype_gene`, the platform's HP→HP parents for
 `phenotype_phenotype` — without moving the coverage count: the two files state
 different equivalences and different rows, and the graph now says which one each
-family reads.
+family reads. A third pass matched the pipeline's identifier-namespace partition
+of the disease families — the disease record, `disease_phenotype` and
+`drug_disease` now read the same tables *and* the same scope — so the family
+boundaries, not only the sources, are the same.
 It is *not* a byte-equivalent drop-in; what it *is*: the same canonicalization
 OptimusKG applies, in both identity and relation space, carrying the reachable
 payload — and, unlike OptimusKG, every equivalence, every parsed bucket and every

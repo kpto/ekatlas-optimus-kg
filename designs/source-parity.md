@@ -46,24 +46,51 @@ Source citations for the legs this revision changed:
 | `phenotype_phenotype` concatenates HPO with the Open Targets HP→HP parents | `optimuskg/pipelines/silver/nodes/edges/phenotype_phenotype.py:34-52` (OT leg: `parents` from, `id` to, both `starts_with("HP_")`) |
 | `disease_disease` drops the HP/GO parent rows | `optimuskg/pipelines/silver/nodes/edges/disease_disease.py:11-21` |
 | the DrugCentral clinical scope | `conf/base/catalog/landing/drugcentral/psql_dump.yaml` (`WHERE relationship_name IN ('indication', 'contraindication', 'off-label use')`) |
+| `disease_phenotype` drops the `HP`-keyed disease rows | `optimuskg/pipelines/silver/nodes/edges/disease_phenotype.py:25` (`filter(~pl.col("disease").str.contains("HP"))`) |
+| `drug_disease` drops the `HP`/`GO` Open Targets indications | `optimuskg/pipelines/silver/nodes/edges/drug_disease.py:42-43` (`filter(~contains("HP") & ~starts_with("GO"))`), `:199` (input `bronze.opentargets.drug_indication`) |
+| the DrugCentral drug-disease leg routes `HP_` targets to drug-phenotype | `optimuskg/pipelines/bronze/nodes/drugcentral.py:80-83` (`drug_disease = drugcentral_edges.filter(~starts_with("HP_"))`, `drug_phenotype = …filter(starts_with("HP_"))`) |
+| `drug_phenotype` reads the Open Targets `HP` indications | `optimuskg/pipelines/silver/nodes/edges/drug_phenotype.py:62` (`filter(pl.col("disease").str.contains("HP"))`) |
+| `drug_biological_process` reads the Open Targets `GO` indications | `optimuskg/pipelines/silver/nodes/edges/drug_biological_process.py:25` (`filter(starts_with("GO"))`) |
+| the disease node drops the `GO_`/`HP_`/`UBERON_` ids | `optimuskg/pipelines/silver/nodes/nodes/disease.py:31-33` |
 
 ## Verdict
 
 | result | families |
 | --- | --- |
-| **same source (22)** | `disease_gene`, `anatomy_gene`, `phenotype_gene`, `disease_disease`, `drug_phenotype`, `drug_biological_process`, GO-gene ×3, GO-GO ×3, `phenotype_phenotype`, `anatomy_anatomy`, `pathway_gene`, `pathway_pathway`, `exposure_gene`, `exposure_disease`, `exposure_exposure`, exposure-GO ×3 |
-| **declared scope deviation (2)** | `disease_phenotype` (the reproduction reads the platform's `disease_phenotype` table whole; the pipeline drops its 467 `HP`-keyed disease rows), `drug_disease` (the reproduction reads the platform's `drug_indication` table whole; the pipeline drops the `HP`/`GO` rows, 25,888 of them, and reads them as `drug_phenotype`/`drug_biological_process`) |
+| **same source (24)** | `disease_gene`, `anatomy_gene`, `phenotype_gene`, `disease_disease`, `disease_phenotype`, `drug_disease`, `drug_phenotype`, `drug_biological_process`, GO-gene ×3, GO-GO ×3, `phenotype_phenotype`, `anatomy_anatomy`, `pathway_gene`, `pathway_pathway`, `exposure_gene`, `exposure_disease`, `exposure_exposure`, exposure-GO ×3 |
 | **declared substitution / gap (3)** | `gene_gene` (the private PPI file → PrimeKG, per `MANIFEST.md`); `drug_gene`, `drug_drug` (their DrugBank legs are HTTP-403 blocked, so only the Open Targets leg is read) |
 
-Two scope deviations remain stated rather than fixed. They are a partition the
-reproduction has not applied to the node legs: the platform's phenotype, process
-and anatomy concepts are read from the same register table as the diseases, and
-the reproduction's `ot_diseases` node binding still emits a disease record for
-every platform concept, including the `HP_`/`GO_`/`UBERON_` ones the pipeline
-filters out. The edge families above are the families where the *table* differs;
-these two differ only in the `WHERE` the pipeline applies to the same table.
-Fixing the node partition is a separate decision (it changes which records exist,
-not which file is read), and is stated here rather than silently applied.
+The three families that differed only in the `WHERE` the pipeline applies to the
+same table are now partitioned the same way. The platform's disease,
+disease-phenotype and drug-indication tables state phenotype, process and anatomy
+concepts under their own namespaces; the reproduction now excludes those
+namespaces from the disease families at the same points the pipeline does:
+
+- `disease_phenotype` reads `ot_disease_phenotype_pairs`, which drops the 467
+  `HP`-keyed disease rows.
+- `drug_disease` reads `ot_drug_disease_indications` (the Open Targets
+  indications whose target is a disease concept) and `drugcentral_drug_diseases`
+  through the namespace-filtered `disease_identity` crosswalk, so the 25,888
+  `HP`/`GO` targets the pipeline drops are not drug-disease edges; the Open
+  Targets rows are read instead by `drug_phenotype` and `drug_biological_process`
+  and the DrugCentral `HP` rows by `drug_phenotype`.
+- the disease record reads `ot_disease_disease_branch`, which drops the 2,342
+  `HP_`/`GO_`/`UBERON_` register ids, and `drugcentral_disease_attributes` reads
+  the same namespace-filtered crosswalk, so no disease node carries one of those
+  prefixes.
+
+One endpoint-resolution caveat is declared, not hidden. The platform states 143
+`disease_disease` parent rows whose parent is an `HP_` concept. The pipeline
+keeps those rows but its disease node set drops their parent, leaving the
+endpoint unresolved; the reproduction drops those rows (their parent belongs to
+the phenotype namespace) so every edge endpoint resolves.
+`ot_disease_disease_parent_edges` is the declared relation at which that is
+stated. The phenotype and process legs cover the dropped drug rows: all 3,677
+Open Targets `HP` and 62 `GO` pairs appear in
+`drug_phenotype`/`drug_biological_process`, and 22,456 of the 22,514 DrugCentral
+`HP` pairs do too — the remaining 58 name a UMLS concept an `HP` register id
+denotes but the HPO release does not cross-reference, the stated limit of the
+`phenotype_identity` crosswalk.
 
 ### The legs this revision aligned
 
@@ -96,6 +123,18 @@ not which file is read), and is stated here rather than silently applied.
   (`disease_gene.py:19-35`), so a curated disease whose UMLS reference meets a
   phenotype, process or anatomy concept keeps its native identifier rather than
   becoming a `disease_gene` edge under an `HP_` key.
+- **The disease families exclude the phenotype/process/anatomy namespaces.**
+  `ot_disease_phenotype_pairs` drops a pair whose disease is an `HP`/`GO` key;
+  `ot_drug_disease_indications` drops an Open Targets indication whose target is
+  an `HP`/`GO` key, and `drugcentral_drug_diseases` reads `disease_identity`
+  through the same namespace filter; `ot_disease_disease_branch` drops the
+  `HP_`/`GO_`/`UBERON_` register ids, and `drugcentral_disease_attributes` reads
+  the filtered crosswalk; and `ot_disease_disease_parent_edges` drops a parent
+  outside the disease namespace so `disease_disease` stays within it. Measured on
+  the rebuilt graph: the disease record fell to 42,411 (from 44,753), and
+  `disease_phenotype` to 157,144, `drug_disease` to 85,168 and `disease_disease`
+  to 47,753, with zero `HP_`/`GO_`/`UBERON_` endpoints left in any disease
+  family.
 
 ## Node-property legs
 

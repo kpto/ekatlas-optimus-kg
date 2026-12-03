@@ -20,9 +20,9 @@ from project.relation.derived.ot_disease_parent_edges.relation import (
 
 parents = OpenTargetsDiseaseParentEdges.row_source()
 
-# The platform states phenotype and process concepts with parent links in the
-# same table; this relation is the disease partition, so a phenotype child and a
-# process child or parent are read by the connection that owns its namespace.
+# The platform states phenotype, process and anatomy concepts with parent links in
+# the same table; this relation is the disease partition, so a child or parent
+# outside the disease namespace is read by the connection that owns its namespace.
 rows = parents.where(
     lambda row: row.disease_id.alter_rows().drop_null()
     .before_separator("_").equals("HP").not_()
@@ -31,7 +31,17 @@ rows = parents.where(
         .before_separator("_").equals("GO").not_()
     )
     .and_(
+        row.disease_id.alter_rows().drop_null()
+        .before_separator("_").equals("UBERON").not_()
+    )
+    .and_(
+        row.parent_id.before_separator("_").equals("HP").not_()
+    )
+    .and_(
         row.parent_id.before_separator("_").equals("GO").not_()
+    )
+    .and_(
+        row.parent_id.before_separator("_").equals("UBERON").not_()
     )
 )
 
@@ -47,20 +57,22 @@ class OpenTargetsDiseaseDiseaseParentEdges(DerivedRelation(rows)):
             meaning=Meaning(
                 purpose=Purpose(
                     "Read the parent each disease concept states as a "
-                    "disease-parent row, for the disease-disease connection.",
+                    "disease-parent row whose child and parent are both disease "
+                    "concepts, for the disease-disease connection.",
                     limitations=(
                         Limitation(
-                            "The platform states phenotype and process concepts in "
-                            "the same table; a phenotype child and a process child "
-                            "or parent are read by the connection that owns their "
-                            "namespace."
+                            "The platform states phenotype, process and anatomy "
+                            "concepts in the same table; a child or parent outside "
+                            "the disease namespace is read by the connection that "
+                            "owns its namespace."
                         ),
                     ),
                 ),
                 claims=(
                     Claim(
-                        "A parent link whose child is outside the phenotype and "
-                        "process namespaces is a disease classification."
+                        "A parent link whose child and parent are both outside the "
+                        "phenotype, process and anatomy namespaces is a disease "
+                        "classification."
                     ),
                 ),
             ),

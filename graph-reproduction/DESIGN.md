@@ -178,21 +178,40 @@ joins or translates and no binding hides a match:
   under an HPO identifier with the canonical colon restored. The DIS-GEN and
   PHE-GEN bindings read them, so the platform's phenotype associations are
   phenotype-gene edges rather than disease-gene edges under a phenotype key.
+- **`ot_disease_phenotype_pairs`**, **`ot_drug_disease_indications`** and the
+  namespace-filtered **`drugcentral_drug_diseases`** / **`drugcentral_disease_attributes`**
+  partition the platform's disease-phenotype, drug-indication and DrugCentral
+  clinical tables by the identifier's namespace: a pair whose disease is a
+  phenotype or process key is not a disease-phenotype edge, an indication whose
+  target is a phenotype or process key is not a drug-disease edge, and a
+  DrugCentral concept the crosswalk places in one of those namespaces is not a
+  disease. The DIS-PHE and DRG-DIS bindings read them, and the drug rows are read
+  instead by `drug_phenotype` and `drug_biological_process`.
+- **`ot_disease_disease_branch`** reads the disease branch of the Open Targets
+  disease register — the concepts outside the phenotype, process and anatomy
+  namespaces — and the disease node binding reads it, so no `HP_`/`GO_`/`UBERON_`
+  register concept is a disease record; those concepts are the phenotype,
+  biological-process and anatomy branches instead.
 - **`ot_disease_disease_parent_edges`** and **`ot_phenotype_parent_edges`**
   partition the platform's stated parents the same way: the first reads the
-  parent of a disease concept (dropping a phenotype child and a process child or
-  parent), the second the parent where both the child and the parent are HPO
-  identifiers. The DIS-DIS and PHE-PHE bindings read them, so the platform's
-  HP→HP parents meet the HPO hierarchy on the phenotype record.
+  parent of a disease concept whose child and parent are both disease concepts
+  (dropping a phenotype or process child or parent or an anatomy parent), the
+  second the parent where both the child and the parent are HPO identifiers. The
+  DIS-DIS and PHE-PHE bindings read them, so the platform's HP→HP parents meet the
+  HPO hierarchy on the phenotype record. Dropping the HP-parent links is what
+  keeps every DIS-DIS endpoint a disease record: the platform states 143 such
+  rows, and the disease node set excludes their parent.
 - **`prime_kg_protein_pairs`** resolves the PrimeKG protein-interaction endpoints
   through the gene crosswalk; the two PrimeKG gene node bindings and the GEN-GEN
   edge read it. No PrimeKG node or edge is read for any other family: the
   exposure families read CTD, and PrimeKG supplies no disease, phenotype or GO
   record here.
-- **`ot_disease_phenotype_branch`** and **`ot_disease_process_branch`** read the
-  Open Targets disease register's HP and GO branches, restoring the canonical
-  colon, so the phenotype and biological-process records carry the platform's
-  `code` and obsolete keys.
+- **`ot_disease_phenotype_branch`**, **`ot_disease_process_branch`** and
+  **`ot_disease_disease_branch`** read the Open Targets disease register's HP, GO
+  and disease branches (the first two restoring the canonical colon), so the
+  phenotype and biological-process records carry the platform's `code` and
+  obsolete keys and the disease record carries only the disease-namespace
+  concepts.
 
 ## The relation-space invariant
 
@@ -300,12 +319,17 @@ A property a source does not state is left absent, never filled with a null or a
 constant.
 
 The Open Targets disease register is partitioned by identifier prefix, as the
-platform states it: the `HP_*` rows are the phenotype branch and the `GO_*` rows
-the process branch, published as the declared relations
-**`ot_disease_phenotype_branch`** and **`ot_disease_process_branch`** (both
-restoring the canonical colon). The phenotype and biological-process node
-bindings read them, so those records carry the platform's `code` and obsolete
-keys, which the HPO and GO OBO releases do not state. A phenotype `type` is the
+platform states it: the `HP_*` rows are the phenotype branch, the `GO_*` rows
+the process branch and the remaining rows the disease branch, published as the
+declared relations **`ot_disease_phenotype_branch`**,
+**`ot_disease_process_branch`** and **`ot_disease_disease_branch`** (the first
+two restoring the canonical colon). The phenotype, biological-process and disease
+node bindings read them, so those records carry the platform's `code` and
+obsolete keys, which the HPO and GO OBO releases do not state, while no
+`HP_`/`GO_`/`UBERON_` concept is a disease record. The platform's
+disease-phenotype and drug-indication tables are partitioned the same way
+(`ot_disease_phenotype_pairs`, `ot_drug_disease_indications`), and the DrugCentral
+clinical leg reads the disease crosswalk through the same namespace filter. A phenotype `type` is the
 classification the MedDRA vocabulary states (`PT` or `LLT`) where the record is a
 MedDRA term; neither the HPO release nor the Open Targets HP branch states a
 phenotype type, so it stays absent there. The `type` value is representable only
@@ -341,7 +365,7 @@ The purpose names who reads the graph, and each reader gets one output:
 Every declared node type produces one record per build key, every edge family is
 one row per ordered endpoint pair, and every edge endpoint resolves to a node of
 its declared type. The build writes the canonical space to `graph.jsonl`
-(279,654 nodes, 21,433,395 edges), carrying 456 of 459 OptimusKG property keys
+(277,312 nodes, 21,406,897 edges), carrying 456 of 459 OptimusKG property keys
 (99%, up from 74/459): `property_coverage.py` reports it per label, the five
 exposure families read from the CTD exposure events each carry the full 33/33,
 the phenotype record carries the Open Targets HP branch's `code` and obsolete
@@ -358,7 +382,7 @@ label.
 $ uv run pytest -q                          # 10 passed
 $ uv run pyright                            # 0 errors, 0 warnings
 $ uv run ekatlas check --project project    # Nodes (10), Edges (27), no review notes
-$ uv run ekatlas run --project project      # 279,654 nodes, 21,433,395 edges
+$ uv run ekatlas run --project project      # 277,312 nodes, 21,406,897 edges
 $ uv run --directory graph-reproduction python ../designs/verify_evidence.py .
 RESULT: PASS (0 unresolved endpoints; 10/10 node types records == distinct;
              0 rows beyond one-per-pair on all 27 families)
@@ -367,9 +391,15 @@ RESULT: PASS (0 unresolved endpoints; 10/10 node types records == distinct;
 The identity canonicalization is visible in the artifact: the gene space collapses
 to Ensembl (gene records fell from 122,695 to 83,454 when the NCBI- and
 Entrez-keyed rows merged onto the Ensembl nodes their symbols denote), the disease
-space to the disease identifier the MeSH crosswalk denotes (50,636 → 44,753), and
+space to the disease identifier the MeSH crosswalk denotes and the disease
+namespace (50,636 → 42,411, after the 2,342 `HP_`/`GO_`/`UBERON_` register
+concepts the partition routes to the phenotype, process and anatomy records), and
 the phenotype space to HPO (40,698 → 40,271 when UMLS-keyed source phenotypes
-merged onto the HPO terms their xrefs state). The relation-space invariant is
+merged onto the HPO terms their xrefs state). The namespace partition is visible in
+the edge families too: `drug_disease` is 85,168 edges (from 111,056, dropping the
+25,888 `HP`/`GO` targets), `disease_phenotype` is 157,144 (from 157,611,
+dropping 467) and `disease_disease` is 47,753 (from 47,896, dropping 143
+phenotype-parent rows), with zero `HP_`/`GO_`/`UBERON_` endpoints left. The relation-space invariant is
 visible too: `disease_gene` has **9,786,964 rows for 9,786,964 distinct pairs**,
 and the 33,168 pairs both sources assert each collapse to one edge, for example
 `MONDO_0001056::DIS-GEN::ENSG00000066468` with

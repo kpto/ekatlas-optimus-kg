@@ -14,12 +14,14 @@ from ekatlas import (
 from ekatlas.kernel import ArrayType, NullableType, STR
 
 from project.graph.disease.node import DiseaseNode
-from project.relation.source.ot_diseases import OpenTargetsDiseases
+from project.relation.derived.ot_disease_disease_branch.relation import (
+    OpenTargetsDiseaseDiseaseBranch,
+)
 
 
 opentargets_disease_binding = node_binding(
     target=DiseaseNode,
-    rows=OpenTargetsDiseases.row_source(),
+    rows=OpenTargetsDiseaseDiseaseBranch.row_source(),
     bind=lambda row: NodeValues(
         build_key=row.id.alter_rows().drop_null(),
         properties=DiseaseNode(
@@ -46,15 +48,18 @@ name=row.name),
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The ot_diseases relation fulfils the disease record use as the clinical "
-                "endpoint of a cross-domain connection: each ot_diseases row supplies "
-                "one disease node keyed by its Open Targets identifier, covering every "
-                "disease the platform lists, and a row with a blank identifier supplies "
-                "no node.",
+                "The ot_disease_disease_branch relation fulfils the disease record "
+                "use as the clinical endpoint of a cross-domain connection: each "
+                "ot_disease_disease_branch row supplies one disease node keyed by "
+                "its Open Targets identifier, covering every disease the register "
+                "states outside the phenotype, process and anatomy namespaces, and "
+                "a row with a blank identifier supplies no node.",
                 limitations=(
                     Limitation(
                         "A disease whose xrefs do not state a UMLS identifier is not "
-                        "joined to a UMLS-keyed source; its node is its own."
+                        "joined to a UMLS-keyed source; its node is its own, and the "
+                        "phenotype, process and anatomy branches of the register "
+                        "supply their own records."
                     ),
                 ),
             ),

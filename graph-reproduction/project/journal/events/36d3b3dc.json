@@ -1,0 +1,19 @@
+{
+ "code": "F-45",
+ "created_time": "2026-12-03T17:53:03.610308Z",
+ "event_type": "finding.created",
+ "evidence": "Pinned releases, before the change: disease_phenotype 467 HP-keyed disease rows of 157,611; drug_disease 25,826 HP + 62 GO targets of 111,056; disease record 1,858 HP + 483 GO + 1 UBERON keys of 44,753; 143 disease_disease rows have an HP parent. The pipeline drops each set (silver/edges/disease_phenotype.py:25; silver/edges/drug_disease.py:42-43; silver/nodes/nodes/disease.py:31-33) and bronze/nodes/drugcentral.py:80-83 routes its HP_ targets to drug-phenotype.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "36d3b3dc",
+ "metric": "25,888 drug_disease HP/GO targets; 2,342 non-disease disease-node keys; 467 disease_phenotype HP rows",
+ "observation": "The reproduction's disease_phenotype, drug_disease and disease record read the platform tables whole, so the disease families carried the HP_/GO_/UBERON_ concepts the pipeline partitions out.",
+ "references": [],
+ "subject": "F-45",
+ "title": "Disease families read the platform tables whole"
+}

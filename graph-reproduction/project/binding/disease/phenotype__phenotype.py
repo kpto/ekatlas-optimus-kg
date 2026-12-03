@@ -51,7 +51,8 @@ disease_phenotype_binding = edge_binding(
                 "the cross-domain link a consumer follows from a disease to a "
                 "phenotype: each ot_disease_phenotype_pairs row supplies one "
                 "disease-to-phenotype edge keyed by the disease and HPO "
-                "identifiers, covering every pair the platform states as present.",
+                "identifiers, covering every pair the platform states as present "
+                "whose disease is a disease concept.",
                 limitations=(
                     Limitation(
                         "The qualifier, frequency and onset of the assertion are "

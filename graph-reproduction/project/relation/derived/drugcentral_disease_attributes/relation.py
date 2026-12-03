@@ -51,6 +51,12 @@ class DrugcentralDiseaseAttributes(DerivedRelation(rows)):
                             "A value is a vocabulary attribute the archive states "
                             "about a concept, not a definition of the disease."
                         ),
+                        Limitation(
+                            "The platform states phenotype, process and anatomy "
+                            "concepts in the same register; a concept the crosswalk "
+                            "places in one of those namespaces is not a disease and "
+                            "supplies no row."
+                        ),
                     ),
                 ),
                 claims=(

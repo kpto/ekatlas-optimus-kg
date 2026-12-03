@@ -21,7 +21,22 @@ from project.relation.derived.drugcentral_drug_diseases._rows import (
 )
 
 relationships = RelationshipIdentifiers.row_source()
-diseases = DiseaseIdentity.row_source()
+# The disease crosswalk is the disease partition; the platform states phenotype,
+# process and anatomy concepts in the same register under their own namespaces, so
+# a DrugCentral concept those namespaces hold is read by the drug-phenotype or
+# drug-process connection instead.
+diseases = DiseaseIdentity.row_source().where(
+    lambda disease: disease.disease_id.alter_rows().drop_null()
+    .before_separator("_").equals("HP").not_()
+    .and_(
+        disease.disease_id.alter_rows().drop_null()
+        .before_separator("_").equals("GO").not_()
+    )
+    .and_(
+        disease.disease_id.alter_rows().drop_null()
+        .before_separator("_").equals("UBERON").not_()
+    )
+)
 
 rows = relationships.join(
     diseases,
@@ -67,6 +82,12 @@ class DrugcentralDrugDiseases(DerivedRelation(rows)):
                             "cross-reference the disease register resolves supply a "
                             "row; a relationship the crosswalk does not resolve is "
                             "not published under a guessed disease."
+                        ),
+                        Limitation(
+                            "The platform states phenotype, process and anatomy "
+                            "concepts in the same register; a concept the crosswalk "
+                            "places in one of those namespaces is not a disease and "
+                            "supplies no row here."
                         ),
                         Limitation(
                             "The archive's `reduce` relationship is not a "

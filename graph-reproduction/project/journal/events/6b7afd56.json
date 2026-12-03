@@ -1,0 +1,19 @@
+{
+ "based_revision": "0a741074",
+ "change": null,
+ "code": "P-39",
+ "created_time": "2026-12-03T17:53:07.408039Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6b7afd56",
+ "rationale": "Apply the identifier-namespace partition to the disease families, matching the pipeline. Add ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) with inline Meanings; read disease_identity through the namespace filter in drugcentral_drug_diseases and drugcentral_disease_attributes; drop a phenotype/process disease key in ot_disease_phenotype_pairs; and drop HP/UBERON parents in ot_disease_disease_parent_edges so every DIS-DIS endpoint resolves. Rebind disease_phenotype, drug_disease and the disease record. Measured on the rebuilt graph: disease 42,411 nodes; disease_phenotype 157,144, drug_disease 85,168, disease_disease 47,753; zero HP/GO/UBERON disease endpoints; the Open Targets HP/GO rows appear in drug_phenotype/drug_biological_process.",
+ "references": [],
+ "subject": "relation:derived:ot_drug_disease_indications, ot_disease_disease_branch, ot_disease_phenotype_pairs, ot_disease_disease_parent_edges, drugcentral_drug_diseases, drugcentral_disease_attributes; binding:drug:indication__disease, disease:opentargets_binding, disease:phenotype__phenotype",
+ "title": "Partition the disease families by identifier namespace"
+}

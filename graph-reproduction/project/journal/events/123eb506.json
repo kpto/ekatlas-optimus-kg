@@ -1,0 +1,19 @@
+{
+ "code": "F-46",
+ "created_time": "2026-12-03T17:53:03.620162Z",
+ "event_type": "finding.created",
+ "evidence": "Before the change: 22,514 of the 25,888 drug_disease HP targets came from the DrugCentral leg through disease_identity (22,149 drugcentral-only), and 329 HP disease nodes carried drugcentral concept attributes. Filtering disease_identity to the disease namespace removes them from drug_disease and the disease record; 22,456 of the 22,514 pairs are covered by the existing drug-phenotype leg and 58 name a UMLS concept the HPO release does not cross-reference.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "123eb506",
+ "metric": "22,514 DrugCentral HP drug_disease pairs; 22,456 covered by drug_phenotype; 58 crosswalk gap",
+ "observation": "The DrugCentral clinical leg resolved phenotype concepts into the disease space through disease_identity, so its drug-disease rows and disease-node attributes were keyed by HP ids.",
+ "references": [],
+ "subject": "F-46",
+ "title": "The DrugCentral disease leg carried phenotype concepts"
+}
