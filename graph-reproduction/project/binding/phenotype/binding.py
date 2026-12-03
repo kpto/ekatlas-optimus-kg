@@ -11,6 +11,8 @@ from ekatlas import (
     node_binding,
 )
 
+from ekatlas.kernel import ArrayType, NullableType, STR
+
 from project.graph.phenotype.node import PhenotypeNode
 from project.relation.source.hp_terms import HpTerms
 
@@ -28,6 +30,16 @@ phenotype_binding = node_binding(
             description=row.definition,
             xrefs=row.xrefs,
             ontology=value_expression("HPO"),
+            code=value_expression(None, logical_type=NullableType(STR)),
+            obsolete_terms=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            obsolete_xrefs=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            type=value_expression(None, logical_type=NullableType(STR)),
+            umls_cui=value_expression(None, logical_type=NullableType(STR)),
+            concept_ids=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            concept_names=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            snomed_concept_ids=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            snomed_full_names=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            cui_semantic_type=value_expression(None, logical_type=NullableType(STR)),
             sources=value_expression(["hp"]),
 name=row.label),
     ),

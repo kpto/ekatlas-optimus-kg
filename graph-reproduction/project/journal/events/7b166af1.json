@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "6c3661fb"
+ ],
+ "code": "B-13",
+ "created_time": "2026-12-03T16:10:41.249542Z",
+ "description": {
+  "message": "Added the project relation operation aggregate_concept_attributes (modules/aggregate_concept_attributes.py: RelationOperationSpec + RelationOperation + ConceptAttributes shape + DuckDB RowSourceEmitter) and two derived relations, drugcentral_disease_attributes and drugcentral_phenotype_attributes, that join drugcentral_omop_relationships.umls_cui through the declared disease_identity / phenotype_identity crosswalks in a private Stage and collapse the archive's per-relationship vocabulary to one row per canonical node: concept_id/concept_name/snomed_full_name/snomed_conceptid become sorted distinct lists and umls_cui/cui_semantic_type the smallest stated value. Declared umls_cui, concept_ids, concept_names, snomed_concept_ids, snomed_full_names and cui_semantic_type on the disease and phenotype records with inline Meanings, bound them from the new relations (drugcentral_disease / drugcentral_phenotype bindings) and supplied them as absent in the eight existing node bindings; composed the emitter in manifest.py. Withdrew the 'licence-absent' reason for the twelve disease/phenotype concept keys (they are stated by DrugCentral's omop_relationship leg, not only by a UMLS/SNOMED download). Evidence: property_coverage 444/459 (96%) -> 456/459 (99%), disease 12/18 -> 18/18, phenotype 12/19 -> 18/19; 279,036 nodes / 21,471,448 edges unchanged; verify_evidence.py RESULT: PASS (27 families, 0 unresolved endpoints, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The 1,428 disease and 753 phenotype records carrying the keys are the concepts the crosswalks resolve; the rest are nodes no DrugCentral clinical relationship reaches. Remaining 3 keys: drug and phenotype type (transport collision, carried in Parquet) and drug_drug.interaction_description."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "7b166af1",
+ "references": [],
+ "subject": "B-13",
+ "title": "Added the project relation operation aggregate_concept_attributes (modules/aggregate_concept_attributes.py: RelationOperationSpec + RelationOperation + ConceptAttributes shape + DuckDB RowSourceEmitter) and two derived relations, drugcentral_disease_attributes and drugcentral_phenotype_attributes, that join drugcentral_omop_relationships.umls_cui through the declared disease_identity / phenotype_identity crosswalks in a private Stage and collapse the archive's per-relationship vocabulary to one row per canonical node: concept_id/concept_name/snomed_full_name/snomed_conceptid become sorted distinct lists and umls_cui/cui_semantic_type the smallest stated value. Declared umls_cui, concept_ids, concept_names, snomed_concept_ids, snomed_full_names and cui_semantic_type on the disease and phenotype records with inline Meanings, bound them from the new relations (drugcentral_disease / drugcentral_phenotype bindings) and supplied them as absent in the eight existing node bindings; composed the emitter in manifest.py. Withdrew the 'licence-absent' reason for the twelve disease/phenotype concept keys (they are stated by DrugCentral's omop_relationship leg, not only by a UMLS/SNOMED download). Evidence: property_coverage 444/459 (96%) -> 456/459 (99%), disease 12/18 -> 18/18, phenotype 12/19 -> 18/19; 279,036 nodes / 21,471,448 edges unchanged; verify_evidence.py RESULT: PASS (27 families, 0 unresolved endpoints, 0 rows beyond one-per-pair); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The 1,428 disease and 753 phenotype records carrying the keys are the concepts the crosswalks resolve; the rest are nodes no DrugCentral clinical relationship reaches. Remaining 3 keys: drug and phenotype type (transport collision, carried in Parquet) and drug_drug.interaction_description."
+}

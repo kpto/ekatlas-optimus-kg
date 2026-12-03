@@ -65,3 +65,21 @@ class DiseaseNode(Node):
     therapeutic_areas: PropertySlot[Array[str] | None] = property(
         meaning=Meaning(claims=(Claim("The therapeutic areas the source states."),)),
     )
+    umls_cui: PropertySlot[str | None] = property(
+        meaning=Meaning(claims=(Claim("The UMLS concept identifier a contributing source states for the disease."),)),
+    )
+    concept_ids: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The UMLS concept numbers a contributing source states for the disease."),)),
+    )
+    concept_names: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The concept names a contributing source states for the disease."),)),
+    )
+    snomed_concept_ids: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The SNOMED concept identifiers a contributing source states for the disease."),)),
+    )
+    snomed_full_names: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The SNOMED fully specified names a contributing source states for the disease."),)),
+    )
+    cui_semantic_type: PropertySlot[str | None] = property(
+        meaning=Meaning(claims=(Claim("The UMLS semantic type a contributing source states for the disease."),)),
+    )

@@ -47,3 +47,12 @@ class BiologicalProcessNode(Node):
     ontology: PropertySlot[str | None] = property(
         meaning=Meaning(claims=(Claim("The ontology or namespace the source states."),)),
     )
+    code: PropertySlot[str | None] = property(
+        meaning=Meaning(claims=(Claim("The process code the source states."),)),
+    )
+    obsolete_terms: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The obsolete terms the source states."),)),
+    )
+    obsolete_xrefs: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The obsolete cross-references the source states."),)),
+    )

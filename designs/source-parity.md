@@ -42,6 +42,21 @@ The 19 matched families: disease_gene, anatomy_gene, phenotype_gene, disease_phe
 
 **Status: the exposure divergence was a defect and is corrected** — the five families moved 3/33 → 33/33 and overall range 63% → 96%. One sub-part is deferred and stated inline: `exposure_exposure` follows the marker∈stressor + `PARENT` rule but does not canonicalise direction (≈83 pairs could appear in both orders), which needs a project-local relation op.
 
+## Node-property legs
+
+The same check applies to the node payloads. The disease and phenotype records
+carry six keys (`concept_ids`, `concept_names`, `umls_cui`, `snomed_full_names`,
+`cui_semantic_type`, `snomed_concept_ids`) that the reproduction had recorded as
+licence-absent. OptimusKG reads them from its **DrugCentral leg**, not from a UMLS
+or SNOMED download: `bronze/nodes/drugcentral.py` groups `omop_relationship` by
+the resolved disease or phenotype id and aggregates the concept columns, and
+`silver/nodes/nodes/disease.py` / `phenotype.py` select them onto the node. The
+reproduction now follows that leg: `drugcentral_disease_attributes` and
+`drugcentral_phenotype_attributes` aggregate the archive's
+`drugcentral_omop_relationships` relation through the declared `disease_identity`
+and `phenotype_identity` crosswalks, and the disease and phenotype node bindings
+carry the six keys. Disease moves 12/18 → 18/18 and phenotype 12/19 → 18/19.
+
 ## The divergence, as found (history)
 
 The five exposure families were built from PrimeKG interaction rows, which carry

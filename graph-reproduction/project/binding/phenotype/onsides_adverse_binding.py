@@ -29,6 +29,16 @@ onsides_adverse_phenotype_binding = node_binding(
             description=value_expression(None, logical_type=NullableType(STR)),
             xrefs=value_expression(None, logical_type=NullableType(ArrayType(STR))),
             ontology=value_expression(None, logical_type=NullableType(STR)),
+            code=value_expression(None, logical_type=NullableType(STR)),
+            obsolete_terms=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            obsolete_xrefs=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            type=value_expression(None, logical_type=NullableType(STR)),
+            umls_cui=value_expression(None, logical_type=NullableType(STR)),
+            concept_ids=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            concept_names=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            snomed_concept_ids=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            snomed_full_names=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            cui_semantic_type=value_expression(None, logical_type=NullableType(STR)),
             sources=value_expression(["onsides"]),
 
             name=value_expression(None, logical_type=NullableType(STR))

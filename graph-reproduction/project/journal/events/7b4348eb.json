@@ -1,0 +1,19 @@
+{
+ "based_revision": "08504d79",
+ "change": null,
+ "code": "P-32",
+ "created_time": "2026-12-03T15:38:09.277466Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "7b4348eb",
+ "rationale": "OptimusKG partitions the Open Targets disease register by id prefix (HP -> phenotype, GO -> process), so the HP/GO rows are why those records carry code and the obsolete keys; the pinned releases do state them, contrary to the previous 'source states no value' note. The JSONL target reserves 'type' for the component label, so the value can only be represented in the Parquet target, which labels the component separately; binding the phenotype type from the MedDRA vocabulary is the only source-stated phenotype type in the pinned set. The additions merge onto existing keys, so the crosswalks, collapse and Parquet/LCC targets stay intact.",
+ "references": [],
+ "subject": "Declare ot_disease_phenotype_branch (HP rows) and ot_disease_process_branch (GO rows) over the Open Targets disease register; bind the first to the phenotype record and the second to the biological-process record, carrying code, obsolete_terms and obsolete_xrefs. Add code/obsolete_terms/obsolete_xrefs to the phenotype and biological-process node schemas and a phenotype type slot assignment; bind phenotype.type to the OnSIDES MedDRA term type so the Parquet target carries a source-stated phenotype type. Leave type absent where no source states it (the Open Targets HP branch states none).",
+ "title": "Open Targets prefix partition and the type payload"
+}

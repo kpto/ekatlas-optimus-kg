@@ -56,3 +56,33 @@ class PhenotypeNode(Node):
     broad_synonyms: PropertySlot[Array[str] | None] = property(
         meaning=Meaning(claims=(Claim("The broad synonyms the source states."),)),
     )
+    code: PropertySlot[str | None] = property(
+        meaning=Meaning(claims=(Claim("The phenotype code the source states."),)),
+    )
+    obsolete_terms: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The obsolete terms the source states."),)),
+    )
+    obsolete_xrefs: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The obsolete cross-references the source states."),)),
+    )
+    type: PropertySlot[str | None] = property(
+        meaning=Meaning(claims=(Claim("The phenotype classification the source states."),)),
+    )
+    umls_cui: PropertySlot[str | None] = property(
+        meaning=Meaning(claims=(Claim("The UMLS concept identifier a contributing source states for the phenotype."),)),
+    )
+    concept_ids: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The UMLS concept numbers a contributing source states for the phenotype."),)),
+    )
+    concept_names: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The concept names a contributing source states for the phenotype."),)),
+    )
+    snomed_concept_ids: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The SNOMED concept identifiers a contributing source states for the phenotype."),)),
+    )
+    snomed_full_names: PropertySlot[Array[str] | None] = property(
+        meaning=Meaning(claims=(Claim("The SNOMED fully specified names a contributing source states for the phenotype."),)),
+    )
+    cui_semantic_type: PropertySlot[str | None] = property(
+        meaning=Meaning(claims=(Claim("The UMLS semantic type a contributing source states for the phenotype."),)),
+    )

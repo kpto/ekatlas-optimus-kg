@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "7b4348eb"
+ ],
+ "code": "B-12",
+ "created_time": "2026-12-03T15:44:55.543968Z",
+ "description": {
+  "message": "Added the Open Targets disease register's prefix partition as two declared relations: ot_disease_phenotype_branch (the HP_* rows, 1,858, canonicalised HP_->HP:) bound to the phenotype record and ot_disease_process_branch (the GO_* rows, 483) bound to the biological-process record, each carrying code, obsolete_terms and obsolete_xrefs; added those slots to the phenotype and biological-process node schemas; assigned phenotype.type from the OnSIDES MedDRA term type so the Parquet target carries a source-stated phenotype type. All HP/GO ids already existed under the HPO/GO keys, so records and edges are unchanged (279,036 nodes / 21,471,448 edges). Evidence: property_coverage 441/459 (96%) -> 444/459, phenotype 9/19 -> 12/19; Parquet phenotype now has code (1,858), obsolete_terms/obsolete_xrefs (1,858) and type (7,177: PT 3,949 / LLT 3,228), biological-process has code/obsolete (483), drug type (18,081); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 46 derived relations / 66 bindings / no review notes. Remaining 15 keys: 12 licence-absent UMLS/SNOMED node keys, drug and phenotype type (transport collision, carried in Parquet), and drug_drug.interaction_description."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "238d0ac7",
+ "references": [],
+ "subject": "Open Targets prefix partition and the type payload",
+ "title": "Added the Open Targets disease register's prefix partition as two declared relations: ot_disease_phenotype_branch (the HP_* rows, 1,858, canonicalised HP_->HP:) bound to the phenotype record and ot_disease_process_branch (the GO_* rows, 483) bound to the biological-process record, each carrying code, obsolete_terms and obsolete_xrefs; added those slots to the phenotype and biological-process node schemas; assigned phenotype.type from the OnSIDES MedDRA term type so the Parquet target carries a source-stated phenotype type. All HP/GO ids already existed under the HPO/GO keys, so records and edges are unchanged (279,036 nodes / 21,471,448 edges). Evidence: property_coverage 441/459 (96%) -> 444/459, phenotype 9/19 -> 12/19; Parquet phenotype now has code (1,858), obsolete_terms/obsolete_xrefs (1,858) and type (7,177: PT 3,949 / LLT 3,228), biological-process has code/obsolete (483), drug type (18,081); verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct, 0 rows beyond one-per-pair on all 27 families); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / 46 derived relations / 66 bindings / no review notes. Remaining 15 keys: 12 licence-absent UMLS/SNOMED node keys, drug and phenotype type (transport collision, carried in Parquet), and drug_drug.interaction_description."
+}

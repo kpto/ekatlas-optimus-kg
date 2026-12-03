@@ -91,7 +91,7 @@ $ uv run --directory graph-reproduction python ../designs/verify_evidence.py .
   families declared: 27 | total unresolved endpoints: 0 | rows beyond one-per-pair: 0   RESULT: PASS
   # identity: 39,493 (disease,gene) pairs asserted by BOTH disgenet and open_targets under one key
   # relation: disease_gene rows == distinct pairs; merged edges carry union sources + relation_assertions; conflict flag demonstrated
-  # range: 441/459 property keys (96%); the five exposure families read the CTD exposure events and carry 33/33 — see comparison.md
+  # range: 456/459 property keys (99%); the five exposure families read the CTD exposure events and carry 33/33 — see comparison.md
 ```
 
 The evidence was produced from the releases in `sources/` through the

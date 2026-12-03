@@ -1,0 +1,19 @@
+{
+ "code": "F-36",
+ "created_time": "2026-12-03T15:59:11.366691Z",
+ "event_type": "finding.created",
+ "evidence": "optimuskg/pipelines/bronze/nodes/drugcentral.py disease_and_phenotype groups by id and aggregates concept_id/name + snomed_full_name + snomed_conceptid into distinct lists and umls_cui + cui_semantic_type as first; disease.py/phenotype.py join drugcentral_disease/drugcentral_phenotype and select concept_ids, concept_names, umls_cui, snomed_full_names, cui_semantic_type, snomed_concept_ids. The reproduction already decodes that table as drugcentral_omop_relationships (project/modules/drugcentral.py) and uses it for the drug_disease and drug_phenotype families.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "d886a8fc",
+ "metric": "disease 12/18 -> 18/18; phenotype 12/19 -> 18/19; overall 444/459 -> ~456/459",
+ "observation": "The six disease and six phenotype UMLS/SNOMED concept keys are not licence-blocked: DrugCentral's omop_relationship table states concept_id, concept_name, umls_cui, snomed_full_name, cui_semantic_type and snomed_conceptid per clinical relationship, and the disease and phenotype node builders read them from that leg, aggregated per canonical node id.",
+ "references": [],
+ "subject": "F-36",
+ "title": "The disease/phenotype concept keys are stated by DrugCentral"
+}

@@ -24,9 +24,11 @@ Measured on 459 per-label property slots (`designs/property_coverage.py`):
 | this reproduction, before the payload build | 74 / 459 (16%) |
 | this reproduction, after the first payload build | 271 / 459 (59%) |
 | this reproduction, after the reachable-key build | 291 / 459 (63%) |
-| **this reproduction, after the CTD exposure wiring** | **441 / 459 (96%)** |
+| this reproduction, after the CTD exposure wiring | 441 / 459 (96%) |
+| this reproduction, after the Open Targets prefix partition | 444 / 459 (96%) |
+| **this reproduction, after the DrugCentral concept payload** | **456 / 459 (99%)** |
 
-Per label: gene **28/28**, drug 37/38, disease 12/18, phenotype 9/19, anatomy
+Per label: gene **28/28**, drug 37/38, disease **18/18**, phenotype **18/19**, anatomy
 6/6, GO ×3 6/6, exposure 4/4, pathway 3/3; edges — `disease_gene` 13/13,
 `disease_phenotype` 14/14, `anatomy_gene` 5/5, GO-gene ×3 6/6,
 **`exposure_gene`, `exposure_biological_process`,
@@ -46,18 +48,43 @@ states. The move is what lifted the count from 291 to 441: the four
 PrimeKG-backed families had only the 3 spine keys (rows that were interactions,
 not exposure events), and now each carries the full 33.
 
+The Open Targets disease register is another partition the reproduction had not
+followed: the platform's `HP_*` rows are its phenotype branch and the `GO_*` rows
+its process branch, so those records carry the platform's `code` and obsolete
+keys (the HPO and GO OBO releases do not state them). Publishing the branches as
+the declared relations `ot_disease_phenotype_branch` and `ot_disease_process_branch`
+and binding them to the phenotype and biological-process records lifted the
+phenotype from 9/19 to 12/19 and the graph from 441 to 444. All 1,858 HP ids and
+483 GO ids already existed under the HPO and GO keys, so the legs add properties
+and no records.
+
 ## 3. The gap, classified (each with its reason, not hidden)
 
 | class | examples | reason |
 | --- | --- | --- |
-| **licence-absent** | disease/phenotype `concept_ids`, `concept_names`, `umls_cui`, `snomed_*`, `cui_semantic_type` | UMLS / SNOMED terms are not carried as node properties from the pinned public releases, even where a source row states a CUI for a join |
 | **not derivable from the pinned source** | `drug_drug.interaction_description` | DrugCentral's `ddi` table states description text for a therapeutic-class/name pair, not for the parent-child molecule pair the DRG-DRG edge connects; the per-molecule description is a DrugBank/licence value |
-| **transport collision** | `type` on drug/phenotype | the JSON Lines target reserves `type` for the record label, so the drug molecule `type` cannot also be a property there; the **Parquet** target writes the component under `label` and *does* carry the drug `type` (14,848 `Small molecule`, 963 `Antibody`, the rest), so the property is carried where the transport allows it |
-| **not stated in the sources** | phenotype `code`, `obsolete_terms`, `obsolete_xrefs` | the pinned releases state no value for these labels |
+| **transport collision** | `type` on drug/phenotype | the JSON Lines target reserves `type` for the record label, so the coverage count cannot see it; the **Parquet** target writes the component under `label` and carries the property — the drug molecule `type` (14,848 `Small molecule`, 963 `Antibody`, the rest) and the MedDRA phenotype `type` (`PT`/`LLT`). HPO and Open Targets HP phenotypes state no type, so it stays absent there rather than being filled with a constant |
 
 The source-absent class that previously dominated the gap (the 30 CTD
 exposure-event fields on each of the five PrimeKG-backed exposure families) is
 empty now: those families read the CTD exposure events, so the fields populate.
+The phenotype `code`, `obsolete_terms` and `obsolete_xrefs` left it too: the
+Open Targets disease register's HP branch states them (the platform partitions
+its disease ids by prefix), so the reproduction now reads that branch as the
+declared `ot_disease_phenotype_branch` relation. The GO branch does the same for
+the biological-process records.
+
+The **licence-absent** class is empty too, and that is the finding that closed the
+last range gap: the disease and phenotype `concept_ids`, `concept_names`,
+`umls_cui`, `snomed_full_names`, `cui_semantic_type` and `snomed_concept_ids` are
+not values that only a UMLS or SNOMED download supplies — DrugCentral's
+`omop_relationship` table states them per clinical relationship, and OptimusKG
+reads them from that leg and aggregates them per disease or phenotype id. The
+reproduction now declares `drugcentral_disease_attributes` and
+`drugcentral_phenotype_attributes` over the same table through the existing
+crosswalks and binds the six keys on both records, lifting disease to **18/18**
+and phenotype to **18/19** (the `type` transport key still eludes the count) and
+the graph from 444 to **456 of 459**.
 
 ## 4. What it exposes (the point of doing it)
 
@@ -99,9 +126,24 @@ comparison turns up real semantic issues and assumptions:
   set. The join is a declared relation, so the plan shows how an exposure event
   becomes an edge, and the family's source is one reviewable premise rather than
   an accident of which file happened to have the endpoint.
-- **A transport collision, surfaced.** OptimusKG's drug property named `type`
-  cannot be carried under this project's file transport, which reserves `type` for
-  the record label — a concrete place where OptimusKG's flat property bag is not
+- **A prefix partition is a declared relation.** The Open Targets disease
+  register splits by identifier prefix — `HP_*` rows are its phenotype branch and
+  `GO_*` rows its process branch — a rule OptimusKG applied in code. Here each
+  branch is a declared `DerivedRelation` (`ot_disease_phenotype_branch`,
+  `ot_disease_process_branch`) the phenotype and biological-process bindings read,
+  so the three property keys the reproduction had recorded as source-absent turned
+  out to be stated by the register all along.
+- **"Licence-absent" was a wrong reason.** The disease and phenotype concept and
+  SNOMED keys had been recorded as absent because they live in UMLS and SNOMED.
+  Following the source showed they are stated by DrugCentral's `omop_relationship`
+  leg and simply aggregated per node id; the reproduction now declares that
+  aggregation (`drugcentral_disease_attributes`, `drugcentral_phenotype_attributes`)
+  and binds the six keys. A gap attributed to access was a gap in source-following.
+- **A transport collision, surfaced.** OptimusKG's `type` property on drugs and
+  phenotypes cannot be carried under this project's JSON Lines transport, which
+  reserves `type` for the record label; the Parquet target labels the component
+  separately and carries the value, so the property is present where the transport
+  allows it — a concrete place where OptimusKG's flat property bag is not
   representable without a naming decision.
 - **Transcription vs assertion, split.** To add a key under ekatlas you must state
   what it asserts. Much of the absent payload is pure carried data with no claim
@@ -110,15 +152,16 @@ comparison turns up real semantic issues and assumptions:
 
 ## 5. Verdict
 
-The reproduction is **structurally equivalent and range-parity 96%** (441 of 459
+The reproduction is **structurally equivalent and range-parity 99%** (456 of 459
 keys), with the remaining gap fully enumerated and reasoned. The four
 PrimeKG-backed exposure families carried only the 3 spine keys; reading them from
 the CTD exposure-event export — the source that states the exposure profile —
-lifted the five families to **33/33** each and the whole graph from 63% to 96%.
-What remains is 6 licence-absent disease keys and their 6 phenotype counterparts,
-the phenotype `code`/obsolete keys the pinned releases do not state, the drug
-`type` the file transport reserves (carried in Parquet), and one DrugCentral
-class-level description. It is *not* a byte-equivalent drop-in; what it *is*: the
-same canonicalization OptimusKG applies, in both identity and relation space,
-carrying the reachable payload — and, unlike OptimusKG, every equivalence, every
-parsed bucket and every absence is a declared, judgeable claim.
+lifted the five families to **33/33** each, reading the Open Targets register's HP
+and GO branches lifted the phenotype payload from 9/19 to 12/19, and reading
+DrugCentral's concept leg lifted disease to 18/18 and phenotype to 18/19.
+What remains is the drug and phenotype `type` the JSON Lines transport reserves
+(both carried in Parquet) and one DrugCentral class-level description.
+It is *not* a byte-equivalent drop-in; what it *is*: the same canonicalization
+OptimusKG applies, in both identity and relation space, carrying the reachable
+payload — and, unlike OptimusKG, every equivalence, every parsed bucket and every
+absence is a declared, judgeable claim.

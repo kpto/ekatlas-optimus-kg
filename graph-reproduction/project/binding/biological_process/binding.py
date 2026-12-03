@@ -11,6 +11,8 @@ from ekatlas import (
     node_binding,
 )
 
+from ekatlas.kernel import ArrayType, NullableType, STR
+
 from project.graph.biological_process.node import BiologicalProcessNode
 from project.relation.source.go_terms import GoTerms
 
@@ -28,6 +30,9 @@ biological_process_binding = node_binding(
             xrefs=row.xrefs,
             synonyms=row.synonyms,
             ontology=row.namespace,
+            code=value_expression(None, logical_type=NullableType(STR)),
+            obsolete_terms=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            obsolete_xrefs=value_expression(None, logical_type=NullableType(ArrayType(STR))),
             sources=value_expression(["go"]),
 name=row.label),
     ),

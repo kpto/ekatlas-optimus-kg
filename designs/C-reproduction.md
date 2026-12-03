@@ -94,11 +94,12 @@ payload:
 Baseline before the payload build: **74/459 keys present (16%)** — the spine
 (`name`, `sources`, `relation`, `relation_assertions`, `relation_conflict`) and
 nothing else. **After the payload build: 291/459 (63%)**. **After the CTD
-exposure wiring: 441/459 (96%)** — gene **28/28**, drug 37/38, disease 12/18,
-phenotype 9/19, anatomy 6/6, GO ×3 6/6, exposure 4/4, pathway 3/3;
-`disease_gene` 13/13, `drug_disease` 9/9, `drug_gene` 8/8, `drug_phenotype` 9/9,
-and **all six exposure families 33/33** (they now read the CTD exposure events,
-so the exposure profile populates). Every added key is a
+exposure wiring: 441/459 (96%)**. **After the Open Targets prefix partition and
+the DrugCentral concept payload: 456/459 (99%)** — gene **28/28**, drug 37/38,
+disease **18/18**, phenotype **18/19**, anatomy 6/6, GO ×3 6/6, exposure 4/4,
+pathway 3/3; `disease_gene` 13/13, `drug_disease` 9/9, `drug_gene` 8/8,
+`drug_phenotype` 9/9, and **all six exposure families 33/33** (they read the CTD
+exposure events, so the exposure profile populates). Every added key is a
 `PropertySlot` with an inline `Meaning` (what it asserts), filled from the source
 that states it, or left absent — never fabricated, and never justified by naming
 an external artifact. The gap and what it exposes are in `comparison.md`.

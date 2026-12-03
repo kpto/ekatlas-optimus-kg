@@ -1,0 +1,19 @@
+{
+ "code": "F-35",
+ "created_time": "2026-12-03T15:38:06.164800Z",
+ "event_type": "finding.created",
+ "evidence": "ekatlas/distribution/modules/file/service/_private/executor.py:156; duckdb DESCRIBE build/graph_node_phenotype.parquet shows no type column; build/graph_node_drug.parquet type distinct values",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "dee76295",
+ "metric": null,
+ "observation": "The JSON Lines target overwrites each record's 'type' property with the node component (FileExecutor record.update(type=component)), so property_coverage.py strips 'type' and can report it only as absent. The Parquet target labels the component under 'label' and leaves 'type' free, so it carries the record's type property. The drug record already carries the Open Targets molecule type there (14,848 Small molecule, 963 Antibody, ...). The phenotype record has a declared type slot but no binding assigned it, so Parquet carried no phenotype type.",
+ "references": [],
+ "subject": "F-35",
+ "title": "type is a transport collision, not a missing value"
+}

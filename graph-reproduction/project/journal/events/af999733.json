@@ -1,0 +1,19 @@
+{
+ "code": "F-34",
+ "created_time": "2026-12-03T15:38:06.161532Z",
+ "event_type": "finding.created",
+ "evidence": "duckdb over sources/open_targets/disease/disease.parquet; join against build/graph_node_phenotype.parquet and build/graph_node_biological_process.parquet",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "af999733",
+ "metric": null,
+ "observation": "The pinned Open Targets disease.parquet holds 1,858 rows whose id starts HP and 483 whose id starts GO, alongside the disease rows. Every HP id (normalised HP_ -> HP:) already exists as an HPO-keyed phenotype record and every GO id as a GO-keyed biological-process record, so unioning these branches adds properties and no new keys. The HP rows state code (a purl IRI) for all 1,858, non-empty obsoleteTerms for 33 and obsoleteXRefs for 24; the GO rows state code for all 483 and non-empty obsoleteTerms for 36. Neither branch states a 'type' column.",
+ "references": [],
+ "subject": "F-34",
+ "title": "Open Targets disease register partitions into phenotype and process branches"
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "238d0ac7",
+ "change": null,
+ "code": "P-33",
+ "created_time": "2026-12-03T15:59:14.317298Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6c3661fb",
+ "rationale": "The archive's omop_relationship leg states the concept vocabulary the node builders read. A new project relation operation (modules/aggregate_concept_attributes.py) collapses the per-relationship rows to one row per canonical node through the existing disease and phenotype crosswalks: the concept numbers, names and SNOMED identifiers and names become sorted distinct lists, and the UMLS concept identifier and semantic type become the smallest stated value (matching the schema's str[] vs str types). Two derived relations (drugcentral_disease_attributes, drugcentral_phenotype_attributes) apply it and one node binding each carries the keys; the existing bindings supply them as absent. This closes the six disease and six phenotype keys without downloading UMLS or SNOMED, and follows the source rather than a licence-absent assumption.",
+ "references": [],
+ "subject": "Declare drugcentral_disease_attributes and drugcentral_phenotype_attributes (one row per canonical node) and bind umls_cui, concept_ids, concept_names, snomed_concept_ids, snomed_full_names and cui_semantic_type on the disease and phenotype records.",
+ "title": "Declare and bind the DrugCentral disease/phenotype concept attributes"
+}

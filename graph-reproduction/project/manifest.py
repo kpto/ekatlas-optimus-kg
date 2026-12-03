@@ -7,9 +7,10 @@ connected component. Five project-local adapters decode the formats the bundled
 reader cannot (OBO-graph JSON, the PrimeKG quoted edge list, the headerless
 Reactome text, the commented CTD CSV and the DrugCentral PostgreSQL dump), two
 project-local value operations normalise a source identifier (`trim_text`) and
-recover a GO CURIE from an unpadded term number (`go_curie`), and three
-project-local passes apply the relation-space collapse and write the Parquet and
-largest-component targets.
+recover a GO CURIE from an unpadded term number (`go_curie`), one project-local
+relation operation aggregates the DrugCentral concept attributes per canonical
+node, and three project-local passes apply the relation-space collapse and write
+the Parquet and largest-component targets.
 """
 
 from pathlib import Path
@@ -49,6 +50,9 @@ from project.graph.molecular_function.node import MolecularFunctionNode
 from project.graph.pathway.node import PathwayNode
 from project.graph.phenotype.node import PhenotypeNode
 from project.modules.age_bucket_emitter import AgeBucketEmitter
+from project.modules.aggregate_concept_attributes import (
+    AggregateConceptAttributesEmitter,
+)
 from project.modules.clinical_relationship_emitter import (
     ClinicalRelationshipEmitter,
 )
@@ -93,7 +97,7 @@ engine = DuckDbSqlEmitter(
         FlattenItemsEmitter(),
         AgeBucketEmitter(),
         ClinicalRelationshipEmitter(),
-    ),
+    ).with_row_sources(AggregateConceptAttributesEmitter()),
 )
 
 toolchain = default_toolchain(

@@ -125,6 +125,14 @@ joins or translates and no binding hides a match:
   publish the contraindication, indication and off-label relationships as
   drug-disease and drug-phenotype rows carrying the archive's structure and
   relationship identifiers.
+- **`drugcentral_disease_attributes`** and **`drugcentral_phenotype_attributes`**
+  resolve each `omop_relationship` row's concept through the same disease or
+  phenotype crosswalk and collapse the archive's per-relationship vocabulary to
+  one row per canonical node: the UMLS concept numbers and names and the SNOMED
+  identifiers and names as sorted distinct lists, and the UMLS concept identifier
+  and semantic type as the smallest stated value. The disease and phenotype node
+  bindings read them, so those records carry the concept vocabulary the archive
+  states for the disease or phenotype.
 - **`ctd_exposure_gene`** reads each exposure event whose measured marker symbol
   equals an Open Targets approved symbol, with the gene keyed by its Ensembl
   identifier; **`ctd_go_terms`** reads each exposure event whose stated phenotype
@@ -137,6 +145,10 @@ joins or translates and no binding hides a match:
 - **`prime_kg_protein_pairs`** resolves the PrimeKG protein-interaction endpoints
   through the gene crosswalk; the two PrimeKG gene node bindings and the GEN-GEN
   edge read it.
+- **`ot_disease_phenotype_branch`** and **`ot_disease_process_branch`** read the
+  Open Targets disease register's HP and GO branches, restoring the canonical
+  colon, so the phenotype and biological-process records carry the platform's
+  `code` and obsolete keys.
 
 ## The relation-space invariant
 
@@ -217,7 +229,11 @@ calculated log P, ALOGPS, CAS number, topological polar surface area, the
 Lipinski result, number of formulations, MeSH definition, the stereochemistry and
 the carbon/halogen/rotatable-bond/heteroatom counts, InChI, render colour, the
 FDA-label flag and the structure status), read from the PostgreSQL dump by a
-project-local decoder and keyed by ChEMBL through a declared relation. Edges carry
+project-local decoder and keyed by ChEMBL through a declared relation. The
+disease and phenotype records add the UMLS concept identifiers, concept names,
+SNOMED identifiers and names and UMLS semantic types the archive's clinical
+relationships state for the concept, collapsed to one value per canonical node
+through the declared crosswalks. Edges carry
 the recovered
 `undirected` direction; the CTD exposure-event evidence (receptors, smoking
 status, the five age buckets, sexes, races, methods, detection limit and unit,
@@ -236,6 +252,19 @@ and reference ids on `drug_disease`, `drug_phenotype` and
 URLs on `drug_gene`; and the UNII where the identifier table states it on `drug`.
 A property a source does not state is left absent, never filled with a null or a
 constant.
+
+The Open Targets disease register is partitioned by identifier prefix, as the
+platform states it: the `HP_*` rows are the phenotype branch and the `GO_*` rows
+the process branch, published as the declared relations
+**`ot_disease_phenotype_branch`** and **`ot_disease_process_branch`** (both
+restoring the canonical colon). The phenotype and biological-process node
+bindings read them, so those records carry the platform's `code` and obsolete
+keys, which the HPO and GO OBO releases do not state. A phenotype `type` is the
+classification the MedDRA vocabulary states (`PT` or `LLT`) where the record is a
+MedDRA term; neither the HPO release nor the Open Targets HP branch states a
+phenotype type, so it stays absent there. The `type` value is representable only
+in the Parquet target, whose node table carries the component under `label`; the
+JSON Lines target reserves `type` for that label.
 
 The age buckets are a declared value operation, not a source column: `age`,
 `ageunitsofmeasurement` and `agequalifier` are decoded by the CTD adapter, and
@@ -266,15 +295,18 @@ The purpose names who reads the graph, and each reader gets one output:
 Every declared node type produces one record per build key, every edge family is
 one row per ordered endpoint pair, and every edge endpoint resolves to a node of
 its declared type. The build writes the canonical space to `graph.jsonl`
-(279,036 nodes, 21,471,448 edges), carrying 441 of 459 OptimusKG property keys
-(96%, up from 74/459): `property_coverage.py` reports it per label, and the five
-exposure families read from the CTD exposure events now each carry the full
-33/33. The remaining 18 keys are the licence-absent UMLS/SNOMED node keys on
-disease and phenotype (12), the transport-reserved `type` on the drug and
-phenotype records (the drug molecule `type` is carried in the Parquet target,
-which labels the record separately), the phenotype `code` and obsolete-term keys
-the pinned releases do not state (3), and the DrugCentral class-level
-`interaction_description` (1).
+(279,036 nodes, 21,471,448 edges), carrying 456 of 459 OptimusKG property keys
+(99%, up from 74/459): `property_coverage.py` reports it per label, the five
+exposure families read from the CTD exposure events each carry the full 33/33,
+the phenotype record carries the Open Targets HP branch's `code` and obsolete
+keys, and the disease and phenotype records carry the UMLS and SNOMED concept
+vocabulary DrugCentral states. The remaining 3 keys are the transport-reserved
+`type` on the drug and phenotype records (2) and the DrugCentral class-level
+`interaction_description` (1). The drug and phenotype
+`type` values are carried in the Parquet target, which labels the component under
+`label`: the drug molecule `type` and the MedDRA phenotype `type` (`PT`/`LLT`)
+are present there, while the JSON Lines target reserves `type` for the node
+label.
 
 ```text
 $ uv run pytest -q                          # 10 passed
@@ -305,9 +337,10 @@ Five project-local decoders read the formats the bundled reader cannot (OBO-grap
 JSON, the PrimeKG quoted edge list, the headerless Reactome text, the commented
 CTD CSV and the DrugCentral PostgreSQL dump); two project-local value operations
 normalise a source identifier (`trim_text`) and recover a GO CURIE from an
-unpadded term number (`go_curie`); and one project-local planner/executor pair
-applies the relation-space collapse. No adapter joins, filters for a domain
-reason, or translates an identifier.
+unpadded term number (`go_curie`); one project-local relation operation
+aggregates the archive's concept attributes per canonical node; and one
+project-local planner/executor pair applies the relation-space collapse. No
+adapter joins, filters for a domain reason, or translates an identifier.
 
 ### What is not done
 
@@ -321,16 +354,30 @@ asserted by both Open Targets and OnSIDES remains two records, and none is
 fabricated. The DrugCentral descriptors the decoder reads *are* declared and bound
 to the drug record, keyed by ChEMBL.
 
-The remaining 18 property keys are absent because no pinned source states them,
-not because they were dropped. The disease concept and SNOMED ids (6) and the
-phenotype obsolete terms, concept/SNOMED ids (10) are not in Open Targets or the
-HPO release; `type` (drug and phenotype) is reserved by the file target for the
-node label and cannot also carry a property there (the Parquet target labels the
-record separately and does carry the drug `type`); the drug `accession_numbers`,
-`unique_ingredient_identifier` and `source_ids` (3) are not columns of the
-DrugCentral structures table (the UNII and DrugBank ids sit in the identifier
-table and are not joined to the descriptors); and the CTD exposure-event fields
-are no longer absent: the five exposure families read the CTD events, so each
-carries the full 33 keys, leaving the DrugCentral class-level
-`interaction_description` as the one edge key no pinned source states for the
-pair the edge connects.
+The remaining 3 property keys are absent for one of two reasons, not because
+they were dropped. Two are a transport collision: `type` on the drug and
+phenotype records is reserved by the JSON Lines target for the node label, so the
+coverage count cannot see it; the value itself is carried in the Parquet target,
+which labels the component under `label` and holds the drug molecule `type` and
+the MedDRA phenotype `type` (14,848 `Small molecule`, 963 `Antibody` and the
+rest; `PT`/`LLT`). HPO and Open Targets HP phenotypes state no type, so it stays
+absent there rather than being filled with a constant. One is not stated: the
+DrugCentral class-level `interaction_description` describes a
+therapeutic-class/name pair, not the parent-child molecule pair the DRG-DRG edge
+connects.
+
+Two earlier absences are withdrawn. The disease and phenotype concept and SNOMED
+keys are no longer licence-absent: the archive's `omop_relationship` leg states
+them per clinical relationship, so `drugcentral_disease_attributes` and
+`drugcentral_phenotype_attributes` aggregate them per canonical node through the
+declared crosswalks and the disease and phenotype bindings carry them — disease
+18/18 and phenotype 18/19. The reach is the crosswalks': of the archive's 2,612
+distinct stated UMLS concepts (42,307 relationships), 1,402 resolve through either
+crosswalk (1,274 through the disease crosswalk, 744 through the phenotype one), so
+1,428 disease and 753 phenotype records carry the keys, and 1,210 concepts (46%)
+are in neither crosswalk and supply no record — the same unresolved-id shortfall
+the crosswalks already state. And the CTD exposure-event fields are no longer
+absent: the five exposure families read the CTD events, so each carries the full
+33 keys. The Open Targets HP branch supplied the phenotype `code` and obsolete
+keys that the HPO release does not state, so the previous "source states no value"
+note for them is withdrawn too.

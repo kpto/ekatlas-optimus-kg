@@ -29,6 +29,9 @@ biological_process_is_a_binding = node_binding(
             xrefs=value_expression(None, logical_type=NullableType(ArrayType(STR))),
             synonyms=value_expression(None, logical_type=NullableType(ArrayType(STR))),
             ontology=value_expression(None, logical_type=NullableType(STR)),
+            code=value_expression(None, logical_type=NullableType(STR)),
+            obsolete_terms=value_expression(None, logical_type=NullableType(ArrayType(STR))),
+            obsolete_xrefs=value_expression(None, logical_type=NullableType(ArrayType(STR))),
             sources=value_expression(["go"]),
 
             name=value_expression(None, logical_type=NullableType(STR))
