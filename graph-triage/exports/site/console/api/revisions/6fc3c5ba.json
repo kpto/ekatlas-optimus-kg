@@ -603,12 +603,6 @@
         "to": "01618e45"
       },
       {
-        "from": "ext:6fc3c5ba:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "6fc3c5ba"
-      },
-      {
         "from": "ext:01618e45:0",
         "kind": "external",
         "label": "cli",
@@ -619,36 +613,15 @@
         "kind": "external",
         "label": "cli",
         "to": "6cfc7a14"
+      },
+      {
+        "from": "ext:6fc3c5ba:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "6fc3c5ba"
       }
     ],
     "nodes": [
-      {
-        "code": "B-2",
-        "group": "revision",
-        "h": 184,
-        "id": "6fc3c5ba",
-        "title": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node.",
-        "title_lines": [
-          "Added the Open Targets and OnSIDES",
-          "assets and their source relations,",
-          "the indication, mechanism,",
-          "adverse-effect-term,",
-          "disease-association and",
-          "phenotype-association derived",
-          "relations, the OnSIDES zip",
-          "adapter, and the node and edge",
-          "bindings for every declared type.",
-          "Built graph: disease 129440, drug",
-          "20643, gene 162764, phenotype",
-          "14316, disease_gene 70385,",
-          "drug_disease 59055, drug_gene",
-          "13896, drug_phenotype 663,",
-          "phenotype_gene 13653; every edge",
-          "endpoint resolves to a node."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:13"
-      },
       {
         "code": "P-2",
         "group": "proposal",
@@ -694,16 +667,31 @@
         "when": "2026-11-29 19:34"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:6fc3c5ba:0",
-        "title": "ekatlas revision record",
+        "code": "B-2",
+        "group": "revision",
+        "h": 184,
+        "id": "6fc3c5ba",
+        "title": "Added the Open Targets and OnSIDES assets and their source relations, the indication, mechanism, adverse-effect-term, disease-association and phenotype-association derived relations, the OnSIDES zip adapter, and the node and edge bindings for every declared type. Built graph: disease 129440, drug 20643, gene 162764, phenotype 14316, disease_gene 70385, drug_disease 59055, drug_gene 13896, drug_phenotype 663, phenotype_gene 13653; every edge endpoint resolves to a node.",
         "title_lines": [
-          "ekatlas revision record"
+          "Added the Open Targets and OnSIDES",
+          "assets and their source relations,",
+          "the indication, mechanism,",
+          "adverse-effect-term,",
+          "disease-association and",
+          "phenotype-association derived",
+          "relations, the OnSIDES zip",
+          "adapter, and the node and edge",
+          "bindings for every declared type.",
+          "Built graph: disease 129440, drug",
+          "20643, gene 162764, phenotype",
+          "14316, disease_gene 70385,",
+          "drug_disease 59055, drug_gene",
+          "13896, drug_phenotype 663,",
+          "phenotype_gene 13653; every edge",
+          "endpoint resolves to a node."
         ],
-        "type": "external",
-        "when": ""
+        "type": "revision.created",
+        "when": "2026-11-29 20:13"
       },
       {
         "code": "cli",
@@ -722,6 +710,18 @@
         "group": "external",
         "h": 34,
         "id": "ext:6cfc7a14:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:6fc3c5ba:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"

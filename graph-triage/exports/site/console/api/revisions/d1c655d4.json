@@ -603,10 +603,10 @@
         "to": "d1c655d4"
       },
       {
-        "from": "ext:6cfc7a14:0",
+        "from": "ext:a907b54f:0",
         "kind": "external",
         "label": "cli",
-        "to": "6cfc7a14"
+        "to": "a907b54f"
       },
       {
         "from": "ext:d1c655d4:0",
@@ -615,49 +615,13 @@
         "to": "d1c655d4"
       },
       {
-        "from": "ext:a907b54f:0",
+        "from": "ext:6cfc7a14:0",
         "kind": "external",
         "label": "cli",
-        "to": "a907b54f"
+        "to": "6cfc7a14"
       }
     ],
     "nodes": [
-      {
-        "code": "B-1",
-        "group": "revision",
-        "h": 74,
-        "id": "6cfc7a14",
-        "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
-        "title_lines": [
-          "Bounded root purpose authored; 4",
-          "nodes and 5 edge families",
-          "declared; first slice (DisGeNET",
-          "gene/disease/support edge) wired",
-          "and built."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 19:34"
-      },
-      {
-        "code": "B-3",
-        "group": "revision",
-        "h": 114,
-        "id": "d1c655d4",
-        "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
-        "title_lines": [
-          "Added the collapse_mechanisms",
-          "relation operation so each",
-          "drug-gene pair has one",
-          "representative action type with",
-          "its relation_assertions and",
-          "relation_conflict; removed the",
-          "unused max-phase column from",
-          "drug_indications and deduplicated",
-          "it."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:13"
-      },
       {
         "code": "P-3",
         "group": "proposal",
@@ -685,13 +649,49 @@
         "when": "2026-11-29 20:13"
       },
       {
+        "code": "B-3",
+        "group": "revision",
+        "h": 114,
+        "id": "d1c655d4",
+        "title": "Added the collapse_mechanisms relation operation so each drug-gene pair has one representative action type with its relation_assertions and relation_conflict; removed the unused max-phase column from drug_indications and deduplicated it.",
+        "title_lines": [
+          "Added the collapse_mechanisms",
+          "relation operation so each",
+          "drug-gene pair has one",
+          "representative action type with",
+          "its relation_assertions and",
+          "relation_conflict; removed the",
+          "unused max-phase column from",
+          "drug_indications and deduplicated",
+          "it."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "B-1",
+        "group": "revision",
+        "h": 74,
+        "id": "6cfc7a14",
+        "title": "Bounded root purpose authored; 4 nodes and 5 edge families declared; first slice (DisGeNET gene/disease/support edge) wired and built.",
+        "title_lines": [
+          "Bounded root purpose authored; 4",
+          "nodes and 5 edge families",
+          "declared; first slice (DisGeNET",
+          "gene/disease/support edge) wired",
+          "and built."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 19:34"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:6cfc7a14:0",
-        "title": "ekatlas revision record",
+        "id": "ext:a907b54f:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
@@ -712,10 +712,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:a907b54f:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:6cfc7a14:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

@@ -2449,6 +2449,24 @@
         "to": "3af0b74a"
       },
       {
+        "from": "ext:bf3b891c:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "bf3b891c"
+      },
+      {
+        "from": "ext:440758a3:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "440758a3"
+      },
+      {
+        "from": "ext:1da491ef:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "1da491ef"
+      },
+      {
         "from": "ext:3af0b74a:0",
         "kind": "external",
         "label": "cli",
@@ -2459,27 +2477,80 @@
         "kind": "external",
         "label": "cli",
         "to": "80205ac9"
-      },
-      {
-        "from": "ext:bf3b891c:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "bf3b891c"
-      },
-      {
-        "from": "ext:1da491ef:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "1da491ef"
-      },
-      {
-        "from": "ext:440758a3:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "440758a3"
       }
     ],
     "nodes": [
+      {
+        "code": "P-7",
+        "group": "proposal",
+        "h": 164,
+        "id": "bf3b891c",
+        "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
+        "title_lines": [
+          "Compose the shipped MergingPlanner",
+          "over the ten node components so",
+          "parallel same-key rows fold to one",
+          "record with a deterministic",
+          "representative (min per column);",
+          "exact duplication cannot collapse",
+          "rows whose labels disagree. Add",
+          "the drug-gene edge to the scope",
+          "because that family keeps one",
+          "representative relation and",
+          "otherwise emitted duplicate build",
+          "keys; the other edge families keep",
+          "parallel facts and stay out of",
+          "scope."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:31"
+      },
+      {
+        "code": "P-9",
+        "group": "proposal",
+        "h": 74,
+        "id": "440758a3",
+        "title": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves.",
+        "title_lines": [
+          "Join each is_a edge to the subject",
+          "term's namespace so a hierarchy",
+          "family is selected by its child's",
+          "namespace and every child endpoint",
+          "resolves."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:31"
+      },
+      {
+        "code": "P-8",
+        "group": "proposal",
+        "h": 214,
+        "id": "1da491ef",
+        "title": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one.",
+        "title_lines": [
+          "Publish every edge endpoint in the",
+          "edge's own key space: bind disease",
+          "from the CTD events, phenotype",
+          "from the DisGeNET phenotype rows",
+          "and the OnSIDES effects, anatomy",
+          "and gene from the Bgee calls,",
+          "exposure and gene and GO terms",
+          "from the PrimeKG edges, drug from",
+          "the OnSIDES ingredients and the",
+          "Open Targets molecule children,",
+          "pathway from the Open Targets",
+          "memberships, and the",
+          "upper-ontology parents from the GO",
+          "is_a edges. Normalise the",
+          "disease-phenotype HPO key from to",
+          "in a declared derived relation,",
+          "and filter PrimeKG exposure rows",
+          "by x_type so the orientation is",
+          "the source's stated one."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:31"
+      },
       {
         "code": "B-4",
         "group": "revision",
@@ -2532,105 +2603,22 @@
         "when": "2026-11-29 20:18"
       },
       {
-        "code": "P-7",
-        "group": "proposal",
-        "h": 164,
-        "id": "bf3b891c",
-        "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
-        "title_lines": [
-          "Compose the shipped MergingPlanner",
-          "over the ten node components so",
-          "parallel same-key rows fold to one",
-          "record with a deterministic",
-          "representative (min per column);",
-          "exact duplication cannot collapse",
-          "rows whose labels disagree. Add",
-          "the drug-gene edge to the scope",
-          "because that family keeps one",
-          "representative relation and",
-          "otherwise emitted duplicate build",
-          "keys; the other edge families keep",
-          "parallel facts and stay out of",
-          "scope."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:31"
-      },
-      {
-        "code": "P-8",
-        "group": "proposal",
-        "h": 214,
-        "id": "1da491ef",
-        "title": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one.",
-        "title_lines": [
-          "Publish every edge endpoint in the",
-          "edge's own key space: bind disease",
-          "from the CTD events, phenotype",
-          "from the DisGeNET phenotype rows",
-          "and the OnSIDES effects, anatomy",
-          "and gene from the Bgee calls,",
-          "exposure and gene and GO terms",
-          "from the PrimeKG edges, drug from",
-          "the OnSIDES ingredients and the",
-          "Open Targets molecule children,",
-          "pathway from the Open Targets",
-          "memberships, and the",
-          "upper-ontology parents from the GO",
-          "is_a edges. Normalise the",
-          "disease-phenotype HPO key from to",
-          "in a declared derived relation,",
-          "and filter PrimeKG exposure rows",
-          "by x_type so the orientation is",
-          "the source's stated one."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:31"
-      },
-      {
-        "code": "P-9",
-        "group": "proposal",
-        "h": 74,
-        "id": "440758a3",
-        "title": "Join each is_a edge to the subject term's namespace so a hierarchy family is selected by its child's namespace and every child endpoint resolves.",
-        "title_lines": [
-          "Join each is_a edge to the subject",
-          "term's namespace so a hierarchy",
-          "family is selected by its child's",
-          "namespace and every child endpoint",
-          "resolves."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:31"
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:3af0b74a:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:80205ac9:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
         "code": "cli",
         "group": "external",
         "h": 34,
         "id": "ext:bf3b891c:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:440758a3:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -2654,10 +2642,22 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:440758a3:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:3af0b74a:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:80205ac9:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

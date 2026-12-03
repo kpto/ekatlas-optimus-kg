@@ -2699,16 +2699,10 @@
         "to": "38f125e6"
       },
       {
-        "from": "ext:cd7ddaf0:0",
+        "from": "ext:38f125e6:0",
         "kind": "external",
         "label": "cli",
-        "to": "cd7ddaf0"
-      },
-      {
-        "from": "ext:3af0b74a:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "3af0b74a"
+        "to": "38f125e6"
       },
       {
         "from": "ext:cc890992:0",
@@ -2717,10 +2711,10 @@
         "to": "cc890992"
       },
       {
-        "from": "ext:bfbeea46:0",
+        "from": "ext:3af0b74a:0",
         "kind": "external",
         "label": "cli",
-        "to": "bfbeea46"
+        "to": "3af0b74a"
       },
       {
         "from": "ext:0fe551f5:0",
@@ -2729,22 +2723,28 @@
         "to": "0fe551f5"
       },
       {
+        "from": "ext:8270f0d7:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "8270f0d7"
+      },
+      {
+        "from": "ext:bfbeea46:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "bfbeea46"
+      },
+      {
+        "from": "ext:cd7ddaf0:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "cd7ddaf0"
+      },
+      {
         "from": "ext:5d7a9c7f:0",
         "kind": "external",
         "label": "cli",
         "to": "5d7a9c7f"
-      },
-      {
-        "from": "ext:38f125e6:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "38f125e6"
-      },
-      {
-        "from": "ext:44df3c6d:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "44df3c6d"
       },
       {
         "from": "ext:72ed7dc0:0",
@@ -2753,104 +2753,13 @@
         "to": "72ed7dc0"
       },
       {
-        "from": "ext:8270f0d7:0",
+        "from": "ext:44df3c6d:0",
         "kind": "external",
         "label": "cli",
-        "to": "8270f0d7"
+        "to": "44df3c6d"
       }
     ],
     "nodes": [
-      {
-        "code": "P-10",
-        "group": "proposal",
-        "h": 34,
-        "id": "cd7ddaf0",
-        "title": "Root purpose: canonicalization",
-        "title_lines": [
-          "Root purpose: canonicalization"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 23:05"
-      },
-      {
-        "code": "B-4",
-        "group": "revision",
-        "h": 194,
-        "id": "3af0b74a",
-        "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
-        "title_lines": [
-          "Full argument closed: every node",
-          "type one record per key and every",
-          "edge endpoint resolves.",
-          "MergingPlanner folds same-key node",
-          "rows (gene duplicates fixed); node",
-          "bindings publish each edge",
-          "endpoint in its own key space; the",
-          "HPO key is normalised in a derived",
-          "relation; PrimeKG exposure rows",
-          "are filtered by x_type. Evidence:",
-          "323,787 nodes, 21,408,242 edges;",
-          "designs/verify_evidence.py RESULT:",
-          "PASS (0 unresolved, 10/10",
-          "records==distinct); pytest 10",
-          "passed; pyright 0 errors; ekatlas",
-          "check 10 nodes / 27 edges / no",
-          "review notes."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:34"
-      },
-      {
-        "code": "P-15",
-        "group": "proposal",
-        "h": 44,
-        "id": "cc890992",
-        "title": "Rebind CTD exposure outcomes to the canonical disease space",
-        "title_lines": [
-          "Rebind CTD exposure outcomes to",
-          "the canonical disease space"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 23:05"
-      },
-      {
-        "code": "P-17",
-        "group": "proposal",
-        "h": 44,
-        "id": "bfbeea46",
-        "title": "Normalise identifiers with a declared trim operation",
-        "title_lines": [
-          "Normalise identifiers with a",
-          "declared trim operation"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 23:16"
-      },
-      {
-        "code": "P-12",
-        "group": "proposal",
-        "h": 44,
-        "id": "0fe551f5",
-        "title": "Disease identity crosswalks (UMLS and MeSH)",
-        "title_lines": [
-          "Disease identity crosswalks (UMLS",
-          "and MeSH)"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 23:05"
-      },
-      {
-        "code": "P-11",
-        "group": "proposal",
-        "h": 34,
-        "id": "5d7a9c7f",
-        "title": "Gene identity crosswalk",
-        "title_lines": [
-          "Gene identity crosswalk"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 23:05"
-      },
       {
         "code": "B-5",
         "group": "revision",
@@ -2900,27 +2809,55 @@
         "when": "2026-11-29 23:25"
       },
       {
-        "code": "P-16",
+        "code": "P-15",
         "group": "proposal",
         "h": 44,
-        "id": "44df3c6d",
-        "title": "Rebind PrimeKG genes to the canonical space",
+        "id": "cc890992",
+        "title": "Rebind CTD exposure outcomes to the canonical disease space",
         "title_lines": [
-          "Rebind PrimeKG genes to the",
-          "canonical space"
+          "Rebind CTD exposure outcomes to",
+          "the canonical disease space"
         ],
         "type": "proposal.created",
         "when": "2026-11-29 23:05"
       },
       {
-        "code": "P-14",
+        "code": "B-4",
+        "group": "revision",
+        "h": 194,
+        "id": "3af0b74a",
+        "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
+        "title_lines": [
+          "Full argument closed: every node",
+          "type one record per key and every",
+          "edge endpoint resolves.",
+          "MergingPlanner folds same-key node",
+          "rows (gene duplicates fixed); node",
+          "bindings publish each edge",
+          "endpoint in its own key space; the",
+          "HPO key is normalised in a derived",
+          "relation; PrimeKG exposure rows",
+          "are filtered by x_type. Evidence:",
+          "323,787 nodes, 21,408,242 edges;",
+          "designs/verify_evidence.py RESULT:",
+          "PASS (0 unresolved, 10/10",
+          "records==distinct); pytest 10",
+          "passed; pyright 0 errors; ekatlas",
+          "check 10 nodes / 27 edges / no",
+          "review notes."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 20:34"
+      },
+      {
+        "code": "P-12",
         "group": "proposal",
         "h": 44,
-        "id": "72ed7dc0",
-        "title": "Rebind HGNC to the canonical gene space",
+        "id": "0fe551f5",
+        "title": "Disease identity crosswalks (UMLS and MeSH)",
         "title_lines": [
-          "Rebind HGNC to the canonical gene",
-          "space"
+          "Disease identity crosswalks (UMLS",
+          "and MeSH)"
         ],
         "type": "proposal.created",
         "when": "2026-11-29 23:05"
@@ -2939,22 +2876,73 @@
         "when": "2026-11-29 23:05"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:cd7ddaf0:0",
-        "title": "ekatlas proposal create",
+        "code": "P-17",
+        "group": "proposal",
+        "h": 44,
+        "id": "bfbeea46",
+        "title": "Normalise identifiers with a declared trim operation",
         "title_lines": [
-          "ekatlas proposal create"
+          "Normalise identifiers with a",
+          "declared trim operation"
         ],
-        "type": "external",
-        "when": ""
+        "type": "proposal.created",
+        "when": "2026-11-29 23:16"
+      },
+      {
+        "code": "P-10",
+        "group": "proposal",
+        "h": 34,
+        "id": "cd7ddaf0",
+        "title": "Root purpose: canonicalization",
+        "title_lines": [
+          "Root purpose: canonicalization"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 23:05"
+      },
+      {
+        "code": "P-11",
+        "group": "proposal",
+        "h": 34,
+        "id": "5d7a9c7f",
+        "title": "Gene identity crosswalk",
+        "title_lines": [
+          "Gene identity crosswalk"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 23:05"
+      },
+      {
+        "code": "P-14",
+        "group": "proposal",
+        "h": 44,
+        "id": "72ed7dc0",
+        "title": "Rebind HGNC to the canonical gene space",
+        "title_lines": [
+          "Rebind HGNC to the canonical gene",
+          "space"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 23:05"
+      },
+      {
+        "code": "P-16",
+        "group": "proposal",
+        "h": 44,
+        "id": "44df3c6d",
+        "title": "Rebind PrimeKG genes to the canonical space",
+        "title_lines": [
+          "Rebind PrimeKG genes to the",
+          "canonical space"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 23:05"
       },
       {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:3af0b74a:0",
+        "id": "ext:38f125e6:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
@@ -2978,6 +2966,42 @@
         "code": "cli",
         "group": "external",
         "h": 34,
+        "id": "ext:3af0b74a:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:0fe551f5:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:8270f0d7:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
         "id": "ext:bfbeea46:0",
         "title": "ekatlas proposal create",
         "title_lines": [
@@ -2990,7 +3014,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:0fe551f5:0",
+        "id": "ext:cd7ddaf0:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -3014,30 +3038,6 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:38f125e6:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:44df3c6d:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
         "id": "ext:72ed7dc0:0",
         "title": "ekatlas proposal create",
         "title_lines": [
@@ -3050,7 +3050,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:8270f0d7:0",
+        "id": "ext:44df3c6d:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"

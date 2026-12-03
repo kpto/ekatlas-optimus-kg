@@ -1003,12 +1003,6 @@
         "to": "3af0b74a"
       },
       {
-        "from": "ext:1da491ef:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "1da491ef"
-      },
-      {
         "from": "ext:80205ac9:0",
         "kind": "external",
         "label": "cli",
@@ -1021,49 +1015,25 @@
         "to": "440758a3"
       },
       {
-        "from": "ext:bf3b891c:0",
+        "from": "ext:1da491ef:0",
         "kind": "external",
         "label": "cli",
-        "to": "bf3b891c"
+        "to": "1da491ef"
       },
       {
         "from": "ext:3af0b74a:0",
         "kind": "external",
         "label": "cli",
         "to": "3af0b74a"
+      },
+      {
+        "from": "ext:bf3b891c:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "bf3b891c"
       }
     ],
     "nodes": [
-      {
-        "code": "P-8",
-        "group": "proposal",
-        "h": 214,
-        "id": "1da491ef",
-        "title": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one.",
-        "title_lines": [
-          "Publish every edge endpoint in the",
-          "edge's own key space: bind disease",
-          "from the CTD events, phenotype",
-          "from the DisGeNET phenotype rows",
-          "and the OnSIDES effects, anatomy",
-          "and gene from the Bgee calls,",
-          "exposure and gene and GO terms",
-          "from the PrimeKG edges, drug from",
-          "the OnSIDES ingredients and the",
-          "Open Targets molecule children,",
-          "pathway from the Open Targets",
-          "memberships, and the",
-          "upper-ontology parents from the GO",
-          "is_a edges. Normalise the",
-          "disease-phenotype HPO key from to",
-          "in a declared derived relation,",
-          "and filter PrimeKG exposure rows",
-          "by x_type so the orientation is",
-          "the source's stated one."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:31"
-      },
       {
         "code": "B-3",
         "group": "revision",
@@ -1104,26 +1074,31 @@
         "when": "2026-11-29 20:31"
       },
       {
-        "code": "P-7",
+        "code": "P-8",
         "group": "proposal",
-        "h": 164,
-        "id": "bf3b891c",
-        "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
+        "h": 214,
+        "id": "1da491ef",
+        "title": "Publish every edge endpoint in the edge's own key space: bind disease from the CTD events, phenotype from the DisGeNET phenotype rows and the OnSIDES effects, anatomy and gene from the Bgee calls, exposure and gene and GO terms from the PrimeKG edges, drug from the OnSIDES ingredients and the Open Targets molecule children, pathway from the Open Targets memberships, and the upper-ontology parents from the GO is_a edges. Normalise the disease-phenotype HPO key from  to  in a declared derived relation, and filter PrimeKG exposure rows by x_type so the orientation is the source's stated one.",
         "title_lines": [
-          "Compose the shipped MergingPlanner",
-          "over the ten node components so",
-          "parallel same-key rows fold to one",
-          "record with a deterministic",
-          "representative (min per column);",
-          "exact duplication cannot collapse",
-          "rows whose labels disagree. Add",
-          "the drug-gene edge to the scope",
-          "because that family keeps one",
-          "representative relation and",
-          "otherwise emitted duplicate build",
-          "keys; the other edge families keep",
-          "parallel facts and stay out of",
-          "scope."
+          "Publish every edge endpoint in the",
+          "edge's own key space: bind disease",
+          "from the CTD events, phenotype",
+          "from the DisGeNET phenotype rows",
+          "and the OnSIDES effects, anatomy",
+          "and gene from the Bgee calls,",
+          "exposure and gene and GO terms",
+          "from the PrimeKG edges, drug from",
+          "the OnSIDES ingredients and the",
+          "Open Targets molecule children,",
+          "pathway from the Open Targets",
+          "memberships, and the",
+          "upper-ontology parents from the GO",
+          "is_a edges. Normalise the",
+          "disease-phenotype HPO key from to",
+          "in a declared derived relation,",
+          "and filter PrimeKG exposure rows",
+          "by x_type so the orientation is",
+          "the source's stated one."
         ],
         "type": "proposal.created",
         "when": "2026-11-29 20:31"
@@ -1157,16 +1132,29 @@
         "when": "2026-11-29 20:34"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:1da491ef:0",
-        "title": "ekatlas proposal create",
+        "code": "P-7",
+        "group": "proposal",
+        "h": 164,
+        "id": "bf3b891c",
+        "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
         "title_lines": [
-          "ekatlas proposal create"
+          "Compose the shipped MergingPlanner",
+          "over the ten node components so",
+          "parallel same-key rows fold to one",
+          "record with a deterministic",
+          "representative (min per column);",
+          "exact duplication cannot collapse",
+          "rows whose labels disagree. Add",
+          "the drug-gene edge to the scope",
+          "because that family keeps one",
+          "representative relation and",
+          "otherwise emitted duplicate build",
+          "keys; the other edge families keep",
+          "parallel facts and stay out of",
+          "scope."
         ],
-        "type": "external",
-        "when": ""
+        "type": "proposal.created",
+        "when": "2026-11-29 20:31"
       },
       {
         "code": "cli",
@@ -1196,7 +1184,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:bf3b891c:0",
+        "id": "ext:1da491ef:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -1212,6 +1200,18 @@
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:bf3b891c:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

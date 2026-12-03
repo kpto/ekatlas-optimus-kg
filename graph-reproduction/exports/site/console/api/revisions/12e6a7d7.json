@@ -2499,22 +2499,10 @@
         "to": "12e6a7d7"
       },
       {
-        "from": "ext:12e6a7d7:0",
+        "from": "ext:e48b2c58:0",
         "kind": "external",
         "label": "cli",
-        "to": "12e6a7d7"
-      },
-      {
-        "from": "ext:124b20a9:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "124b20a9"
-      },
-      {
-        "from": "ext:37077031:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "37077031"
+        "to": "e48b2c58"
       },
       {
         "from": "ext:38f125e6:0",
@@ -2523,19 +2511,105 @@
         "to": "38f125e6"
       },
       {
+        "from": "ext:124b20a9:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "124b20a9"
+      },
+      {
+        "from": "ext:12e6a7d7:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "12e6a7d7"
+      },
+      {
+        "from": "ext:37077031:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "37077031"
+      },
+      {
         "from": "ext:ca4a6bad:0",
         "kind": "external",
         "label": "cli",
         "to": "ca4a6bad"
-      },
-      {
-        "from": "ext:e48b2c58:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "e48b2c58"
       }
     ],
     "nodes": [
+      {
+        "code": "P-18",
+        "group": "proposal",
+        "h": 44,
+        "id": "e48b2c58",
+        "title": "Declare the relation-space collapse",
+        "title_lines": [
+          "Declare the relation-space",
+          "collapse"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 23:45"
+      },
+      {
+        "code": "B-5",
+        "group": "revision",
+        "h": 394,
+        "id": "38f125e6",
+        "title": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied.",
+        "title_lines": [
+          "Root purpose replaced with the",
+          "canonicalization purpose. Added",
+          "two declared identity crosswalks",
+          "(gene_identity: HGNC symbol = Open",
+          "Targets approvedSymbol ->",
+          "(ncbi_id, ensembl_id), 41,716",
+          "pairs; disease_identity: Open",
+          "Targets dbXRefs UMLS -> (umls_id,",
+          "disease_id), 16,214 rows;",
+          "disease_mesh_identity: MeSH, 7,731",
+          "rows) and applied them in declared",
+          "relations before binding",
+          "(hgnc_canonical,",
+          "disgenet_canonical, ctd_canonical,",
+          "prime_kg_protein_pairs,",
+          "prime_kg_exposure_gene). Keyed",
+          "genes by Ensembl and diseases by",
+          "the Open Targets disease id, with",
+          "unmapped identifiers kept native",
+          "per the limitations. Added a",
+          "trim_text value operation because",
+          "the pinned sources store some ids",
+          "in fixed-width fields. Evidence:",
+          "278,075 nodes / 21,417,470 edges;",
+          "verify_evidence.py RESULT: PASS (0",
+          "unresolved, 10/10",
+          "records==distinct); 39,493 ordered",
+          "(disease,gene) pairs asserted by",
+          "both DisGeNET and Open Targets",
+          "under the one shared key; pytest",
+          "10 passed; pyright 0 errors;",
+          "ekatlas check 10 nodes / 27 edges",
+          "/ no review notes. The",
+          "relation-collapse into one",
+          "representative edge per pair",
+          "remains the one declared step not",
+          "yet applied."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 23:25"
+      },
+      {
+        "code": "P-21",
+        "group": "proposal",
+        "h": 44,
+        "id": "124b20a9",
+        "title": "State the drug crosswalk as a staged limitation",
+        "title_lines": [
+          "State the drug crosswalk as a",
+          "staged limitation"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 23:45"
+      },
       {
         "code": "B-6",
         "group": "revision",
@@ -2592,19 +2666,6 @@
         "when": "2026-11-29 23:45"
       },
       {
-        "code": "P-21",
-        "group": "proposal",
-        "h": 44,
-        "id": "124b20a9",
-        "title": "State the drug crosswalk as a staged limitation",
-        "title_lines": [
-          "State the drug crosswalk as a",
-          "staged limitation"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 23:45"
-      },
-      {
         "code": "P-20",
         "group": "proposal",
         "h": 34,
@@ -2615,54 +2676,6 @@
         ],
         "type": "proposal.created",
         "when": "2026-11-29 23:45"
-      },
-      {
-        "code": "B-5",
-        "group": "revision",
-        "h": 394,
-        "id": "38f125e6",
-        "title": "Root purpose replaced with the canonicalization purpose. Added two declared identity crosswalks (gene_identity: HGNC symbol = Open Targets approvedSymbol -> (ncbi_id, ensembl_id), 41,716 pairs; disease_identity: Open Targets dbXRefs UMLS -> (umls_id, disease_id), 16,214 rows; disease_mesh_identity: MeSH, 7,731 rows) and applied them in declared relations before binding (hgnc_canonical, disgenet_canonical, ctd_canonical, prime_kg_protein_pairs, prime_kg_exposure_gene). Keyed genes by Ensembl and diseases by the Open Targets disease id, with unmapped identifiers kept native per the limitations. Added a trim_text value operation because the pinned sources store some ids in fixed-width fields. Evidence: 278,075 nodes / 21,417,470 edges; verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); 39,493 ordered (disease,gene) pairs asserted by both DisGeNET and Open Targets under the one shared key; pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes. The relation-collapse into one representative edge per pair remains the one declared step not yet applied.",
-        "title_lines": [
-          "Root purpose replaced with the",
-          "canonicalization purpose. Added",
-          "two declared identity crosswalks",
-          "(gene_identity: HGNC symbol = Open",
-          "Targets approvedSymbol ->",
-          "(ncbi_id, ensembl_id), 41,716",
-          "pairs; disease_identity: Open",
-          "Targets dbXRefs UMLS -> (umls_id,",
-          "disease_id), 16,214 rows;",
-          "disease_mesh_identity: MeSH, 7,731",
-          "rows) and applied them in declared",
-          "relations before binding",
-          "(hgnc_canonical,",
-          "disgenet_canonical, ctd_canonical,",
-          "prime_kg_protein_pairs,",
-          "prime_kg_exposure_gene). Keyed",
-          "genes by Ensembl and diseases by",
-          "the Open Targets disease id, with",
-          "unmapped identifiers kept native",
-          "per the limitations. Added a",
-          "trim_text value operation because",
-          "the pinned sources store some ids",
-          "in fixed-width fields. Evidence:",
-          "278,075 nodes / 21,417,470 edges;",
-          "verify_evidence.py RESULT: PASS (0",
-          "unresolved, 10/10",
-          "records==distinct); 39,493 ordered",
-          "(disease,gene) pairs asserted by",
-          "both DisGeNET and Open Targets",
-          "under the one shared key; pytest",
-          "10 passed; pyright 0 errors;",
-          "ekatlas check 10 nodes / 27 edges",
-          "/ no review notes. The",
-          "relation-collapse into one",
-          "representative edge per pair",
-          "remains the one declared step not",
-          "yet applied."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 23:25"
       },
       {
         "code": "P-19",
@@ -2678,47 +2691,10 @@
         "when": "2026-11-29 23:45"
       },
       {
-        "code": "P-18",
-        "group": "proposal",
-        "h": 44,
-        "id": "e48b2c58",
-        "title": "Declare the relation-space collapse",
-        "title_lines": [
-          "Declare the relation-space",
-          "collapse"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 23:45"
-      },
-      {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:12e6a7d7:0",
-        "title": "ekatlas revision record",
-        "title_lines": [
-          "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:124b20a9:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:37077031:0",
+        "id": "ext:e48b2c58:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -2742,7 +2718,7 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:ca4a6bad:0",
+        "id": "ext:124b20a9:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -2754,7 +2730,31 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:e48b2c58:0",
+        "id": "ext:12e6a7d7:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:37077031:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:ca4a6bad:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"

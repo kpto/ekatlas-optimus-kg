@@ -2449,18 +2449,6 @@
         "to": "80205ac9"
       },
       {
-        "from": "ext:80205ac9:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "80205ac9"
-      },
-      {
-        "from": "ext:1cca1f18:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "1cca1f18"
-      },
-      {
         "from": "ext:9c22bdb9:0",
         "kind": "external",
         "label": "cli",
@@ -2477,50 +2465,21 @@
         "kind": "external",
         "label": "cli",
         "to": "37a5bde2"
+      },
+      {
+        "from": "ext:1cca1f18:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "1cca1f18"
+      },
+      {
+        "from": "ext:80205ac9:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "80205ac9"
       }
     ],
     "nodes": [
-      {
-        "code": "B-3",
-        "group": "revision",
-        "h": 144,
-        "id": "80205ac9",
-        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
-        "title_lines": [
-          "Every declared node type and edge",
-          "family now produced: 10 nodes, 27",
-          "families, 327,402 nodes and",
-          "21,411,147 edges. Four",
-          "project-local decoders (OBO JSON,",
-          "PrimeKG, Reactome, CTD), one",
-          "go_curie value operation, 22",
-          "source relations, 11 derived",
-          "relations and 42 bindings; pytest",
-          "10 passed, pyright 0 errors,",
-          "ekatlas check (10 nodes, 27 edges,",
-          "no review notes)."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:18"
-      },
-      {
-        "code": "P-5",
-        "group": "proposal",
-        "h": 94,
-        "id": "1cca1f18",
-        "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
-        "title_lines": [
-          "Add one value operation that",
-          "recovers a GO CURIE from an",
-          "unpadded term number, so every",
-          "source that spells a GO term",
-          "numerically is translated in one",
-          "declared place rather than per",
-          "relation."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:13"
-      },
       {
         "code": "P-4",
         "group": "proposal",
@@ -2591,28 +2550,45 @@
         "when": "2026-11-29 19:44"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:80205ac9:0",
-        "title": "ekatlas revision record",
+        "code": "P-5",
+        "group": "proposal",
+        "h": 94,
+        "id": "1cca1f18",
+        "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
         "title_lines": [
-          "ekatlas revision record"
+          "Add one value operation that",
+          "recovers a GO CURIE from an",
+          "unpadded term number, so every",
+          "source that spells a GO term",
+          "numerically is translated in one",
+          "declared place rather than per",
+          "relation."
         ],
-        "type": "external",
-        "when": ""
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:1cca1f18:0",
-        "title": "ekatlas proposal create",
+        "code": "B-3",
+        "group": "revision",
+        "h": 144,
+        "id": "80205ac9",
+        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
         "title_lines": [
-          "ekatlas proposal create"
+          "Every declared node type and edge",
+          "family now produced: 10 nodes, 27",
+          "families, 327,402 nodes and",
+          "21,411,147 edges. Four",
+          "project-local decoders (OBO JSON,",
+          "PrimeKG, Reactome, CTD), one",
+          "go_curie value operation, 22",
+          "source relations, 11 derived",
+          "relations and 42 bindings; pytest",
+          "10 passed, pyright 0 errors,",
+          "ekatlas check (10 nodes, 27 edges,",
+          "no review notes)."
         ],
-        "type": "external",
-        "when": ""
+        "type": "revision.created",
+        "when": "2026-11-29 20:18"
       },
       {
         "code": "cli",
@@ -2643,6 +2619,30 @@
         "group": "external",
         "h": 34,
         "id": "ext:37a5bde2:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:1cca1f18:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:80205ac9:0",
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
