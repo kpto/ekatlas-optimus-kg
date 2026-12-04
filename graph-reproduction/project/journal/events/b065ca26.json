@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "1d5c1fe3"
+ ],
+ "code": "B-17",
+ "created_time": "2026-12-04T03:25:31.177656Z",
+ "description": {
+  "message": "Corrected the PrimeKG asset and source-relation purposes to the protein-interaction (gene-gene) use, trimmed the PrimeKG asset limitation to the identifier-space caveat, and stated the exposure connections CTD feeds. Declaration-only: ekatlas workflow recompiled the plan and only the five Meaning texts differ, so the built graph is unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b065ca26",
+ "references": [],
+ "subject": "B-17",
+ "title": "Corrected the PrimeKG asset and source-relation purposes to the protein-interaction (gene-gene) use, trimmed the PrimeKG asset limitation to the identifier-space caveat, and stated the exposure connections CTD feeds. Declaration-only: ekatlas workflow recompiled the plan and only the five Meaning texts differ, so the built graph is unchanged."
+}

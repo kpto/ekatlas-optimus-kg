@@ -34,7 +34,8 @@ class Ctd(Asset):
         ),
         meaning=Meaning(
             purpose=Purpose(
-                "Supply the exposure events the exposure-disease connection reads.",
+                "Supply the exposure events the exposure connections read, "
+                "through the stressor, marker and outcome each event states.",
                 limitations=(
                     Limitation(
                         "An exposure event is a study observation with a stressor "

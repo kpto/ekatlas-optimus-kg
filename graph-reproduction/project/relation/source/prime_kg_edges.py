@@ -28,8 +28,7 @@ class PrimeKgEdges(SourceRelation[PrimeKg]):
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Supply the typed edges the gene-gene and exposure "
-                    "connections read.",
+                    "Supply the typed edges the gene-gene connection reads.",
                     limitations=(
                         Limitation(
                             "An identifier column mixes accession spaces and can "

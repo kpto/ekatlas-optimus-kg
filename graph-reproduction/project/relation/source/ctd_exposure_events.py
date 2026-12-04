@@ -28,8 +28,8 @@ class CtdExposureEvents(SourceRelation[Ctd]):
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Supply the exposure events the exposure-disease connection "
-                    "reads.",
+                    "Supply the exposure events the exposure connections read, "
+                    "through the stressor, marker and outcome each event states.",
                     limitations=(
                         Limitation(
                             "Rows whose linking fields are blank supply no "

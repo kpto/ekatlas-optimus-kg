@@ -34,13 +34,13 @@ class PrimeKg(Asset):
         ),
         meaning=Meaning(
             purpose=Purpose(
-                "Supply the exposure, gene and hierarchy edges the graph reads "
-                "where no single-domain source publishes them.",
+                "Supply the protein-interaction edges the gene-gene "
+                "connection reads where no single-domain source publishes them.",
                 limitations=(
                     Limitation(
-                        "Its identifier columns mix accession spaces and its GO "
-                        "terms and disease ids are internal node numbers, so a "
-                        "consumer must interpret them per relation."
+                        "Its identifier columns mix accession spaces, so a "
+                        "consumer must interpret each relation's endpoints in "
+                        "their own space."
                     ),
                 ),
             ),
