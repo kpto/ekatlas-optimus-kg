@@ -903,6 +903,12 @@
         "to": "71b57aa8"
       },
       {
+        "from": "ext:71b57aa8:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "71b57aa8"
+      },
+      {
         "from": "ext:37a5bde2:0",
         "kind": "external",
         "label": "cli",
@@ -913,15 +919,22 @@
         "kind": "external",
         "label": "cli",
         "to": "b6ec3f1c"
-      },
-      {
-        "from": "ext:71b57aa8:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "71b57aa8"
       }
     ],
     "nodes": [
+      {
+        "code": "P-3",
+        "group": "proposal",
+        "h": 44,
+        "id": "71b57aa8",
+        "title": "Build the DIS-GEN family in the first slice",
+        "title_lines": [
+          "Build the DIS-GEN family in the",
+          "first slice"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 19:44"
+      },
       {
         "code": "B-2",
         "group": "revision",
@@ -954,17 +967,16 @@
         "when": "2026-11-29 19:34"
       },
       {
-        "code": "P-3",
-        "group": "proposal",
-        "h": 44,
-        "id": "71b57aa8",
-        "title": "Build the DIS-GEN family in the first slice",
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:71b57aa8:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "Build the DIS-GEN family in the",
-          "first slice"
+          "ekatlas proposal create"
         ],
-        "type": "proposal.created",
-        "when": "2026-11-29 19:44"
+        "type": "external",
+        "when": ""
       },
       {
         "code": "cli",
@@ -986,18 +998,6 @@
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:71b57aa8:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

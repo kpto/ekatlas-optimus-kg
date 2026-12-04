@@ -603,12 +603,6 @@
         "to": "01618e45"
       },
       {
-        "from": "ext:01618e45:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "01618e45"
-      },
-      {
         "from": "ext:6cfc7a14:0",
         "kind": "external",
         "label": "cli",
@@ -619,37 +613,15 @@
         "kind": "external",
         "label": "cli",
         "to": "6fc3c5ba"
+      },
+      {
+        "from": "ext:01618e45:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "01618e45"
       }
     ],
     "nodes": [
-      {
-        "code": "P-2",
-        "group": "proposal",
-        "h": 194,
-        "id": "01618e45",
-        "title": "Add the Open Targets parquet asset and source relations (drugs, indications, mechanisms, targets) with derived relations for the nested indication expansion and the mechanism cross product; add the OnSIDES zip asset with a project-local decoding adapter and the reaction/vocabulary source relations; split the DisGeNET rows into disease and phenotype derived relations; bind drug, disease, gene and phenotype nodes and the drug_disease, drug_gene, drug_phenotype, phenotype_gene and disease_gene edges so every declared type has produced rows.",
-        "title_lines": [
-          "Add the Open Targets parquet asset",
-          "and source relations (drugs,",
-          "indications, mechanisms, targets)",
-          "with derived relations for the",
-          "nested indication expansion and",
-          "the mechanism cross product; add",
-          "the OnSIDES zip asset with a",
-          "project-local decoding adapter and",
-          "the reaction/vocabulary source",
-          "relations; split the DisGeNET rows",
-          "into disease and phenotype derived",
-          "relations; bind drug, disease,",
-          "gene and phenotype nodes and the",
-          "drug_disease, drug_gene,",
-          "drug_phenotype, phenotype_gene and",
-          "disease_gene edges so every",
-          "declared type has produced rows."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:13"
-      },
       {
         "code": "B-1",
         "group": "revision",
@@ -694,16 +666,32 @@
         "when": "2026-11-29 20:13"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:01618e45:0",
-        "title": "ekatlas proposal create",
+        "code": "P-2",
+        "group": "proposal",
+        "h": 194,
+        "id": "01618e45",
+        "title": "Add the Open Targets parquet asset and source relations (drugs, indications, mechanisms, targets) with derived relations for the nested indication expansion and the mechanism cross product; add the OnSIDES zip asset with a project-local decoding adapter and the reaction/vocabulary source relations; split the DisGeNET rows into disease and phenotype derived relations; bind drug, disease, gene and phenotype nodes and the drug_disease, drug_gene, drug_phenotype, phenotype_gene and disease_gene edges so every declared type has produced rows.",
         "title_lines": [
-          "ekatlas proposal create"
+          "Add the Open Targets parquet asset",
+          "and source relations (drugs,",
+          "indications, mechanisms, targets)",
+          "with derived relations for the",
+          "nested indication expansion and",
+          "the mechanism cross product; add",
+          "the OnSIDES zip asset with a",
+          "project-local decoding adapter and",
+          "the reaction/vocabulary source",
+          "relations; split the DisGeNET rows",
+          "into disease and phenotype derived",
+          "relations; bind drug, disease,",
+          "gene and phenotype nodes and the",
+          "drug_disease, drug_gene,",
+          "drug_phenotype, phenotype_gene and",
+          "disease_gene edges so every",
+          "declared type has produced rows."
         ],
-        "type": "external",
-        "when": ""
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
       },
       {
         "code": "cli",
@@ -725,6 +713,18 @@
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:01618e45:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

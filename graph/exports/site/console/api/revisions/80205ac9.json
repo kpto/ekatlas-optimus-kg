@@ -1003,22 +1003,22 @@
         "to": "80205ac9"
       },
       {
-        "from": "ext:1cca1f18:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "1cca1f18"
-      },
-      {
-        "from": "ext:8e7f23d3:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "8e7f23d3"
-      },
-      {
         "from": "ext:9c22bdb9:0",
         "kind": "external",
         "label": "cli",
         "to": "9c22bdb9"
+      },
+      {
+        "from": "ext:37a5bde2:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "37a5bde2"
+      },
+      {
+        "from": "ext:1cca1f18:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "1cca1f18"
       },
       {
         "from": "ext:80205ac9:0",
@@ -1027,13 +1027,55 @@
         "to": "80205ac9"
       },
       {
-        "from": "ext:37a5bde2:0",
+        "from": "ext:8e7f23d3:0",
         "kind": "external",
         "label": "cli",
-        "to": "37a5bde2"
+        "to": "8e7f23d3"
       }
     ],
     "nodes": [
+      {
+        "code": "P-4",
+        "group": "proposal",
+        "h": 174,
+        "id": "9c22bdb9",
+        "title": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations.",
+        "title_lines": [
+          "Declare four project-local",
+          "decoders as Planner/StepExecutor",
+          "pairs and compose them in",
+          "manifest.py: OBO-graph JSON",
+          "(raises maximum_object_size,",
+          "unnests nodes/edges, converts purl",
+          "ids to CURIEs), the PrimeKG quoted",
+          "edge list (quote/escape,",
+          "all_varchar), the headerless",
+          "Reactome text (explicit names),",
+          "and the commented CTD CSV (skip",
+          "27, ignore unreadable rows). Each",
+          "decodes only; filters, expansions",
+          "and joins stay in declared",
+          "relations."
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "B-2",
+        "group": "revision",
+        "h": 74,
+        "id": "37a5bde2",
+        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
+        "title_lines": [
+          "DIS-GEN family built (gene +",
+          "disease + edges from HGNC and",
+          "DisGeNET); de-duplication guard",
+          "added; PrimeKG gene-gene recorded",
+          "as a typed-adapter finding."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 19:44"
+      },
       {
         "code": "P-5",
         "group": "proposal",
@@ -1051,6 +1093,29 @@
         ],
         "type": "proposal.created",
         "when": "2026-11-29 20:13"
+      },
+      {
+        "code": "B-3",
+        "group": "revision",
+        "h": 144,
+        "id": "80205ac9",
+        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+        "title_lines": [
+          "Every declared node type and edge",
+          "family now produced: 10 nodes, 27",
+          "families, 327,402 nodes and",
+          "21,411,147 edges. Four",
+          "project-local decoders (OBO JSON,",
+          "PrimeKG, Reactome, CTD), one",
+          "go_curie value operation, 22",
+          "source relations, 11 derived",
+          "relations and 42 bindings; pytest",
+          "10 passed, pyright 0 errors,",
+          "ekatlas check (10 nodes, 27 edges,",
+          "no review notes)."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 20:18"
       },
       {
         "code": "P-6",
@@ -1080,99 +1145,34 @@
         "when": "2026-11-29 20:13"
       },
       {
-        "code": "P-4",
-        "group": "proposal",
-        "h": 174,
-        "id": "9c22bdb9",
-        "title": "Declare four project-local decoders as Planner/StepExecutor pairs and compose them in manifest.py: OBO-graph JSON (raises maximum_object_size, unnests nodes/edges, converts purl ids to CURIEs), the PrimeKG quoted edge list (quote/escape, all_varchar), the headerless Reactome text (explicit names), and the commented CTD CSV (skip 27, ignore unreadable rows). Each decodes only; filters, expansions and joins stay in declared relations.",
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:9c22bdb9:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "Declare four project-local",
-          "decoders as Planner/StepExecutor",
-          "pairs and compose them in",
-          "manifest.py: OBO-graph JSON",
-          "(raises maximum_object_size,",
-          "unnests nodes/edges, converts purl",
-          "ids to CURIEs), the PrimeKG quoted",
-          "edge list (quote/escape,",
-          "all_varchar), the headerless",
-          "Reactome text (explicit names),",
-          "and the commented CTD CSV (skip",
-          "27, ignore unreadable rows). Each",
-          "decodes only; filters, expansions",
-          "and joins stay in declared",
-          "relations."
+          "ekatlas proposal create"
         ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:13"
+        "type": "external",
+        "when": ""
       },
       {
-        "code": "B-3",
-        "group": "revision",
-        "h": 144,
-        "id": "80205ac9",
-        "title": "Every declared node type and edge family now produced: 10 nodes, 27 families, 327,402 nodes and 21,411,147 edges. Four project-local decoders (OBO JSON, PrimeKG, Reactome, CTD), one go_curie value operation, 22 source relations, 11 derived relations and 42 bindings; pytest 10 passed, pyright 0 errors, ekatlas check (10 nodes, 27 edges, no review notes).",
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:37a5bde2:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "Every declared node type and edge",
-          "family now produced: 10 nodes, 27",
-          "families, 327,402 nodes and",
-          "21,411,147 edges. Four",
-          "project-local decoders (OBO JSON,",
-          "PrimeKG, Reactome, CTD), one",
-          "go_curie value operation, 22",
-          "source relations, 11 derived",
-          "relations and 42 bindings; pytest",
-          "10 passed, pyright 0 errors,",
-          "ekatlas check (10 nodes, 27 edges,",
-          "no review notes)."
+          "ekatlas revision record"
         ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:18"
-      },
-      {
-        "code": "B-2",
-        "group": "revision",
-        "h": 74,
-        "id": "37a5bde2",
-        "title": "DIS-GEN family built (gene + disease + edges from HGNC and DisGeNET); de-duplication guard added; PrimeKG gene-gene recorded as a typed-adapter finding.",
-        "title_lines": [
-          "DIS-GEN family built (gene +",
-          "disease + edges from HGNC and",
-          "DisGeNET); de-duplication guard",
-          "added; PrimeKG gene-gene recorded",
-          "as a typed-adapter finding."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 19:44"
+        "type": "external",
+        "when": ""
       },
       {
         "code": "cli",
         "group": "external",
         "h": 34,
         "id": "ext:1cca1f18:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:8e7f23d3:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:9c22bdb9:0",
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
@@ -1196,10 +1196,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:37a5bde2:0",
-        "title": "ekatlas revision record",
+        "id": "ext:8e7f23d3:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

@@ -603,10 +603,10 @@
         "to": "2e9dc64c"
       },
       {
-        "from": "ext:2e9dc64c:0",
+        "from": "ext:d1c655d4:0",
         "kind": "external",
         "label": "cli",
-        "to": "2e9dc64c"
+        "to": "d1c655d4"
       },
       {
         "from": "ext:6efb2ea1:0",
@@ -615,39 +615,13 @@
         "to": "6efb2ea1"
       },
       {
-        "from": "ext:d1c655d4:0",
+        "from": "ext:2e9dc64c:0",
         "kind": "external",
         "label": "cli",
-        "to": "d1c655d4"
+        "to": "2e9dc64c"
       }
     ],
     "nodes": [
-      {
-        "code": "P-4",
-        "group": "proposal",
-        "h": 34,
-        "id": "2e9dc64c",
-        "title": "Add the de-duplication guard",
-        "title_lines": [
-          "Add the de-duplication guard"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:17"
-      },
-      {
-        "code": "B-4",
-        "group": "revision",
-        "h": 54,
-        "id": "6efb2ea1",
-        "title": "De-duplication guard added; node records now equal distinct keys (122,824 nodes).",
-        "title_lines": [
-          "De-duplication guard added; node",
-          "records now equal distinct keys",
-          "(122,824 nodes)."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:17"
-      },
       {
         "code": "B-3",
         "group": "revision",
@@ -669,13 +643,39 @@
         "when": "2026-11-29 20:13"
       },
       {
+        "code": "B-4",
+        "group": "revision",
+        "h": 54,
+        "id": "6efb2ea1",
+        "title": "De-duplication guard added; node records now equal distinct keys (122,824 nodes).",
+        "title_lines": [
+          "De-duplication guard added; node",
+          "records now equal distinct keys",
+          "(122,824 nodes)."
+        ],
+        "type": "revision.created",
+        "when": "2026-11-29 20:17"
+      },
+      {
+        "code": "P-4",
+        "group": "proposal",
+        "h": 34,
+        "id": "2e9dc64c",
+        "title": "Add the de-duplication guard",
+        "title_lines": [
+          "Add the de-duplication guard"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 20:17"
+      },
+      {
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:2e9dc64c:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:d1c655d4:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""
@@ -696,10 +696,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:d1c655d4:0",
-        "title": "ekatlas revision record",
+        "id": "ext:2e9dc64c:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

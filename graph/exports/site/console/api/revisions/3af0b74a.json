@@ -1003,18 +1003,6 @@
         "to": "3af0b74a"
       },
       {
-        "from": "ext:bf3b891c:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "bf3b891c"
-      },
-      {
-        "from": "ext:3af0b74a:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "3af0b74a"
-      },
-      {
         "from": "ext:440758a3:0",
         "kind": "external",
         "label": "cli",
@@ -1031,62 +1019,21 @@
         "kind": "external",
         "label": "cli",
         "to": "1da491ef"
+      },
+      {
+        "from": "ext:bf3b891c:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "bf3b891c"
+      },
+      {
+        "from": "ext:3af0b74a:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "3af0b74a"
       }
     ],
     "nodes": [
-      {
-        "code": "P-7",
-        "group": "proposal",
-        "h": 164,
-        "id": "bf3b891c",
-        "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
-        "title_lines": [
-          "Compose the shipped MergingPlanner",
-          "over the ten node components so",
-          "parallel same-key rows fold to one",
-          "record with a deterministic",
-          "representative (min per column);",
-          "exact duplication cannot collapse",
-          "rows whose labels disagree. Add",
-          "the drug-gene edge to the scope",
-          "because that family keeps one",
-          "representative relation and",
-          "otherwise emitted duplicate build",
-          "keys; the other edge families keep",
-          "parallel facts and stay out of",
-          "scope."
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-29 20:31"
-      },
-      {
-        "code": "B-4",
-        "group": "revision",
-        "h": 194,
-        "id": "3af0b74a",
-        "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
-        "title_lines": [
-          "Full argument closed: every node",
-          "type one record per key and every",
-          "edge endpoint resolves.",
-          "MergingPlanner folds same-key node",
-          "rows (gene duplicates fixed); node",
-          "bindings publish each edge",
-          "endpoint in its own key space; the",
-          "HPO key is normalised in a derived",
-          "relation; PrimeKG exposure rows",
-          "are filtered by x_type. Evidence:",
-          "323,787 nodes, 21,408,242 edges;",
-          "designs/verify_evidence.py RESULT:",
-          "PASS (0 unresolved, 10/10",
-          "records==distinct); pytest 10",
-          "passed; pyright 0 errors; ekatlas",
-          "check 10 nodes / 27 edges / no",
-          "review notes."
-        ],
-        "type": "revision.created",
-        "when": "2026-11-29 20:34"
-      },
       {
         "code": "P-9",
         "group": "proposal",
@@ -1157,28 +1104,57 @@
         "when": "2026-11-29 20:31"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:bf3b891c:0",
-        "title": "ekatlas proposal create",
+        "code": "P-7",
+        "group": "proposal",
+        "h": 164,
+        "id": "bf3b891c",
+        "title": "Compose the shipped MergingPlanner over the ten node components so parallel same-key rows fold to one record with a deterministic representative (min per column); exact duplication cannot collapse rows whose labels disagree. Add the drug-gene edge to the scope because that family keeps one representative relation and otherwise emitted duplicate build keys; the other edge families keep parallel facts and stay out of scope.",
         "title_lines": [
-          "ekatlas proposal create"
+          "Compose the shipped MergingPlanner",
+          "over the ten node components so",
+          "parallel same-key rows fold to one",
+          "record with a deterministic",
+          "representative (min per column);",
+          "exact duplication cannot collapse",
+          "rows whose labels disagree. Add",
+          "the drug-gene edge to the scope",
+          "because that family keeps one",
+          "representative relation and",
+          "otherwise emitted duplicate build",
+          "keys; the other edge families keep",
+          "parallel facts and stay out of",
+          "scope."
         ],
-        "type": "external",
-        "when": ""
+        "type": "proposal.created",
+        "when": "2026-11-29 20:31"
       },
       {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:3af0b74a:0",
-        "title": "ekatlas revision record",
+        "code": "B-4",
+        "group": "revision",
+        "h": 194,
+        "id": "3af0b74a",
+        "title": "Full argument closed: every node type one record per key and every edge endpoint resolves. MergingPlanner folds same-key node rows (gene duplicates fixed); node bindings publish each edge endpoint in its own key space; the HPO key is normalised in a derived relation; PrimeKG exposure rows are filtered by x_type. Evidence: 323,787 nodes, 21,408,242 edges; designs/verify_evidence.py RESULT: PASS (0 unresolved, 10/10 records==distinct); pytest 10 passed; pyright 0 errors; ekatlas check 10 nodes / 27 edges / no review notes.",
         "title_lines": [
-          "ekatlas revision record"
+          "Full argument closed: every node",
+          "type one record per key and every",
+          "edge endpoint resolves.",
+          "MergingPlanner folds same-key node",
+          "rows (gene duplicates fixed); node",
+          "bindings publish each edge",
+          "endpoint in its own key space; the",
+          "HPO key is normalised in a derived",
+          "relation; PrimeKG exposure rows",
+          "are filtered by x_type. Evidence:",
+          "323,787 nodes, 21,408,242 edges;",
+          "designs/verify_evidence.py RESULT:",
+          "PASS (0 unresolved, 10/10",
+          "records==distinct); pytest 10",
+          "passed; pyright 0 errors; ekatlas",
+          "check 10 nodes / 27 edges / no",
+          "review notes."
         ],
-        "type": "external",
-        "when": ""
+        "type": "revision.created",
+        "when": "2026-11-29 20:34"
       },
       {
         "code": "cli",
@@ -1212,6 +1188,30 @@
         "title": "ekatlas proposal create",
         "title_lines": [
           "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:bf3b891c:0",
+        "title": "ekatlas proposal create",
+        "title_lines": [
+          "ekatlas proposal create"
+        ],
+        "type": "external",
+        "when": ""
+      },
+      {
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:3af0b74a:0",
+        "title": "ekatlas revision record",
+        "title_lines": [
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""

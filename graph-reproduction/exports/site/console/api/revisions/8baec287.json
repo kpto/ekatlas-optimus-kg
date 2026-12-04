@@ -1,5 +1,5 @@
 {
-  "collapsed": 35,
+  "collapsed": 36,
   "details": {
     "0840e229": {
       "code": "F-10",
@@ -309,6 +309,36 @@
       "title": "Add one value operation that recovers a GO CURIE from an unpadded term number, so every source that spells a GO term numerically is translated in one declared place rather than per relation.",
       "type": "proposal.created",
       "when": "2026-11-29 20:13"
+    },
+    "1d5c1fe3": {
+      "code": "P-40",
+      "id": "1d5c1fe3",
+      "rows": [
+        [
+          "based on",
+          {
+            "kind": "scalar",
+            "text": "B-16"
+          }
+        ],
+        [
+          "rationale",
+          {
+            "kind": "scalar",
+            "text": "Every Meaning is a premise in one composed argument; the PrimeKG premises name consumers the graph does not have (exposure, hierarchy) and the CTD premise omits its actual exposure consumers. State the real uses only."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas proposal create"
+          }
+        ]
+      ],
+      "title": "Correct the PrimeKG and CTD meanings",
+      "type": "proposal.created",
+      "when": "2026-12-04 03:25"
     },
     "1da491ef": {
       "code": "P-8",
@@ -2213,6 +2243,29 @@
       "type": "finding.created",
       "when": "2026-12-03 15:38"
     },
+    "b065ca26": {
+      "code": "B-17",
+      "id": "b065ca26",
+      "rows": [
+        [
+          "implements",
+          {
+            "kind": "scalar",
+            "text": "P-40"
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas revision record"
+          }
+        ]
+      ],
+      "title": "Corrected the PrimeKG asset and source-relation purposes to the protein-interaction (gene-gene) use, trimmed the PrimeKG asset limitation to the identifier-space caveat, and stated the exposure connections CTD feeds. Declaration-only: ekatlas workflow recompiled the plan and only the five Meaning texts differ, so the built graph is unchanged.",
+      "type": "revision.created",
+      "when": "2026-12-04 03:25"
+    },
     "b2a58ca5": {
       "code": "F-33",
       "id": "b2a58ca5",
@@ -2692,6 +2745,36 @@
       "title": "DrugCentral's PostgreSQL dump decodes in one SQL pass: read the .sql.gz as lines (13.5M in ~15s), find the COPY public.structures and COPY public.identifier blocks by line number, split each row on the tab and turn \\N into NULL. It yields 5,305 structures and 82,230 identifiers; joining on struct_id gives 7,129 ChEMBL-keyed structures that carry the chemical descriptors.",
       "type": "finding.created",
       "when": "2026-11-30 01:01"
+    },
+    "dbac7ec7": {
+      "code": "F-47",
+      "id": "dbac7ec7",
+      "rows": [
+        [
+          "observation",
+          {
+            "kind": "scalar",
+            "text": "The PrimeKG asset and source relation declare exposure and hierarchy edges the graph no longer reads from them, and the CTD asset and relation name only the exposure-disease connection though the graph reads six exposure families from CTD."
+          }
+        ],
+        [
+          "evidence",
+          {
+            "kind": "scalar",
+            "text": "Built graph: gene_gene has 645352 edges, all sources prime_kg; the Constitution of prime_kg_protein_pairs resolves to prime_kg_edges and asset prime_kg. CTD feeds exposure_disease, exposure_gene, exposure_exposure, exposure_biological_process, exposure_cellular_component and exposure_molecular_function."
+          }
+        ],
+        [
+          "sources",
+          {
+            "kind": "scalar",
+            "text": "cli  ekatlas finding add"
+          }
+        ]
+      ],
+      "title": "PrimeKG and CTD meanings name consumers the graph does not have",
+      "type": "finding.created",
+      "when": "2026-12-04 03:25"
     },
     "dee76295": {
       "code": "F-35",
@@ -3237,6 +3320,14 @@
       "kind": "typed",
       "label": "1 proposal",
       "to": "78c4d4ee"
+    },
+    {
+      "count": 1,
+      "detail": "P-40  proposal.created\n    Correct the PrimeKG and CTD meanings",
+      "from": "78c4d4ee",
+      "kind": "typed",
+      "label": "1 proposal",
+      "to": "b065ca26"
     }
   ],
   "focus": {
@@ -3254,16 +3345,16 @@
         "to": "335f2253"
       },
       {
-        "from": "ext:9e063b47:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "9e063b47"
-      },
-      {
         "from": "ext:335f2253:0",
         "kind": "external",
         "label": "cli",
         "to": "335f2253"
+      },
+      {
+        "from": "ext:9e063b47:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "9e063b47"
       },
       {
         "from": "ext:8baec287:0",
@@ -3273,6 +3364,19 @@
       }
     ],
     "nodes": [
+      {
+        "code": "P-26",
+        "group": "proposal",
+        "h": 44,
+        "id": "335f2253",
+        "title": "Release-format parity and payload increment",
+        "title_lines": [
+          "Release-format parity and payload",
+          "increment"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-30 15:11"
+      },
       {
         "code": "B-8",
         "group": "revision",
@@ -3330,19 +3434,6 @@
         "when": "2026-11-30 01:09"
       },
       {
-        "code": "P-26",
-        "group": "proposal",
-        "h": 44,
-        "id": "335f2253",
-        "title": "Release-format parity and payload increment",
-        "title_lines": [
-          "Release-format parity and payload",
-          "increment"
-        ],
-        "type": "proposal.created",
-        "when": "2026-11-30 15:11"
-      },
-      {
         "code": "B-9",
         "group": "revision",
         "h": 74,
@@ -3362,10 +3453,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:9e063b47:0",
-        "title": "ekatlas revision record",
+        "id": "ext:335f2253:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "ekatlas revision record"
+          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""
@@ -3374,10 +3465,10 @@
         "code": "cli",
         "group": "external",
         "h": 34,
-        "id": "ext:335f2253:0",
-        "title": "ekatlas proposal create",
+        "id": "ext:9e063b47:0",
+        "title": "ekatlas revision record",
         "title_lines": [
-          "ekatlas proposal create"
+          "ekatlas revision record"
         ],
         "type": "external",
         "when": ""
@@ -4108,11 +4199,11 @@
           "text": "1 proposal"
         }
       ],
-      "detail": "B-16  revision.created\n    Applied the identifier-namespace partition to the three remaining\u2026\n    2026-12-03 17:53\n    source: cli ekatlas revision record\n\nLatest revision.",
+      "detail": "B-16  revision.created\n    Applied the identifier-namespace partition to the three remaining\u2026\n    2026-12-03 17:53\n    source: cli ekatlas revision record",
       "evaluations": [],
       "h": 454,
       "id": "78c4d4ee",
-      "kind": "latest",
+      "kind": "revision",
       "title": "Applied the identifier-namespace partition to the three remaining places so the disease family boundaries match the pipeline. New derived relations: ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) bound to drug_disease, and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) bound to the disease record; ot_disease_phenotype_pairs now drops a phenotype/process disease key; ot_disease_disease_parent_edges drops an HP/UBERON parent so every DIS-DIS endpoint resolves; drugcentral_drug_diseases and drugcentral_disease_attributes read disease_identity through the same namespace filter, routing the DrugCentral HP concepts to the existing drug-phenotype leg. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; ekatlas run 277,312 nodes / 21,406,897 edges; verify_evidence RESULT PASS (0 unresolved endpoints, one edge per pair, 27 families); property_coverage 456/459 (99%). Counts: disease 42,411 (from 44,753); disease_phenotype 157,144 (from 157,611); drug_disease 85,168 (from 111,056); disease_disease 47,753 (from 47,896); zero HP_/GO_/UBERON_ disease node keys or endpoints; the Open Targets HP (3,677) and GO (62) rows are covered by drug_phenotype/drug_biological_process.",
       "title_lines": [
         "Applied the identifier-namespace",
@@ -4160,8 +4251,38 @@
       ],
       "type": "revision.created",
       "when": "2026-12-03 17:53"
+    },
+    {
+      "code": "B-17",
+      "counts": [
+        {
+          "noun": "proposal",
+          "text": "1 proposal"
+        }
+      ],
+      "detail": "B-17  revision.created\n    Corrected the PrimeKG asset and source-relation purposes to the p\u2026\n    2026-12-04 03:25\n    source: cli ekatlas revision record\n\nLatest revision.",
+      "evaluations": [],
+      "h": 144,
+      "id": "b065ca26",
+      "kind": "latest",
+      "title": "Corrected the PrimeKG asset and source-relation purposes to the protein-interaction (gene-gene) use, trimmed the PrimeKG asset limitation to the identifier-space caveat, and stated the exposure connections CTD feeds. Declaration-only: ekatlas workflow recompiled the plan and only the five Meaning texts differ, so the built graph is unchanged.",
+      "title_lines": [
+        "Corrected the PrimeKG asset and",
+        "source-relation purposes to the",
+        "protein-interaction (gene-gene)",
+        "use, trimmed the PrimeKG asset",
+        "limitation to the identifier-space",
+        "caveat, and stated the exposure",
+        "connections CTD feeds.",
+        "Declaration-only: ekatlas workflow",
+        "recompiled the plan and only the",
+        "five Meaning texts differ, so the",
+        "built graph is unchanged."
+      ],
+      "type": "revision.created",
+      "when": "2026-12-04 03:25"
     }
   ],
   "project": "project",
-  "summary": "16 revisions \u00b7 17 links \u00b7 0 dangling \u00b7 35 events collapsed"
+  "summary": "17 revisions \u00b7 18 links \u00b7 0 dangling \u00b7 36 events collapsed"
 }

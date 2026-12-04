@@ -903,6 +903,12 @@
         "to": "b6ec3f1c"
       },
       {
+        "from": "ext:39020ed0:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "39020ed0"
+      },
+      {
         "from": "ext:46887105:0",
         "kind": "external",
         "label": "cli",
@@ -913,15 +919,21 @@
         "kind": "external",
         "label": "cli",
         "to": "b6ec3f1c"
-      },
-      {
-        "from": "ext:39020ed0:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "39020ed0"
       }
     ],
     "nodes": [
+      {
+        "code": "BEGIN-1",
+        "group": "beginning",
+        "h": 34,
+        "id": "39020ed0",
+        "title": "Beginning",
+        "title_lines": [
+          "Beginning"
+        ],
+        "type": "beginning",
+        "when": "2026-11-29 19:33"
+      },
       {
         "code": "P-1",
         "group": "proposal",
@@ -950,16 +962,16 @@
         "when": "2026-11-29 19:34"
       },
       {
-        "code": "BEGIN-1",
-        "group": "beginning",
+        "code": "cli",
+        "group": "external",
         "h": 34,
-        "id": "39020ed0",
-        "title": "Beginning",
+        "id": "ext:39020ed0:0",
+        "title": "ekatlas init",
         "title_lines": [
-          "Beginning"
+          "ekatlas init"
         ],
-        "type": "beginning",
-        "when": "2026-11-29 19:33"
+        "type": "external",
+        "when": ""
       },
       {
         "code": "cli",
@@ -981,18 +993,6 @@
         "title": "ekatlas revision record",
         "title_lines": [
           "ekatlas revision record"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:39020ed0:0",
-        "title": "ekatlas init",
-        "title_lines": [
-          "ekatlas init"
         ],
         "type": "external",
         "when": ""

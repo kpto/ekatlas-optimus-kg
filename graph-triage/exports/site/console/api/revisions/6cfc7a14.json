@@ -603,6 +603,12 @@
         "to": "6cfc7a14"
       },
       {
+        "from": "ext:cc72aa11:0",
+        "kind": "external",
+        "label": "cli",
+        "to": "cc72aa11"
+      },
+      {
         "from": "ext:6cfc7a14:0",
         "kind": "external",
         "label": "cli",
@@ -613,15 +619,22 @@
         "kind": "external",
         "label": "cli",
         "to": "48dadc59"
-      },
-      {
-        "from": "ext:cc72aa11:0",
-        "kind": "external",
-        "label": "cli",
-        "to": "cc72aa11"
       }
     ],
     "nodes": [
+      {
+        "code": "P-1",
+        "group": "proposal",
+        "h": 44,
+        "id": "cc72aa11",
+        "title": "Bound the graph to drug-disease triage",
+        "title_lines": [
+          "Bound the graph to drug-disease",
+          "triage"
+        ],
+        "type": "proposal.created",
+        "when": "2026-11-29 19:34"
+      },
       {
         "code": "B-1",
         "group": "revision",
@@ -651,17 +664,16 @@
         "when": "2026-11-29 19:34"
       },
       {
-        "code": "P-1",
-        "group": "proposal",
-        "h": 44,
-        "id": "cc72aa11",
-        "title": "Bound the graph to drug-disease triage",
+        "code": "cli",
+        "group": "external",
+        "h": 34,
+        "id": "ext:cc72aa11:0",
+        "title": "ekatlas proposal create",
         "title_lines": [
-          "Bound the graph to drug-disease",
-          "triage"
+          "ekatlas proposal create"
         ],
-        "type": "proposal.created",
-        "when": "2026-11-29 19:34"
+        "type": "external",
+        "when": ""
       },
       {
         "code": "cli",
@@ -683,18 +695,6 @@
         "title": "ekatlas init",
         "title_lines": [
           "ekatlas init"
-        ],
-        "type": "external",
-        "when": ""
-      },
-      {
-        "code": "cli",
-        "group": "external",
-        "h": 34,
-        "id": "ext:cc72aa11:0",
-        "title": "ekatlas proposal create",
-        "title_lines": [
-          "ekatlas proposal create"
         ],
         "type": "external",
         "when": ""

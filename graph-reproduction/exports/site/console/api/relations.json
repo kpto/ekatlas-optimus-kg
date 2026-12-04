@@ -1679,6 +1679,56 @@
       ],
       "summary": "Applied the identifier-namespace partition to the three remaining places so the disease family boundaries match the pipeline. New derived relations: ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) bound to drug_disease, and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) bound to the disease record; ot_disease_phenotype_pairs now drops ",
       "title": "Applied the identifier-namespace partition to the three remaining places so the disease family boundaries match the pipeline. New derived relations: ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) bound to drug_disease, and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) bound to the disease record; ot_disease_phenotype_pairs now drops a phenotype/process disease key; ot_disease_disease_parent_edges drops an HP/UBERON parent so every DIS-DIS endpoint resolves; drugcentral_drug_diseases and drugcentral_disease_attributes read disease_identity through the same namespace filter, routing the DrugCentral HP concepts to the existing drug-phenotype leg. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; ekatlas run 277,312 nodes / 21,406,897 edges; verify_evidence RESULT PASS (0 unresolved endpoints, one edge per pair, 27 families); property_coverage 456/459 (99%). Counts: disease 42,411 (from 44,753); disease_phenotype 157,144 (from 157,611); drug_disease 85,168 (from 111,056); disease_disease 47,753 (from 47,896); zero HP_/GO_/UBERON_ disease node keys or endpoints; the Open Targets HP (3,677) and GO (62) rows are covered by drug_phenotype/drug_biological_process."
+    },
+    {
+      "created": "2026-12-04T03:25:26.326294+00:00",
+      "fields": [
+        {
+          "label": "Evidence",
+          "value": "Built graph: gene_gene has 645352 edges, all sources prime_kg; the Constitution of prime_kg_protein_pairs resolves to prime_kg_edges and asset prime_kg. CTD feeds exposure_disease, exposure_gene, exposure_exposure, exposure_biological_process, exposure_cellular_component and exposure_molecular_function."
+        }
+      ],
+      "id": "F-47",
+      "kind": "finding",
+      "links": [],
+      "summary": "The PrimeKG asset and source relation declare exposure and hierarchy edges the graph no longer reads from them, and the CTD asset and relation name only the exposure-disease connection though the graph reads six exposure families from CTD.",
+      "title": "PrimeKG and CTD meanings name consumers the graph does not have"
+    },
+    {
+      "created": "2026-12-04T03:25:26.682817+00:00",
+      "fields": [],
+      "id": "P-40",
+      "kind": "proposal",
+      "links": [
+        {
+          "id": "B-16",
+          "kind": "revision",
+          "role": "based_on"
+        }
+      ],
+      "summary": "Every Meaning is a premise in one composed argument; the PrimeKG premises name consumers the graph does not have (exposure, hierarchy) and the CTD premise omits its actual exposure consumers. State the real uses only.",
+      "title": "Correct the PrimeKG and CTD meanings"
+    },
+    {
+      "created": "2026-12-04T03:25:31.177656+00:00",
+      "fields": [
+        {
+          "kind": "metric",
+          "label": "Proposals",
+          "value": "1"
+        }
+      ],
+      "id": "B-17",
+      "kind": "revision",
+      "links": [
+        {
+          "id": "P-40",
+          "kind": "proposal",
+          "role": "implements"
+        }
+      ],
+      "summary": "Corrected the PrimeKG asset and source-relation purposes to the protein-interaction (gene-gene) use, trimmed the PrimeKG asset limitation to the identifier-space caveat, and stated the exposure connections CTD feeds. Declaration-only: ekatlas workflow recompiled the plan and only the five Meaning texts differ, so the built graph is unchanged.",
+      "title": "Corrected the PrimeKG asset and source-relation purposes to the protein-interaction (gene-gene) use, trimmed the PrimeKG asset limitation to the identifier-space caveat, and stated the exposure connections CTD feeds. Declaration-only: ekatlas workflow recompiled the plan and only the five Meaning texts differ, so the built graph is unchanged."
     }
   ],
   "project": "project",
@@ -2299,6 +2349,24 @@
       "id": "78c4d4ee",
       "timestamp": "2026-12-03T17:53:20.029110+00:00",
       "title": "Applied the identifier-namespace partition to the three remaining places so the disease family boundaries match the pipeline. New derived relations: ot_drug_disease_indications (the Open Targets indications whose target is a disease concept) bound to drug_disease, and ot_disease_disease_branch (the register's non-HP/GO/UBERON rows) bound to the disease record; ot_disease_phenotype_pairs now drops a phenotype/process disease key; ot_disease_disease_parent_edges drops an HP/UBERON parent so every DIS-DIS endpoint resolves; drugcentral_drug_diseases and drugcentral_disease_attributes read disease_identity through the same namespace filter, routing the DrugCentral HP concepts to the existing drug-phenotype leg. Gates: pytest 10 passed; pyright 0 errors; ekatlas check no review notes; ekatlas run 277,312 nodes / 21,406,897 edges; verify_evidence RESULT PASS (0 unresolved endpoints, one edge per pair, 27 families); property_coverage 456/459 (99%). Counts: disease 42,411 (from 44,753); disease_phenotype 157,144 (from 157,611); drug_disease 85,168 (from 111,056); disease_disease 47,753 (from 47,896); zero HP_/GO_/UBERON_ disease node keys or endpoints; the Open Targets HP (3,677) and GO (62) rows are covered by drug_phenotype/drug_biological_process.",
+      "type": "revision.created"
+    },
+    {
+      "id": "dbac7ec7",
+      "timestamp": "2026-12-04T03:25:26.326294+00:00",
+      "title": "PrimeKG and CTD meanings name consumers the graph does not have",
+      "type": "finding.created"
+    },
+    {
+      "id": "1d5c1fe3",
+      "timestamp": "2026-12-04T03:25:26.682817+00:00",
+      "title": "Correct the PrimeKG and CTD meanings",
+      "type": "proposal.created"
+    },
+    {
+      "id": "b065ca26",
+      "timestamp": "2026-12-04T03:25:31.177656+00:00",
+      "title": "Corrected the PrimeKG asset and source-relation purposes to the protein-interaction (gene-gene) use, trimmed the PrimeKG asset limitation to the identifier-space caveat, and stated the exposure connections CTD feeds. Declaration-only: ekatlas workflow recompiled the plan and only the five Meaning texts differ, so the built graph is unchanged.",
       "type": "revision.created"
     }
   ]
